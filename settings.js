@@ -215,7 +215,12 @@ fyDraw();wrap.insertBefore(fyWrap,sumWrap);
 
 wrap.appendChild(el('div','std-foot','Standard Mode · results come from free public sources. They are not checked for truth.'));
 var q='',tab='all',data={},shown=10,t0=0,seq=0;
-function lang(){return /[Ѐ-ӿ]/.test(q)?'bg':'en';}
+var qL='',qE='',qlc={};
+var WIKIL={bg:1,en:1,de:1,fr:1,es:1,it:1,pt:1,nl:1,pl:1,ru:1,uk:1,tr:1,ar:1,ja:1,zh:1,ko:1,sv:1,cs:1,ro:1,el:1,hu:1,fi:1,da:1,no:1,sr:1,hr:1,sk:1,sl:1,he:1,id:1,vi:1,th:1,fa:1,hi:1,ca:1,lt:1,lv:1,et:1,mk:1,sq:1};
+function lang(){return qL&&WIKIL[qL]?qL:(/[Ѐ-ӿ]/.test(q)?'bg':'en');}
+/* AI works out which language the search is in (and an English version) so every language finds results; falls back to the old guess */
+function detectLang(v){var k=v.toLowerCase();if(qlc[k])return Promise.resolve(qlc[k]);try{if(typeof aiAsk!=='function'||!API.ai)return Promise.resolve(null);}catch(e){return Promise.resolve(null);}
+return Promise.race([aiAsk('qlang',{text:v.slice(0,120)}).then(function(j){var r={l:String(j.lang||'').toLowerCase(),e:String(j.en||'')};qlc[k]=r;return r;}),new Promise(function(res){setTimeout(function(){res(null);},4000);})]).catch(function(){return null;});}
 function safe(u){u=safeUrl(u);return u==='#'?'':u;}
 function pretty(u){try{var x=new URL(u);var parts=x.pathname.split('/').filter(Boolean).slice(0,3).map(function(s){try{return decodeURIComponent(s);}catch(e){return s;}});return x.hostname.replace(/^www\./,'')+(parts.length?' › '+parts.join(' › '):'');}catch(e){return u;}}
 function strip(h){try{return new DOMParser().parseFromString(String(h||''),'text/html').body.textContent||'';}catch(e){return '';}}
@@ -223,16 +228,16 @@ var imgIO=null;
 function imgAuto(S){
 if(imgIO){imgIO.disconnect();imgIO=null;}
 try{if(!localStorage.getItem('ai_v9_imgauto_off1')){localStorage.setItem('ai_v9_imgauto_off1','1');jset('ai_v9_imgauto',false);}}catch(e){}/* once: pictures Auto starts switched off for everybody */
-var lb=el('label','v9-note');lb.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 4px;cursor:pointer';var cb=document.createElement('input');cb.type='checkbox';cb.checked=jget('ai_v9_imgauto',false)===true;
+Array.prototype.slice.call(more.querySelectorAll('.imgAutoLb,.imgAutoSen')).forEach(function(n){n.remove();});var lb=el('label','v9-note imgAutoLb');lb.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 4px;cursor:pointer';var cb=document.createElement('input');cb.type='checkbox';cb.checked=jget('ai_v9_imgauto',false)===true;
 cb.onchange=function(){jset('ai_v9_imgauto',cb.checked);imgAuto(S);};lb.appendChild(cb);lb.appendChild(document.createTextNode('Auto: load more pictures while I scroll'));more.appendChild(lb);
 if(!cb.checked||!window.IntersectionObserver||S.items.length<S.shown)return;
-var sen=el('div');sen.style.cssText='height:2px;width:100%';more.appendChild(sen);
+var sen=el('div','imgAutoSen');sen.style.cssText='height:2px;width:100%';more.appendChild(sen);
 imgIO=new IntersectionObserver(function(en){if(en[0]&&en[0].isIntersecting&&pickFn){imgIO.disconnect();imgIO=null;pickFn(10);}},{rootMargin:'700px'});imgIO.observe(sen);}
 function goHome(){try{fyDraw();}catch(e){}sumSt=null;clearTimeout(sumTimer);sumWrap.textContent='';seq++;wrap.classList.add('home');q='';inp.value='';clr.style.display='none';res.textContent='';meta.textContent='';more.style.display='none';hideSug();setTimeout(function(){try{inp.focus();}catch(e){}},50);}
 function setTab(t){tab=t;shown=10;Object.keys(tabBtn).forEach(function(k){tabBtn[k].classList.toggle('on',k===t);});if(t!=='all'){grpSel='';gbar.textContent='';gbar.style.display='none';}if(q)load(t);}
 function run(){var v=inp.value.trim();if(v.length<2){toast('Type at least 2 letters','#ffaa00');return;}q=v;data={};sumSt=null;clearTimeout(sumTimer);sumWrap.textContent='';shown=10;wrap.classList.remove('home');hideSug();inp.blur();
 var r=jget('ai_v9_recent',[]).filter(function(x){return x.toLowerCase()!==v.toLowerCase();});r.unshift(v);jset('ai_v9_recent',r.slice(0,10));logAct('search','std: '+v);
-setTab(tab);}
+var my=++seq;qL='';qE='';detectLang(v).then(function(r){if(my!==seq)return;if(r){qL=r.l;qE=r.e&&r.e.toLowerCase()!==v.toLowerCase()?r.e:'';}setTab(tab);});}
 /* ---- data loaders ---- */
 function wikiRaw(q){var l=lang();return fetch('https://'+l+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=search&srlimit=8&srsearch='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(j){return((j.query||{}).search||[]).map(function(x){return{title:x.title,url:'https://'+l+'.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),source:'Wikipedia',text:strip(x.snippet),t:0};});}).catch(function(){return[];});}
 function gdeltRaw(q){
@@ -315,7 +320,7 @@ function imgArt(q,p){return J('https://api.artic.edu/api/v1/artworks/search?limi
 function imgWiki(q,p){var l=lang();return J('https://'+l+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=15&gsroffset='+(p*15)+'&gsrsearch='+E(q)+'&prop=pageimages&piprop=thumbnail&pithumbsize=320').then(function(j){return Object.keys((j.query||{}).pages||{}).map(function(k){return j.query.pages[k];}).filter(function(x){return x.thumbnail;}).map(function(x){return{title:x.title,thumb:x.thumbnail.source,url:'https://'+l+'.wikipedia.org/wiki/'+E(x.title.replace(/ /g,'_')),license:'See the Wikipedia page',src:'Wikipedia'};});}).catch(function(){return[];});}
 function imgNat(q,p){return J('https://api.inaturalist.org/v1/taxa?per_page=15&page='+(p+1)+'&q='+E(q)).then(function(j){return(j.results||[]).filter(function(x){return x.default_photo&&x.default_photo.medium_url;}).map(function(x){return{title:(x.preferred_common_name||x.name),thumb:x.default_photo.medium_url,url:'https://www.inaturalist.org/taxa/'+x.id,license:(x.default_photo.license_code||'').toUpperCase().replace(/-/g,' ')||'',src:'iNaturalist'};});}).catch(function(){return[];});}
 function imgCle(q,p){return J('https://openaccess-api.clevelandart.org/api/artworks/?has_image=1&cc0=1&limit=15&skip='+(p*15)+'&q='+E(q)).then(function(j){return(j.data||[]).filter(function(x){return x.images&&x.images.web;}).map(function(x){return{title:x.title,thumb:x.images.web.url,url:x.url,license:'CC0 (public domain)',src:'Cleveland Museum of Art'};});}).catch(function(){return[];});}
-function imgPage(q,p,cb){return Promise.all([imgCommons(q,p),imgOpenverse(q,p),imgNasa(q,p),imgIA(q,p),imgArt(q,p),imgWiki(q,p),imgNat(q,p),imgCle(q,p)].map(function(j){return j.then(function(a){if(cb)cb(a);return a;});})).then(inter);}
+function imgPage(q,p,cb){var e=qE||q;return Promise.all([imgCommons(q,p),imgOpenverse(e,p),imgNasa(e,p),imgIA(e,p),imgArt(e,p),imgWiki(q,p),imgNat(q,p),imgCle(e,p)].map(function(j){return j.then(function(a){if(cb)cb(a);return a;});})).then(inter);}
 /* ---- rendering ---- */
 function favLetter(s){return(String(s||'?').replace(/^www\./,'').charAt(0)||'?').toUpperCase();}
 function licInfo(l){l=String(l||'');
@@ -467,7 +472,10 @@ function load(t){
 var me=++seq;t0=performance.now();status('Searching…');pickFn=null;
 if(t==='images'){
 var S=data.images=data.images||(function(){var o=newS();o.shown=30;return o;})();
-var iok=function(x){return kidOK({title:x.title,license:x.license});};
+var iok=function(x){if(!kidOK({title:x.title,license:x.license}))return false;
+/* keep only pictures whose title/description contains a word (or its beginning) of the search: later result pages drift to unrelated pictures */
+var ws=((String(q||'')+' '+String(qE||'')).toLocaleLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[]).map(function(w){return w.slice(0,Math.max(3,Math.min(w.length,5)));});if(!ws.length)return true;
+var h=(String(x.title||'')+' '+String(x.text||'')+' '+String(x.desc||'')).toLocaleLowerCase();return ws.some(function(w){return h.indexOf(w)>=0;});};
 function drawI(){if(me!==seq)return;res.textContent='';if(!S.items.length){status(S.started===2?'No images found.':'Searching…');return;}
 if(Math.min(S.shown,S.items.length)>=10){var warn=el('div','v9-note','⚠️ Showing 10 or more images can include previews whose original files have been deleted or are no longer reachable. The search script may still try to load those thumbnails; if one is missing, open its source page.');warn.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid #d69e00;border-radius:10px';res.appendChild(warn);}var g=el('div','std-grid');S.items.slice(0,S.shown).forEach(function(x){var c=el('a','std-ic');c.href=safe(x.url);c.target='_blank';c.rel='noopener noreferrer';c.setAttribute('translate','no');var im=new Image();im.loading='lazy';im.decoding='async';im.alt=x.title;im.referrerPolicy='strict-origin-when-cross-origin';im.onerror=function(){if(x.thumbFallback&&im.src!==x.thumbFallback){im.src=x.thumbFallback;return;}im.remove();var ph=el('span','','🖼️ Preview unavailable');ph.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px 8px 30px;background:var(--bg2);color:var(--text);font-size:12px';c.appendChild(ph);};im.src=x.thumb;c.appendChild(im);var li=licInfo(x.license);c.title=li[0]+': '+li[1];c.appendChild(el('span','std-ct',x.title+(x.src?' · '+x.src:'')));var lbd=el('span','std-lic',li[0]);lbd.style.cssText='position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;background:rgba(0,0,0,.72);color:#fff';c.appendChild(lbd);g.appendChild(c);});res.appendChild(g);setMeta(Math.min(S.shown,S.items.length),performance.now()-t0);
 res.appendChild(el('div','v9-note','Licence badges: “Public domain” = free for anything. “CC BY” = free if you credit the author. “SA” = share changes under the same licence. “NC” = not for commercial use. “ND” = no changes. Hover or long-press an image for details. This is a guide, not legal advice.'));
