@@ -44,6 +44,12 @@ var pwBox=el('div','v9-card');pwBox.style.cssText='margin:10px 0;padding:10px';p
 pwBox.appendChild(el('b','','🔎 Rate my password with AI'));
 pwBox.appendChild(el('div','v9-note','Type a password to rate. The password itself is never sent: only its length and shape (how many lowercase, uppercase, digits, symbols, repeats and simple sequences) go to the AI. A stronger one is then made in your browser.'));
 var pwi=document.createElement('input');pwi.type='password';pwi.autocomplete='off';pwi.setAttribute('aria-label','Password to rate');pwi.style.cssText='flex:1;min-width:0;padding:8px';var pwRow=el('div','');pwRow.style.cssText='display:flex;gap:6px;align-items:center;margin-top:8px';pwRow.appendChild(pwi);var eye=el('button','v9-btn','👁');eye.type='button';eye.setAttribute('aria-label','Show the password');eye.setAttribute('aria-pressed','false');eye.title='Show / hide what you typed';eye.onclick=function(){var s=pwi.type==='password';pwi.type=s?'text':'password';eye.textContent=s?'🙈':'👁';eye.setAttribute('aria-label',s?'Hide the password':'Show the password');eye.setAttribute('aria-pressed',s?'true':'false');};pwRow.appendChild(eye);pwBox.appendChild(pwRow);
+var pwLoc=el('div','v9-note');pwLoc.setAttribute('aria-live','polite');pwLoc.style.marginTop='6px';pwBox.appendChild(pwLoc);
+pwi.addEventListener('input',function(){var w=pwi.value;pwLoc.textContent='';if(!w)return;
+try{if(typeof FASTLAB==='undefined'||!FASTLAB.ex||!FASTLAB.pw)return;var r=FASTLAB.pw(w),b=Math.round(r.bits);
+var lab=b<28?'very weak':b<40?'weak':b<60?'fair':b<80?'strong':'very strong';
+var why=[];if(r.flags&1)why.push('contains a very common word or number');if(r.flags&2)why.push('has simple sequences');if(r.flags&4)why.push('has repeated characters');if(r.flags&8)why.push('only digits');if(r.flags&16)why.push('only letters');if(r.flags&32)why.push('shorter than 8 characters');if(r.flags&64)why.push('looks like ordinary words, which are easier to guess than random letters');
+pwLoc.textContent='Quick check in your browser (nothing is sent): about '+b+' bits, '+lab+(why.length?' — '+why.join('; ')+'.':'.')+' This is a rough estimate. It cannot know if the password was leaked.';}catch(e){}});
 function pwShape(w){var c={lower:0,upper:0,digit:0,symbol:0};for(var i=0;i<w.length;i++){var ch=w[i];if(/[a-z]/.test(ch))c.lower++;else if(/[A-Z]/.test(ch))c.upper++;else if(/[0-9]/.test(ch))c.digit++;else c.symbol++;}
 var rp=0,seq=0;for(var j=1;j<w.length;j++){if(w[j]===w[j-1])rp++;if(Math.abs(w.charCodeAt(j)-w.charCodeAt(j-1))===1)seq++;}
 var uniq=new Set(w.split('')).size;var m=w.slice(0,64).replace(/[a-z]/g,'l').replace(/[A-Z]/g,'U').replace(/[0-9]/g,'d').replace(/[^lUd]/g,'s');
@@ -185,10 +191,11 @@ f.onchange=function(){
 var file=f.files&&f.files[0];if(!file)return;
 var my=++run;res.textContent='⏳ Reading…';
 if(!/^image\//.test(file.type)){res.textContent='Please choose an image file.';return;}
-file.slice(0,Math.min(file.size,6*1048576)).arrayBuffer().then(function(ab){
+file.slice(0,Math.min(file.size,6*1048576)).arrayBuffer().then(function(ab){return(typeof FASTLAB!=='undefined'&&FASTLAB.ready?FASTLAB.ready:Promise.resolve()).then(function(){return ab;},function(){return ab;});}).then(function(ab){
 if(my!==run)return;
-var b=new Uint8Array(ab),off=exifFind(b),ex=null;
-try{if(off>=0)ex=exifRead(b,off);}catch(e){ex=null;}
+var b=new Uint8Array(ab),off,ex=null;
+try{if(typeof FASTLAB!=='undefined'&&FASTLAB.ex&&FASTLAB.exif){var rr=FASTLAB.exif(b);off=rr.off;ex=rr.ex;}else{off=exifFind(b);if(off>=0)ex=exifRead(b,off);}}
+catch(e){try{off=exifFind(b);ex=off>=0?exifRead(b,off):null;}catch(e2){off=-1;ex=null;}}
 var items=[],gps=ex&&ex.gps;
 if(gps){
 var c=gps.lat.toFixed(5)+', '+gps.lon.toFixed(5);
@@ -200,7 +207,7 @@ items.push({sev:'info',title:'This format cannot be read here',detail:'Only JPEG
 items.push({sev:'ok',title:'No location data found',detail:off<0?'The file has no embedded metadata block.':'The photo carries no GPS position.'});
 }
 if(ex){
-if(ex.make||ex.model)items.push({sev:'info',title:'Camera: '+[ex.make,ex.model].filter(Boolean).join(' '),detail:'The device model is stored in the file.'});
+if(ex.make||ex.model)items.push({sev:'info',title:'Camera: '+camName(ex.make,ex.model),detail:'The device model is stored in the file.'});
 if(ex.taken)items.push({sev:'info',title:'Taken: '+ex.taken,detail:'The date and time the photo was shot.'});
 if(ex.gpsDate&&!ex.taken)items.push({sev:'info',title:'GPS date: '+ex.gpsDate,detail:''});
 if(ex.owner)items.push({sev:'med',title:'Owner name: '+ex.owner,detail:'A personal name is stored in the file.'});

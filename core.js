@@ -216,3 +216,16 @@ logAct('search','live: '+q);
 /* the site has no videos any more: remove the video cache that older versions saved on this device */
 try{if(window.caches)caches.delete('ai-v9-videos');}catch(e){}
 try{localStorage.removeItem('ai_v9_vidx');localStorage.removeItem('ai_vcsize');localStorage.removeItem('ai_vcwifi');localStorage.removeItem('ai_v9_favyt');localStorage.removeItem('ai_v9_favvid');}catch(e){}
+
+/* Camera name from the photo's make and model: capital first letters, no repeated brand, no company suffixes. */
+window.camName=function(make,model){
+var BR={apple:'Apple',samsung:'Samsung',google:'Google',oneplus:'OnePlus',xiaomi:'Xiaomi',huawei:'Huawei',honor:'Honor',oppo:'OPPO',vivo:'vivo',realme:'realme',motorola:'Motorola',nokia:'Nokia',sony:'Sony',lg:'LG',htc:'HTC',asus:'ASUS',zte:'ZTE',nothing:'Nothing',canon:'Canon',nikon:'Nikon',fujifilm:'Fujifilm',olympus:'Olympus',panasonic:'Panasonic',leica:'Leica',pentax:'Pentax',ricoh:'Ricoh',sigma:'Sigma',hasselblad:'Hasselblad',gopro:'GoPro',dji:'DJI',insta360:'Insta360',kodak:'Kodak',casio:'Casio',minolta:'Minolta',konica:'Konica',lenovo:'Lenovo',tecno:'Tecno',infinix:'Infinix',blackberry:'BlackBerry',fairphone:'Fairphone'};
+function cl(s){return String(s||'').replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim();}
+make=cl(make).replace(/\s*(corporation|corp\.?|co\.?,?\s*ltd\.?|company|imaging|electronics|mobile|communications|inc\.?|ltd\.?|limited)\b\.?/ig,'').replace(/[,\s]+$/,'').trim();
+model=cl(model);
+var key=make.toLowerCase();
+var brand=BR[key]||(make===make.toLowerCase()||make===make.toUpperCase()?make.replace(/\w\S*/g,function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();}):make);
+if(model&&make){var m=model.toLowerCase();if(m.indexOf(key)===0)model=model.slice(make.length).replace(/^[\s\-_:]+/,'');}
+if(model&&make&&/^[a-z]+\b/.test(model))model=model.charAt(0).toUpperCase()+model.slice(1);
+var out=(brand+(model?' '+model:'')).trim();
+return make?out.charAt(0).toUpperCase()+out.slice(1):out;};

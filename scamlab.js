@@ -144,6 +144,9 @@ if(mode==='url'){inp=document.getElementById('scamInput').value.trim();if(!inp){
 else{inp=document.getElementById('scamText').value.trim();if(inp.length<15){res.textContent='Paste the whole message (at least a sentence).';return;}}
 res.textContent='';
 res.appendChild(aiRisk(mode,function(){return{text:mode==='url'?'Address: '+inp.slice(0,500):inp.slice(0,5000)};}));
+if(mode==='text'){try{var sh=el('div','v9-note','');sh.setAttribute('aria-live','polite');res.appendChild(sh);(typeof FASTLAB!=='undefined'&&FASTLAB.ready?FASTLAB.ready:Promise.resolve()).then(function(){
+if(!FASTLAB.ex||!FASTLAB.text)return;var ts=FASTLAB.text(inp);
+sh.textContent='Text shape (counted in your browser, nothing is sent): '+ts.words+' words, '+ts.sentences+' sentences, '+Math.round(ts.letters?ts.caps/ts.letters*100:0)+'% capital letters, '+ts.marks+' exclamation or question marks, '+ts.links+' link start'+(ts.links===1?'':'s')+(ts.capRun>=4?', '+ts.capRun+' ALL-CAPS words in a row':'')+(ts.repeats>=3?', '+ts.repeats+' words repeated right after themselves':'')+'. This only describes the text; it is not a verdict.';}).catch(function(){});}catch(e){}}
 try{res.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
 if(mode==='url'){res.appendChild(el('div','v9-note','⚠️ Not every website can be checked: some use anti-bot protection and block automatic checks. When a check cannot run, the result says so. “Nothing found” never proves a site is safe.'));serverUrlCheck(inp,res);dnsCheck(inp,res);}
 }
@@ -291,7 +294,7 @@ var camera=!!(exif&&exif.make&&(exif.model||exif.exposure!==undefined));
 var xmpTool=(xmp.match(/CreatorTool(?:>|=")([^<"]{2,80})/)||[])[1];
 var software=(exif&&exif.software)||xmpTool||'';
 if(camera){
-var bits=[(exif.make+' '+(exif.model||'')).trim()];
+var bits=[camName(exif.make,exif.model)];
 if(exif.exposure)bits.push(exif.exposure<1?'1/'+Math.round(1/exif.exposure)+' s':exif.exposure+' s');
 if(exif.fnumber)bits.push('f/'+exif.fnumber.toFixed(1));if(exif.iso)bits.push('ISO '+exif.iso);if(exif.lens)bits.push(exif.lens);
 items.push({sev:'ok',title:'Camera data: '+bits.join(' · '),detail:'Typical of a photo from a real camera or phone. Metadata can be copied or forged, so this is a hint, not proof.'});
@@ -318,12 +321,20 @@ var holder=el('div','');holder.id='fakeEla';holder.appendChild(ela.canvas);holde
 if(ela.flagged>0&&ela.flagged<=ela.total*0.1)items.push({sev:'low',title:'ELA: '+ela.flagged+' of '+ela.total+' zones compress differently from the rest',detail:'A few isolated zones. This can mean part of the picture was edited, but sharp edges and text trigger it too. Look at the map.'});
 else if(ela.flagged>ela.total*0.1)items.push({sev:'info',title:'ELA: uneven across much of the image',detail:'Detailed textures, noise and sharp edges cause this. It does not point to one specific edit.'});
 else items.push({sev:'info',title:'ELA: compression level looks uniform',detail:'No obvious local edit found. This does not rule out AI generation or edits to the whole picture.'});
-}catch(e){items.push({sev:'info',title:'ELA could not run on this file',detail:/^Rust/.test(String(e&&e.message))?String(e.message):''});}
+}catch(e){items.push({sev:'info',title:'ELA could not run on this file',detail:/^The fast checker/.test(String(e&&e.message))?String(e.message):''});}
 }else if(fmt==='jpeg'&&big)items.push({sev:'info',title:'File too large for in-browser ELA',detail:'Only the first 40 MB were read for metadata.'});
 else if(fmt!=='jpeg')items.push({sev:'info',title:'ELA skipped',detail:'It works on JPEG files. PNG and other lossless formats carry no compression history.'});
+if(!big){
+try{await FASTLAB.ready;var bm2=await createImageBitmap(file),sc2=Math.min(1,640/Math.max(bm2.width,bm2.height)),w2=Math.round(bm2.width*sc2),h2=Math.round(bm2.height*sc2);
+if(w2>=48&&h2>=48){var cv2=document.createElement('canvas');cv2.width=w2;cv2.height=h2;var cx2=cv2.getContext('2d',{willReadFrequently:true});cx2.drawImage(bm2,0,0,w2,h2);
+var cl=FASTLAB.clone(cx2.getImageData(0,0,w2,h2).data,w2,h2);
+if(cl.best>=25)items.push({sev:'low',title:'Copy-move check: the same part appears twice ('+cl.best+' matching blocks)',detail:'The same patch of the picture seems to be repeated, shifted by about '+cl.dx+' and '+cl.dy+' px (in a copy reduced to '+w2+' × '+h2+'). This can mean something was cloned to hide or add an object. Tiles, bricks, windows and patterns repeat naturally, so it is a hint, not proof.'});
+else items.push({sev:'info',title:'Copy-move check: no repeated part found',detail:'Checked in your browser. Edits that change the pixels, a heavy resize or a heavy recompression can hide a copy.'});
+}}catch(e){}
+}
 }else{
 try{await FASTLAB.ready;await analyzeVideo(file,items,nodes);}
-catch(e){items.push({sev:'info',title:'Frames could not be read in this browser',detail:(/^Rust/.test(String(e&&e.message))?String(e.message)+'. ':'')+'Only metadata and markers were checked. The browser may not support this video codec.'});}
+catch(e){items.push({sev:'info',title:'Frames could not be read in this browser',detail:(/^The fast checker/.test(String(e&&e.message))?String(e.message)+'. ':'')+'Only metadata and markers were checked. The browser may not support this video codec.'});}
 }
 if(!big&&window.crypto&&crypto.subtle&&size<=40*1048576){
 try{var buf=await file.arrayBuffer(),h=await crypto.subtle.digest('SHA-256',buf),hex=Array.prototype.map.call(new Uint8Array(h),function(x){return('0'+x.toString(16)).slice(-2);}).join('');

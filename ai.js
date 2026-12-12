@@ -257,6 +257,22 @@ if(Date.now()-last>=tipState.every*1000)fetchTip(null);else{var c=jget('ai_tip_c
 tipTimer=setInterval(function(){if(!document.hidden&&Date.now()-parseInt(store.get('ai_tip_last')||'0',10)>=tipState.every*1000)fetchTip(null);},30000);
 }
 
+/* Collects the weekly headlines and the AI text in the background, so the card only says "ready" when it is. */
+function weeklyPrefetch(done,fail){
+var key=weekKey(),saved=jget('ai_v9_weekly',null),ac=jget('ai_v9_weekly_ai',null);
+function ok(){try{if(done)done();}catch(e){}}
+function bad(){try{if(fail)fail();}catch(e){}}
+if(saved&&saved.key===key&&saved.data&&ac&&ac.key===key&&ac.text){ok();return;}
+if(!netUp()){bad();return;}
+var p=(saved&&saved.key===key&&saved.data)?Promise.resolve(saved.data):weeklyFetch().then(function(d){jset('ai_v9_weekly',{key:key,at:Math.floor(Date.now()/1000),data:d});return d;});
+p.then(function(d){
+if(ac&&ac.key===key&&ac.text){ok();return;}
+var list=[],n=0;Object.keys(WK_TITLES).forEach(function(k){((d.sections&&d.sections[k])||[]).forEach(function(x){if(!safeUrl(x.url))return;n++;list.push({n:n,k:k,x:x});});});
+if(!list.length){bad();return;}
+var prompt=Object.keys(WK_TITLES).map(function(k){return WK_TITLES[k].replace(/^\S+\s/,'')+':\n'+list.filter(function(i){return i.k===k;}).map(function(i){return '['+i.n+'] '+String(i.x.title).slice(0,160)+' ('+i.x.source+')';}).join('\n');}).join('\n\n');
+return aiAsk('weekly',{text:prompt.slice(0,6000)}).then(function(j){if(j&&j.answer)jset('ai_v9_weekly_ai',{key:key,text:String(j.answer).slice(0,4000)});ok();},function(){ok();});
+}).catch(function(){bad();});
+}
 function openWeekly(){
 var b=$('v9WeeklyBody');b.textContent='';store.set('ai_weekly_seen',weekKey());var wc=$('weeklyCard');if(wc)wc.style.display='none';
 var key=weekKey(),saved=jget('ai_v9_weekly',null);
@@ -280,6 +296,7 @@ box.appendChild(el('div','v9-note','Sources: '+((d.sources||[]).join(', ')||'-')
 }
 function load(force){
 if(!netUp()){if(saved&&saved.data)render(saved.data,'saved '+ago(saved.at)+', you are offline');else box.textContent='You are offline and no report has been saved yet.';return;}
+if(saved&&saved.data&&!force&&saved.key===key&&Math.floor(Date.now()/1000)-saved.at<21600){render(saved.data,'updated '+ago(saved.at));return;}
 if(saved&&saved.data&&!force)render(saved.data,'saved '+ago(saved.at)+', refreshing…');else{box.textContent='';box.appendChild(el('div','v9-spin'));}
 weeklyFetch().then(function(d){saved={key:key,at:Math.floor(Date.now()/1000),data:d};jset('ai_v9_weekly',saved);render(d,d.fallback?'limited: only Hacker News was reachable':'');logAct('weekly','opened');})
 .catch(function(){if(saved&&saved.data)render(saved.data,'saved '+ago(saved.at)+', could not refresh');else{box.textContent='';box.appendChild(el('div','v9-note','Could not collect the report right now. Try again later.'));}});

@@ -5,16 +5,38 @@
 var FASTLAB={engine:'none',why:'not loaded',ready:null,ex:null,ms:0};
 (function(){
 var KAT={sum:3744.333333333311,ca:48862865,cc:491500.99999999994,cn:133223,noise:34273.25,l1:-723,l2:38951923,cnt:945,cg:1922726};
-function ela(A,B,w,h){var e=FASTLAB.ex;if(!e)throw new Error('Rust/WebAssembly is not available ('+FASTLAB.why+')');
+function ela(A,B,w,h){var e=FASTLAB.ex;if(!e)throw new Error('The fast checker is not available ('+FASTLAB.why+')');
 var t=performance.now();e.fl_reset();var n=w*h*4,pa=e.fl_alloc(n),pb=e.fl_alloc(n),pc=e.fl_alloc(256*8),pn=e.fl_alloc(256*4);if(!pa||!pb||!pc||!pn)throw new Error('not enough memory for the analysis');
 var m=new Uint8Array(e.memory.buffer);m.set(A,pa);m.set(B,pb);new Float64Array(e.memory.buffer,pc,256).fill(0);new Uint32Array(e.memory.buffer,pn,256).fill(0);
 var sum=e.fl_ela(pa,pb,w,h,pc,pn);A.set(new Uint8Array(e.memory.buffer,pa,n));
 var r={sum:sum,cells:new Float64Array(e.memory.buffer.slice(pc,pc+2048)),cnt:new Uint32Array(e.memory.buffer.slice(pn,pn+1024))};FASTLAB.ms=Math.round(performance.now()-t);return r;}
-function frame(d,w,h){var e=FASTLAB.ex;if(!e)throw new Error('Rust/WebAssembly is not available ('+FASTLAB.why+')');
+function frame(d,w,h){var e=FASTLAB.ex;if(!e)throw new Error('The fast checker is not available ('+FASTLAB.why+')');
 e.fl_reset();var n=w*h,pd=e.fl_alloc(n*4),pg=e.fl_alloc(n*4),po=e.fl_alloc(32);if(!pd||!pg||!po)throw new Error('not enough memory for the analysis');
 new Uint8Array(e.memory.buffer).set(d,pd);e.fl_frame(pd,w,h,pg,po);var o=new Float64Array(e.memory.buffer.slice(po,po+32));
 return{gray:new Float32Array(e.memory.buffer.slice(pg,pg+n*4)),noise:o[0],l1:o[1],l2:o[2],cnt:o[3]};}
 FASTLAB.ela=ela;FASTLAB.frame=frame;
+function need(){var e=FASTLAB.ex;if(!e)throw new Error('The fast checker is not available ('+FASTLAB.why+')');return e;}
+function utf8(str){return new TextEncoder().encode(String(str));}
+/* photo metadata: {off:-2 unsupported|-1 none|0 read, ex:{make,model,software,taken,owner,serial,lens,gps,alt,gpsDate,hasGpsBlock}} */
+function exif(b){var e=need();e.fl_reset();var n=b.length,pb=e.fl_alloc(n+16),po=e.fl_alloc(1056);if(!pb||!po)throw new Error('not enough memory');
+new Uint8Array(e.memory.buffer).set(b,pb);var r=e.fl_exif(pb,n,po);if(r===-1||r===-2)return{off:r,ex:null};if(r!==0)return{off:0,ex:null};
+var fl=new Uint32Array(e.memory.buffer,po,1)[0],f=new Float64Array(e.memory.buffer,po+8,3),m=new Uint8Array(e.memory.buffer,po,1056),ex={};
+function st(i){var s='',k=po+32+i*128,u=new Uint8Array(e.memory.buffer,k,128);for(var j=0;j<128&&u[j];j++)s+=String.fromCharCode(u[j]);return s.trim();}
+var names=['make','model','software','taken','owner','serial','lens','gpsDate'],i;for(i=0;i<8;i++){var v=st(i);if(v)ex[names[i]]=v;}
+if(fl&1)ex.gps={lat:f[0],lon:f[1]};if(fl&4)ex.alt=f[2];if(fl&2)ex.hasGpsBlock=true;return{off:0,ex:ex};}
+/* same part of the picture pasted twice: rgba of w*h (max 640 each). */
+function clone(d,w,h){var e=need();e.fl_reset();var n=w*h*4,pd=e.fl_alloc(n),po=e.fl_alloc((8+800)*4);if(!pd||!po)throw new Error('not enough memory');
+new Uint8Array(e.memory.buffer).set(d,pd);var r=e.fl_clone(pd,w,h,po);if(r!==0)throw new Error('the picture is too small or too big for this check');
+var o=new Int32Array(e.memory.buffer.slice(po,po+(8+800)*4)),pts=[];for(var i=0;i<o[5];i++)pts.push([o[8+i*2],o[9+i*2]]);
+return{best:o[0],dx:o[1],dy:o[2],pairs:o[3],blocks:o[4],points:pts};}
+function pw(str){var e=need();e.fl_reset();var u=utf8(str).slice(0,1024),pp=e.fl_alloc(u.length+16),po=e.fl_alloc(32);if(!pp||!po)throw new Error('not enough memory');
+new Uint8Array(e.memory.buffer).set(u,pp);e.fl_pw(pp,u.length,po);var o=new Float64Array(e.memory.buffer.slice(po,po+32));
+return{bits:o[0],flags:o[1],chars:o[2],pool:o[3]};}
+function text(str){var e=need();e.fl_reset();var u=utf8(str).slice(0,60000),pp=e.fl_alloc(u.length+16),po=e.fl_alloc(80);if(!pp||!po)throw new Error('not enough memory');
+new Uint8Array(e.memory.buffer).set(u,pp);e.fl_text(pp,u.length,po);var o=new Float64Array(e.memory.buffer.slice(po,po+80));
+return{chars:o[0],words:o[1],letters:o[2],caps:o[3],digits:o[4],marks:o[5],links:o[6],capRun:o[7],repeats:o[8],sentences:o[9]};}
+FASTLAB.exif=exif;FASTLAB.clone=clone;FASTLAB.pw=pw;FASTLAB.text=text;
+
 function same(a,b){return Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b));}
 function selfTest(){var w=37,h=29,A=new Uint8ClampedArray(w*h*4),B=new Uint8ClampedArray(w*h*4),s=12345,i;
 for(i=0;i<A.length;i++){s=(s*1103515245+12345)&0x7fffffff;A[i]=s>>8&255;B[i]=(A[i]+(s>>3&15))&255;}
