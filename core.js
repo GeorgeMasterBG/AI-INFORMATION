@@ -169,7 +169,10 @@ im.src=u;});
 /* read a file in the browser only to show it to the AI: it is never run, opened as a page or sent anywhere else */
 function fileForAi(file){
 if(!file)return Promise.reject(new Error('No file.'));
-if(file.size>8*1048576)return Promise.reject(new Error('The file is bigger than 8 MB.'));
+var isImg=/^image\/(png|jpeg|webp|gif)$/.test(file.type),isTxt=/^text\//.test(file.type)||/json|xml|javascript|x-sh|x-python/.test(file.type)||TEXTEXT.test(file.name);
+/* The AI only ever sees a small part: a text file is read only up to its first 24,000 characters, a picture is shrunk first, a binary file is described by hash and strings. The limits below only protect the phone's memory, because the browser has to read the whole file for a picture or a hash. */
+if(!isTxt&&isImg&&file.size>30*1048576)return Promise.reject(new Error('The picture is bigger than 30 MB.'));
+if(!isTxt&&!isImg&&file.size>100*1048576)return Promise.reject(new Error('The file is bigger than 100 MB. The browser has to read the whole file to describe it, so very large files are not accepted.'));
 if(/^image\/(png|jpeg|webp|gif)$/.test(file.type))return imgToDataUrl(file).then(function(d){return{task:'chat_image',image:d,name:file.name,kind:'image'};});
 if(/^text\//.test(file.type)||/json|xml|javascript|x-sh|x-python/.test(file.type)||TEXTEXT.test(file.name))
 return file.slice(0,24000).text().then(function(t){return{task:'chat_file',text:'File name: '+file.name+' ('+file.size+' bytes)\n'+t,name:file.name,kind:'text'};});
