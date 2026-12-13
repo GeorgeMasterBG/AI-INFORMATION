@@ -217,7 +217,7 @@ wrap.appendChild(el('div','std-foot','Standard Mode · results come from free pu
 var q='',tab='all',data={},shown=10,t0=0,seq=0;
 var qL='',qE='',qlc={};
 var WIKIL={bg:1,en:1,de:1,fr:1,es:1,it:1,pt:1,nl:1,pl:1,ru:1,uk:1,tr:1,ar:1,ja:1,zh:1,ko:1,sv:1,cs:1,ro:1,el:1,hu:1,fi:1,da:1,no:1,sr:1,hr:1,sk:1,sl:1,he:1,id:1,vi:1,th:1,fa:1,hi:1,ca:1,lt:1,lv:1,et:1,mk:1,sq:1};
-function lang(){return qL&&WIKIL[qL]?qL:(/[Ѐ-ӿ]/.test(q)?'bg':'en');}
+function lang(){return qL&&WIKIL[qL]?qL:(/[іїєґІЇЄҐ]/.test(q)?'uk':/[ыэёЫЭЁ]/.test(q)?'ru':/[Ѐ-ӿ]/.test(q)?'bg':'en');}
 /* AI works out which language the search is in (and an English version) so every language finds results; falls back to the old guess */
 function detectLang(v){var k=v.toLowerCase();if(qlc[k])return Promise.resolve(qlc[k]);try{if(typeof aiAsk!=='function'||!API.ai)return Promise.resolve(null);}catch(e){return Promise.resolve(null);}
 return Promise.race([aiAsk('qlang',{text:v.slice(0,120)}).then(function(j){var r={l:String(j.lang||'').toLowerCase(),e:String(j.en||'')};qlc[k]=r;return r;}),new Promise(function(res){setTimeout(function(){res(null);},4000);})]).catch(function(){return null;});}

@@ -1,8 +1,8 @@
 'use strict';
-const CACHE = 'aiinfo-v152';
+const CACHE = 'aiinfo-v155';
 // registered as sw.js?n=1 when the visitor only turned on notifications: no caching, no fetch handling
 const NOTIFY_ONLY = /[?&]n=1/.test(self.location.search);
-const SHELL = ['./', '/style.css?v=230', '/ai.js?v=230', '/sources.js?v=230', '/core.js?v=230', '/search.js?v=230', '/fastlab.js?v=230', '/scamlab.js?v=230', '/welcome.js?v=230', '/compare.js?v=230', '/tools.js?v=230', '/quiz.js?v=230', '/dict.js?v=230', '/language.js?v=230', '/settings.js?v=230', '/legal.js?v=230', '/weather.js?v=230', '/feed.js?v=230', '/quote.js?v=230', '/extras.js?v=230', '/app.js?v=230', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const SHELL = ['./', '/style.css?v=233', '/ai.js?v=233', '/sources.js?v=233', '/core.js?v=233', '/search.js?v=233', '/fastlab.js?v=233', '/scamlab.js?v=233', '/welcome.js?v=233', '/compare.js?v=233', '/tools.js?v=233', '/quiz.js?v=233', '/dict.js?v=233', '/language.js?v=233', '/settings.js?v=233', '/legal.js?v=233', '/weather.js?v=233', '/feed.js?v=233', '/quote.js?v=233', '/extras.js?v=233', '/app.js?v=233', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 // read-only API answers that are safe to show instantly and refresh in the background
 const API_OK = /^\/api\/x\/(feed|search|article|news|digest|weather|define)$/;
 const FRESH = 5 * 60 * 1000, STALE = 6 * 3600 * 1000, MAXN = 60;
