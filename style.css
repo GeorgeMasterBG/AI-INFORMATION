@@ -115,7 +115,7 @@ background:linear-gradient(100deg,transparent 0,transparent 36%,#eaffd0 45%,#7df
 @keyframes glint{0%{background-position:160% 0}42%,100%{background-position:-60% 0}}
 @keyframes sunglint{0%,22%,100%{color:var(--accent);text-shadow:none;transform:none}6%{color:#eaffd0;text-shadow:0 0 6px #7dff4f,0 0 14px #00ff88,0 0 22px #b6ff3a;transform:translateY(-1px) scale(1.12)}12%{color:var(--accent);text-shadow:0 0 4px #00ff88}}
 @media (prefers-reduced-motion:reduce){.header h1::after{animation:none;background:none}}
-html.a11y-l body{zoom:1.15}html.a11y-xl body{zoom:1.3}
+html.a11y-p body{zoom:var(--a11y-z,1)}
 html.a11y-hc body{--bg:#000;--bg2:#000;--bg3:#0d0d0d;--text:#fff;--text2:#fff;--border:#fff;--border2:#fff;--accent:#00ff88;--accent2:#5cc8ff;--gold:#ffe14d}
 html.a11y-hc body.light-theme{--bg:#fff;--bg2:#fff;--bg3:#f2f2f2;--text:#000;--text2:#000;--border:#000;--border2:#000;--accent:#004d2e;--accent2:#00378a;--gold:#5c4400}
 html.a11y-hc a{text-decoration:underline}html.a11y-hc button,html.a11y-hc input,html.a11y-hc select,html.a11y-hc textarea{border-width:2px!important}
@@ -708,3 +708,11 @@ html[data-os="windows"] body{text-rendering:optimizeLegibility}
 .v9-off{flex:none;margin-left:auto;margin-right:8px;padding:6px 10px;border-radius:999px;border:1px solid var(--line-2,rgba(128,128,128,.4));background:var(--bg);color:var(--text2,var(--text));font-size:12px;cursor:pointer;white-space:nowrap}
 .v9-off:hover,.v9-off:focus-visible{outline:2px solid var(--accent)}
 .v9-ph .v9-off+.v9-x{margin-left:0}
+/* v255: header chips wrap instead of running off-screen */
+.hdr-tools{flex-wrap:wrap;min-width:0;max-width:100%;justify-content:flex-start}
+@media (max-width:700px){.hdr-tools{flex:1 1 100%;margin-left:0}}
+/* v257: colour names keep their own colour; icon-only header chips */
+.v9-btn.v9-sw{color:var(--sw)!important}
+body.light-theme .v9-btn.v9-sw{color:var(--swl)!important}
+#colorBtn,#ageBtn,#ftBtn{padding:0;width:48px}
+@media (max-width:520px){#colorBtn,#ageBtn,#ftBtn{width:42px}}

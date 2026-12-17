@@ -66,7 +66,7 @@ var groups=[
 ['News and discovery','Breaking news (LIVE RADAR), Trending, the Feed with the AI Finder and the AI summary of the day, the Weekly security report (it prepares itself in the background) and AI Tip. Example: open a headline, then save or share it.'],
 ['AI Chat and learning','AI Chat answers with open AI models run on the site’s own server and public sources; you can add a picture or a file. It never creates pictures or videos. The Security Quiz gives short lessons. Example: ask a factual question and open the cited source.'],
 ['Language and everyday tools','Translator, Dictionary, Language, Calculator, Reminders and Weather. Example: translate a short phrase or set a reminder.'],
-['Your settings and privacy','Features switches whole parts of the site on or off. Accessibility, Colour and theme (also automatic), Content filter, Low data, Quick clear, storage choices and Cookie settings are in the site. Favorites, My functions, Share, Export and a Session file keep your work. Install adds the site as an app.'+(window.AI_BETA?'':' Beta shows where new features are tried first.')]
+['Your settings and privacy','The 🎛️ Features button switches whole parts of the site on or off (it asks before turning one off, and most panels also have a 🚫 Turn off button). Accessibility (text size, contrast, motion), the 🎨 Colour button and theme (also automatic), the 🛡️ Content filter, Low data, Quick clear, storage choices and Cookie settings are in the site. Favorites, My functions, Share, Export and a Session file keep your work. Install adds the site as an app.'+(window.AI_BETA?'':' Beta shows where new features are tried first.')]
 ];groups.forEach(function(g){b.appendChild(el('h3','',g[0]));b.appendChild(el('p','',g[1]));});
 b.appendChild(el('p','v9-note','“No warning found” does not mean a link is guaranteed safe. AI answers and summaries can be wrong or incomplete; check the original sources. Nothing is sent for a feature you do not use.'));
 btn('Start using the site','pri',v9WelcomeNext);btn('Back','',function(){tutorialRender('choose');});btn('Skip tutorial','',v9WelcomeNext);
@@ -79,16 +79,16 @@ var lessons=[
 ['🖼️ Check a picture','Choose a picture to inspect editing signals, copy-move areas and photo data.',3],
 ['📡 Read current news','Browse LIVE RADAR and the feed for recent stories.',4],
 ['🤖 Ask the helper','Ask a factual question; check the public sources it returns.',5],
-['💡 Learn a tip','Open a short privacy or security tip.',6],
+['💡 Learn a tip','Open an AI Security, Privacy, Saving Money or Easier Life Digital Tip.',6],
 ['🛡️ Weekly report','Read the weekly security digest and its linked sources.',7],
 ['🤖 AI Finder','Open the AI Finder in the Feed: tell the AI what to read and it finds articles for you.',8],
 ['🌍 Translate','Translate text or a web page.',9],
 ['📖 Dictionary','Look up a word and its definitions.',10],
 ['🧰 Tools','Open Tools: password generator and quick password check, photo location, QR reader, translate from a photo, picture background and more.',11],
-['🌤️ Weather','See current weather information.',12],
-['👶 Age and content settings','Set an age choice and content filter.',13],
-['♿️ Accessibility','Adjust text, contrast and motion settings.',14],
-['🎨 Appearance','Change accent color and theme.',15],
+['🌤️ Weather','The place is “Unknown location” until you choose one. Tick “Remember my place” if you want the site to keep it.',12],
+['🛡️ Content filter','Open the 🛡️ button at the top to see how the content filter works. The site does not ask for your age.',13],
+['♿️ Accessibility','Set the text size with the bar (50% to 200%) or the A− / A+ buttons, and change contrast and motion.',14],
+['🎨 Appearance','Open the 🎨 button at the top to change the accent colour, or use the 🌙 button for the theme. You can also upload your own background picture.',15],
 ['📰 Feed','Read the latest public posts and news; Auto Loading and the Load more buttons are at the end of the list.',16],
 ['🧹 Storage and consent','Review storage choices and clear saved data.',17],
 ['🧮 Calculator','Try a calculation.',18],
@@ -129,7 +129,7 @@ th.addEventListener('pointermove',function(e){if(drag)go(e);});
 function end(){if(!drag)return;drag=false;th.classList.remove('drag');last=Date.now();clearTimeout(tm);tm=setTimeout(upd,3600);upd();}
 th.addEventListener('pointerup',end);th.addEventListener('pointercancel',end);
 w._git=setInterval(function(){if(w.style.display==='flex')upd();},700);upd();}
-function buildWelcome(){var w=el('div');w.id='v9Welcome';var header=document.querySelector('.header');if(header&&!$('tutorialBtn')){var help=mkBtn('? Guide','',openTutorial);help.id='tutorialBtn';help.setAttribute('aria-label','Open tutorial');header.appendChild(help);}document.body.appendChild(w);tutorialRender('choose');try{new MutationObserver(guideLock).observe(w,{attributes:true,attributeFilter:['style']});}catch(e){}return w;}
+function buildWelcome(){var w=el('div');w.id='v9Welcome';var header=document.querySelector('.header');if(header&&!$('tutorialBtn')){var help=mkBtn('? Guide','',openTutorial);help.id='tutorialBtn';help.setAttribute('aria-label','Open tutorial');(document.querySelector('.hdr-tools')||header).appendChild(help);}document.body.appendChild(w);tutorialRender('choose');try{new MutationObserver(guideLock).observe(w,{attributes:true,attributeFilter:['style']});}catch(e){}return w;}
 /* ---- SHARE ---- */
 function shareText(){
 var lines=['AI Information'+(currentQuery?' – '+currentQuery:''),''];

@@ -441,8 +441,8 @@ var body=mkPanel('v9Color','🎨 Accent colour');body.parentNode.id='v9Color';
 body.appendChild(el('p','lg-p','Choose the colour used for buttons, borders and highlights. The background does not change.'));
 var row=el('div','');row.style.cssText='display:flex;flex-wrap:wrap;gap:10px;margin:12px 0';body.appendChild(row);
 var btns=[];
-function sw(label,bg,val){var b=el('button','v9-btn',label);b.type='button';b.setAttribute('aria-label',label);b.style.cssText='min-width:96px;padding:12px;border:2px solid '+(bg||'var(--accent)')+';';if(bg&&bg!=='rainbow')b.style.background='color-mix(in srgb,'+bg+' 22%,var(--bg2))';if(bg==='rainbow')b.style.background='linear-gradient(90deg,#ff5c5c33,#ffd93d33,#4da3ff33,#c084fc33)';b.onclick=function(){set(val);};b.dataset.v=String(val);row.appendChild(b);btns.push(b);}
-C.forEach(function(c,i){sw((i?'':'● ')+c[0],c[1]||'#00ff88',i);});
+function sw(label,bg,val,lt){var b=el('button','v9-btn',label);if(bg&&bg!=='rainbow'){b.classList.add('v9-sw');b.style.setProperty('--sw',bg);b.style.setProperty('--swl',lt||bg);}b.type='button';b.setAttribute('aria-label',label);b.style.cssText='min-width:96px;padding:12px;border:2px solid '+(bg||'var(--accent)')+';';if(bg&&bg!=='rainbow')b.style.background='color-mix(in srgb,'+bg+' 22%,var(--bg2))';if(bg==='rainbow')b.style.background='linear-gradient(90deg,#ff5c5c33,#ffd93d33,#4da3ff33,#c084fc33)';b.onclick=function(){set(val);};b.dataset.v=String(val);row.appendChild(b);btns.push(b);}
+C.forEach(function(c,i){sw((i?'':'● ')+c[0],c[1]||'#00ff88',i,c[2]||'#006644');});
 sw('🌈 Auto','rainbow','auto');
 function mark(){var cur=store.get('ai_accent')||'0';btns.forEach(function(b){b.style.outline=b.dataset.v===cur?'3px solid var(--text)':'none';});}
 body.appendChild(el('p','v9-note','“Auto” slowly goes through all the colours of the rainbow (it stays still if your device asks for reduced motion). Your choice is remembered if you allowed preferences.'));
@@ -465,7 +465,7 @@ var up=mkBtn('📁 Upload my own picture','pri',function(){upIn.click();});
 bgBox.appendChild(upIn);
 [up,rm].forEach(function(x){x.style.margin='0';btnRow.appendChild(x);});bgBox.appendChild(btnRow);bgBox.appendChild(bgSt);
 try{var sv=store.get('ai_bgimg');if(sv&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(sv))bgShow(sv);}catch(e){}
-var hb=document.querySelector('.hdr-tools');var cb=el('button','hdr-chip','🎨 Colour');cb.id='colorBtn';cb.type='button';cb.setAttribute('aria-label','Accent colour');cb.onclick=function(){mark();openPanel('v9Color');};
+var hb=document.querySelector('.hdr-tools');var cb=el('button','hdr-chip','🎨');cb.id='colorBtn';cb.type='button';cb.setAttribute('aria-label','Accent colour');cb.onclick=function(){mark();openPanel('v9Color');};
 if(hb)hb.appendChild(cb);
 var v=store.get('ai_accent');if(v)set(v);else mark();
 }
@@ -486,7 +486,7 @@ body.appendChild(fl);
 if(false){var t=el('label','lg-p','');var cb=document.createElement('input');cb.type='checkbox';cb.checked=kidsOn();cb.onchange=function(){store.set('ai_kids',cb.checked?'1':'0');if(window.AI_FEED_REFRESH)window.AI_FEED_REFRESH();};t.appendChild(cb);t.appendChild(document.createTextNode(' Hide adult, violent, drug and gambling content (recommended)'));t.style.display='block';t.style.margin='14px 0';body.appendChild(t);}
 body.appendChild(el('p','v9-note','No filter is perfect: Wikimedia Commons and the Internet Archive do not filter adult material themselves, so this site filters it by category and by words.'));
 }
-var hb=document.querySelector('.hdr-tools');var ab=el('button','hdr-chip','🛡️ Filter');ab.id='ageBtn';ab.type='button';ab.setAttribute('aria-label','Content filter');ab.onclick=function(){build();openPanel('v9Age');};
+var hb=document.querySelector('.hdr-tools');var ab=el('button','hdr-chip','🛡️');ab.id='ageBtn';ab.type='button';ab.setAttribute('aria-label','Content filter');ab.onclick=function(){build();openPanel('v9Age');};
 if(hb)hb.appendChild(ab);else document.querySelector('.header').appendChild(ab);
 apply();
 window.AI_ASKAGE=function(){};
