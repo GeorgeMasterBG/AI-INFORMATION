@@ -44,25 +44,31 @@ function(){openPanel('v9Remind');},
 function(){openPanel('v9Quiz');},
 function(){openPanel('v9Lang');},
 function(){openPanel('v9Share');},
-function(){openPanel('v9Quote');}
+function(){openPanel('v9Quote');},
+function(){var x=$('lowBtn');if(x)x.click();},
+function(){try{openFavs();}catch(e){openPanel('v9Favs');}},
+function(){openPanel('v9Feat');},
+function(){openPanel('v9Beta');},
+function(){var bs=document.querySelectorAll('#v9Bar button'),k;for(k=0;k<bs.length;k++)if(/Install/.test(bs[k].textContent)){bs[k].click();return;}toast('Install is not offered by your browser now.','#ffaa00',3500);}
 ];tutorialDone();var w=$('v9Welcome');if(w)w.style.display='none';try{actions[index]();}catch(e){toast('Open this feature from its section on the page.','#ffaa00',3500);}}
 function tutorialRender(page){var w=$('v9Welcome');if(!w)return;w.textContent='';var b=el('div','box');w.appendChild(b);
 function btn(label,cls,fn){var x=mkBtn(label,cls,fn);x.style.cssText='width:100%;margin-top:9px;padding:12px;font-size:15px';b.appendChild(x);}
-b.appendChild(el('h2','',page==='choose'?'Welcome to AI INFORMATION':page==='read'?'A guide to the site':'Try the features'));
+var gh=el('div','gHead');gh.appendChild(el('h2','',page==='choose'?'Welcome to AI INFORMATION':page==='read'?'A guide to the site':'Try the features'));
+var gx=el('button','gX','✕');gx.type='button';gx.setAttribute('aria-label','Close the guide');gx.onclick=guideClose;gh.appendChild(gx);b.appendChild(gh);
 if(page==='choose'){
 b.appendChild(el('p','','Explore a search and safety toolkit with sources, news, media, language and everyday tools. Choose how you want to learn. You can skip now and reopen this guide any time with the ? button.'));
 btn('📖 Read the guide','pri',function(){tutorialRender('read');});btn('🖱️ Interactive tour','',function(){tutorialRender('try');});btn('Skip for now','',v9WelcomeNext);
 }else if(page==='read'){
-b.appendChild(el('p','','Use these examples as a quick map. Search results come from public sources; compare them and check important claims at the original pages.'));
+b.appendChild(el('p','','A quick map of the site. Results come from public sources and AI models; compare them and check important claims at the original pages.'));
 var groups=[
-['Search and research','Classic search checks a broad directory of sources. Standard Mode searches public sources, images and news, with filters and source comparison. Example: search “renewable energy”, then compare two different sources or search for a quote’s wider context.'],
-['Safety and media','Scam Lab checks URLs and message text with AI. Fake Image Checker can inspect image signals; the QR reader is in Tools. Example: paste a suspicious address into URL Scanner. No automated check can guarantee a link is safe.'],
-['News and discovery','LIVE RADAR shows recent tech stories; the Feed with the AI Finder and the Weekly security report offer more to explore. Example: open a headline, then save or share it.'],
-['Chat and learning','AI Chat can answer with an open AI model (such as Google Gemma or Meta Llama on Cloudflare Workers AI, not ChatGPT) together with public sources; if the AI is unavailable it falls back to scripts and cited sources. AI Tips and Security Quiz provide short lessons. Example: ask a factual question and open the cited source.'],
-['Language and everyday tools','Translator, Dictionary, language choice, Calculator and Reminders help with everyday tasks. Example: translate a short phrase or set a reminder.'],
-['Personalization and privacy','Weather, age/content filters, theme and accent colors, accessibility settings, storage consent, cache and quick clear are available. Share, export and Beta are also in the site. Example: adjust text size in Accessibility.']
+['Search and research','Classic search checks a broad directory of sources. Standard Mode (🔎 button) searches public sources, images and news with filters, AI language detection, relevance for pictures and an AI summary you can expand. You can compare two results, use “For you”, save favorites (⭐) and open Quote context to see the words around a quote. Example: search “renewable energy”, then compare two sources.'],
+['Scam Lab and safety','URL Scanner and Text Analyzer check a link or a message. Fake Image Checker looks at picture signals (editing, hidden copy-move areas, photo data). Tools holds the password generator and quick password check, photo location, QR reader, translate from a photo and more. No automated check can guarantee that something is safe.'],
+['News and discovery','Breaking news (LIVE RADAR), Trending, the Feed with the AI Finder and the AI summary of the day, the Weekly security report (it prepares itself in the background) and AI Tip. Example: open a headline, then save or share it.'],
+['AI Chat and learning','AI Chat answers with open AI models run on the site’s own server and public sources; you can add a picture or a file. It never creates pictures or videos. The Security Quiz gives short lessons. Example: ask a factual question and open the cited source.'],
+['Language and everyday tools','Translator, Dictionary, Language, Calculator, Reminders and Weather. Example: translate a short phrase or set a reminder.'],
+['Your settings and privacy','Features switches whole parts of the site on or off. Accessibility, Colour and theme (also automatic), Content filter, Low data, Quick clear, storage choices and Cookie settings are in the site. Favorites, My functions, Share, Export and a Session file keep your work. Install adds the site as an app.'+(window.AI_BETA?'':' Beta shows where new features are tried first.')]
 ];groups.forEach(function(g){b.appendChild(el('h3','',g[0]));b.appendChild(el('p','',g[1]));});
-b.appendChild(el('p','v9-note','For safety results, “no warning found” does not mean a link is guaranteed safe. The chat and summaries can be incomplete; check original sources.'));
+b.appendChild(el('p','v9-note','“No warning found” does not mean a link is guaranteed safe. AI answers and summaries can be wrong or incomplete; check the original sources. Nothing is sent for a feature you do not use.'));
 btn('Start using the site','pri',v9WelcomeNext);btn('Back','',function(){tutorialRender('choose');});btn('Skip tutorial','',v9WelcomeNext);
 }else{
 b.appendChild(el('p','','Each card gives a sample use. Press Try to open that feature; the guide will close. Reopen it later with the ? button.'));
@@ -70,7 +76,7 @@ var lessons=[
 ['🔎 Search and compare','Search “climate change” across many sources; in Standard Mode select two results to compare, or try Random comparison.',0],
 ['🛡️ Check a link','Paste a suspicious URL and review the local and available safety checks.',1],
 ['📝 Check a message','Paste a suspicious SMS or email and inspect the warning signs.',2],
-['🖼️ Check media','Choose an image or video to inspect available authenticity signals.',3],
+['🖼️ Check a picture','Choose a picture to inspect editing signals, copy-move areas and photo data.',3],
 ['📡 Read current news','Browse LIVE RADAR and the feed for recent stories.',4],
 ['🤖 Ask the helper','Ask a factual question; check the public sources it returns.',5],
 ['💡 Learn a tip','Open a short privacy or security tip.',6],
@@ -78,7 +84,7 @@ var lessons=[
 ['🤖 AI Finder','Open the AI Finder in the Feed: tell the AI what to read and it finds articles for you.',8],
 ['🌍 Translate','Translate text or a web page.',9],
 ['📖 Dictionary','Look up a word and its definitions.',10],
-['🧰 Privacy tools and QR reader','Open Tools for the password generator, PDF/photo checks and QR reader.',11],
+['🧰 Tools','Open Tools: password generator and quick password check, photo location, QR reader, translate from a photo, picture background and more.',11],
 ['🌤️ Weather','See current weather information.',12],
 ['👶 Age and content settings','Set an age choice and content filter.',13],
 ['♿️ Accessibility','Adjust text, contrast and motion settings.',14],
@@ -90,12 +96,40 @@ var lessons=[
 ['🎮 Security quiz','Try a short security knowledge quiz.',20],
 ['🌐 Language choice','Choose a language for supported parts of the site.',21],
 ['📤 Share and export','Use the page’s Share or Export controls after a search.',22],
+['📶 Low data','Turn Low data on to load text and saved videos only.',24],
+['⭐ Favorites','Open your saved sources, links and AI summaries.',25],
+['🎛️ Features','Switch whole parts of the site on or off.',26],
+['🧪 Beta','See what the Beta version is and open it.',27],
+['📲 Install','Add the site to your device as an app (when your browser offers it).',28],
 ['🔎 Find quote context','Paste any word, phrase or sentence. Search public sources, then inspect readable results for matching wording and surrounding text. Short phrases may be less specific; open the original source for more context.',23]
-];lessons.forEach(function(item){var c=el('div','v9-card');c.style.margin='8px 0';c.appendChild(el('b','',item[0]));c.appendChild(el('p','',item[1]));var x=mkBtn('Try this','',function(){tutorialTry('try',item[2]);});x.style.cssText='padding:8px 14px';c.appendChild(x);b.appendChild(c);});
+];lessons.forEach(function(item){if(window.AI_BETA&&item[2]===27)return;var c=el('div','v9-card');c.style.margin='8px 0';c.appendChild(el('b','',item[0]));c.appendChild(el('p','',item[1]));var x=mkBtn('Try this','',function(){tutorialTry('try',item[2]);});x.style.cssText='padding:8px 14px';c.appendChild(x);b.appendChild(c);});
 btn('Finish tutorial','pri',v9WelcomeNext);btn('Skip tutorial','',v9WelcomeNext);btn('Back','',function(){tutorialRender('choose');});
 }
-w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');}
-function buildWelcome(){var w=el('div');w.id='v9Welcome';var header=document.querySelector('.header');if(header&&!$('tutorialBtn')){var help=mkBtn('? Guide','',openTutorial);help.id='tutorialBtn';help.setAttribute('aria-label','Open tutorial');header.appendChild(help);}document.body.appendChild(w);tutorialRender('choose');return w;}
+w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Guide');b.scrollTop=0;try{guideScroll(w,b);}catch(e){}}
+/* close with the X: first visit = same as Skip (greeting); later visits just close */
+function guideClose(){var first=!welcomeSeen();if(first){v9WelcomeNext();return;}tutorialDone();var w=$('v9Welcome');if(w)w.style.display='none';}
+/* the page is locked while the guide is open, so the side handle moves the guide and not the page behind it */
+function guideLock(){var w=$('v9Welcome');if(!w)return;var open=w.style.display==='flex';
+if(open)document.documentElement.style.overflow='hidden';else if(!(typeof V9!=='undefined'&&V9.stack&&V9.stack.length))document.documentElement.style.overflow='';}
+/* touch: scroll handle for the guide (same idea as in the panels). Standard = thin always-visible track you hold and drag; Quick = handle while scrolling. */
+function guideScroll(w,box){
+var touch=false;try{touch=!!(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches);}catch(e){}
+if(!touch)return;
+if(w._gth&&w._gth.parentNode)w._gth.parentNode.removeChild(w._gth);clearInterval(w._git);
+var th=document.createElement('div');th.className='phT';th.setAttribute('aria-hidden','true');var i=document.createElement('i'),bb=document.createElement('b');th.appendChild(i);th.appendChild(bb);w.appendChild(th);w._gth=th;box.classList.add('has-ph');
+var tm=0,drag=false,last=0;
+function std(){try{return sbMode()==='standard';}catch(e){return false;}}
+function upd(){var sh=box.scrollHeight,ch=box.clientHeight,need=sh>=ch*1.2;th.style.top=box.offsetTop+'px';th.style.height=ch+'px';th.style.right='auto';th.style.left=(box.offsetLeft+box.offsetWidth-26)+'px';
+var mx=Math.max(1,sh-ch),y=Math.min(1,Math.max(0,box.scrollTop/mx));bb.style.transform='translateY('+Math.round(y*(ch-56))+'px)';
+th.classList.toggle('std',std());th.classList.toggle('on',need&&(std()||drag||Date.now()-last<3500));}
+function go(e){var r=th.getBoundingClientRect(),pp=(e.clientY-r.top-28)/Math.max(1,r.height-56);pp=pp<0?0:pp>1?1:pp;box.scrollTop=pp*(box.scrollHeight-box.clientHeight);upd();}
+box.addEventListener('scroll',function(){last=Date.now();upd();clearTimeout(tm);tm=setTimeout(upd,3600);},{passive:true});
+th.addEventListener('pointerdown',function(e){drag=true;th.classList.add('drag');try{th.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();go(e);});
+th.addEventListener('pointermove',function(e){if(drag)go(e);});
+function end(){if(!drag)return;drag=false;th.classList.remove('drag');last=Date.now();clearTimeout(tm);tm=setTimeout(upd,3600);upd();}
+th.addEventListener('pointerup',end);th.addEventListener('pointercancel',end);
+w._git=setInterval(function(){if(w.style.display==='flex')upd();},700);upd();}
+function buildWelcome(){var w=el('div');w.id='v9Welcome';var header=document.querySelector('.header');if(header&&!$('tutorialBtn')){var help=mkBtn('? Guide','',openTutorial);help.id='tutorialBtn';help.setAttribute('aria-label','Open tutorial');header.appendChild(help);}document.body.appendChild(w);tutorialRender('choose');try{new MutationObserver(guideLock).observe(w,{attributes:true,attributeFilter:['style']});}catch(e){}return w;}
 /* ---- SHARE ---- */
 function shareText(){
 var lines=['AI Information'+(currentQuery?' – '+currentQuery:''),''];

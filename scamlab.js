@@ -125,6 +125,7 @@ function openScam(tool){
 hideKeyboard();scamMode=tool==='text'?'text':'url';
 document.getElementById('scamLabOutput').style.display='block';
 document.getElementById('scamOutputTitle').textContent=scamMode==='url'?'URL Scanner (AI)':'Text Analyzer (AI)';
+try{var ttl=document.getElementById('scamOutputTitle');if(ttl&&!document.getElementById('scamOffBtn')){var ob=document.createElement('button');ob.type='button';ob.id='scamOffBtn';ob.className='v9-off';ob.textContent='🚫 Turn off';ob.setAttribute('aria-label','Turn this feature off');ob.onclick=function(){var nm=scamMode==='url'?'URL Scanner':'Text Analyzer',key=scamMode==='url'?'urlscan':'textan';ftAsk(nm,function(){try{FT.set(key,false);}catch(e){}document.getElementById('scamLabOutput').style.display='none';toast(nm+' is turned off. Turn it on again in 🎛️ Features.','var(--accent)',5000);});};ttl.parentNode.insertBefore(ob,ttl.nextSibling);}}catch(e){}
 document.getElementById('scamInput').style.display=scamMode==='url'?'block':'none';document.getElementById('scamUrlNote').style.display=scamMode==='url'?'block':'none';
 var ta=document.getElementById('scamText');
 ta.style.display=scamMode!=='url'?'block':'none';

@@ -91,18 +91,25 @@ var bar=$('v9Bar');if(bar)bar.appendChild(btn);
 
 function initFeatures(){
 var body=mkPanel('v9Feat','🎛️ Features');body.parentNode.id='v9Feat';
-var G=[['Main tools',[['feed','📰 Feed','Articles and the AI Finder'],['news','🚨 Breaking news bar',''],['trending','🔥 Trending bar',''],['chat','🤖 AI Chat','Chat button'],['weather','🌤️ Weather','Button and the chip at the top'],['translator','🌍 Translator',''],['dict','📖 Dictionary',''],['calc','🧮 Calculator',''],['compare','⚖️ Compare',''],['quote','🔎 Quote context',''],['reminders','⏰ Reminders',''],['install','📲 Install','']]],
+var G=[['Main tools',[['feed','📰 Feed','Articles and the AI Finder'],['news','🚨 Breaking news bar',''],['trending','🔥 Trending bar',''],['chat','🤖 AI Chat','Chat button'],['weather','🌤️ Weather','Button and the chip at the top'],['translator','🌍 Translator',''],['dict','📖 Dictionary',''],['calc','🧮 Calculator',''],['compare','⚖️ Compare',''],['quote','🔎 Quote context',''],['reminders','⏰ Reminders',''],['install','📲 Install',''],['stdmode','🔎 Standard Mode button','The button that opens Standard Search'],['lowdata','📶 Low data button',''],['favs','⭐ Favorites and My functions','The Favorites button in Standard Search and the bar of favorite functions']]],
 ['Scam Lab',[['urlscan','🔗 URL Scanner',''],['textan','📝 Text Analyzer',''],['fakeimg','🖼️ Fake image checker',''],['weekly','🛡️ Weekly report',''],['tip','💡 AI Tip',''],['tools','🧰 Tools',''],['quiz','🎮 Quiz','']]],
-['AI helpers',[['aisum','✨ AI Summary of search results','Also stops the automatic request'],['aifeed','📰 AI summary of the day in the Feed','Also stops the automatic request'],['aibtn','🤖 AI buttons inside tools','Explain, translate, check and the two-day comparison'],['foryou','✨ "For you" in Standard Search',''],['aibg','🖼️ AI picture background','Hides the picture; it stays saved']]],
+['AI helpers',[['aisum','✨ AI Summary of search results','Also stops the automatic request'],['aifeed','📰 AI summary of the day in the Feed','Also stops the automatic request'],['aibtn','🤖 AI buttons inside tools','Explain, translate, check and the two-day comparison'],['foryou','✨ "For you" in Standard Search','']]],
 ['Look',[['splash','✨ Start animation','']]]];
+if(!window.AI_BETA)G[0][1].push(['beta','🧪 Beta button','']);
+G[0][1].push(['aibg','🖼️ Picture background','Hides the picture; it stays saved']);
 body.appendChild(el('p','lg-p','Switch features off to hide them and stop them from running. Switch them on again here at any time. Nothing is deleted. The choice is saved on this device if you allowed storage.'));
 var boxes={};
 G.forEach(function(g){var h=el('h3','',g[0]);h.style.margin='16px 0 6px';body.appendChild(h);g[1].forEach(function(f){
 var l=el('label','');l.style.cssText='display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--border2);border-radius:10px;background:var(--bg2);cursor:pointer';
 var c=document.createElement('input');c.type='checkbox';c.style.marginTop='3px';c.checked=FT.on(f[0]);boxes[f[0]]=c;
-c.onchange=function(){FT.set(f[0],c.checked);};
+c.onchange=function(){if(c.checked){FT.set(f[0],true);return;}var nm=String(f[1]).replace(/^[^A-Za-z]+/,'');ftAsk(nm,function(){FT.set(f[0],false);},function(){c.checked=true;});};
 var t=el('span','');t.appendChild(document.createTextNode(f[1]));if(f[2]){var n=el('small','',f[2]);n.style.cssText='display:block;opacity:.75';t.appendChild(n);}
 l.appendChild(c);l.appendChild(t);body.appendChild(l);});});
+var qa=el('label','v9-note');qa.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;cursor:pointer';var qc=document.createElement('input');qc.type='checkbox';qc.style.marginTop='3px';qc.checked=store.get('ai_ft_noask')!=='1';qc.onchange=function(){store.set('ai_ft_noask',qc.checked?'0':'1');};qa.appendChild(qc);qa.appendChild(el('span','','Ask me before a feature is turned off'));body.insertBefore(qa,body.children[1]||null);
+var syncAsk=function(){qc.checked=store.get('ai_ft_noask')!=='1';};
+/* the boxes show the real state every time the menu opens (a feature can be switched off from its own window) */
+var syncBoxes=function(){try{syncAsk();}catch(e){}try{Object.keys(boxes).forEach(function(k){boxes[k].checked=FT.on(k);});}catch(e){}};
+body.parentNode.addEventListener('v9open',syncBoxes);window.AI_FT_SYNC=syncBoxes;
 var th=el('h3','','Theme');th.style.margin='16px 0 6px';body.appendChild(th);
 body.appendChild(el('div','v9-note','Let the site pick dark or light for you. It uses the sunrise and sunset and, if you choose, the weather of the place set in Weather (the same data as the weather chip; nothing else is sent). If you press the 🌙/☀️ button yourself, automatic theme turns off.'));
 var trow=el('div','');trow.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:8px 0';body.appendChild(trow);
@@ -128,7 +135,7 @@ var abtns=[];
 function mark(){var c=curAnim();abtns.forEach(function(b){b.style.outline=b.dataset.v===c?'3px solid var(--text)':'none';});}mark();
 try{featExtras(body);}catch(e){}
 var all=mkBtn('Turn everything on','pri',function(){Object.keys(FT.off()).forEach(function(k){FT.set(k,true);});Object.keys(boxes).forEach(function(k){boxes[k].checked=true;});toast('All features are on','var(--accent)',2500);});all.style.marginTop='14px';body.appendChild(all);
-body.appendChild(el('p','v9-note','Always on: Accessibility, Language, Quick clear, Content filter, Colour, and this menu.'));
+body.appendChild(el('p','v9-note','Always on: Accessibility, Language, Quick clear, Content filter, Colour, Cookie settings and this menu.'));
 var hb=document.querySelector('.hdr-tools');var b=el('button','hdr-chip','🎛️ Features');b.id='ftBtn';b.type='button';b.setAttribute('aria-label','Features: switch features on or off');b.onclick=function(){openPanel('v9Feat');};
 if(hb)hb.appendChild(b);
 FT.css();FT.tag();[400,1500,4000].forEach(function(ms){setTimeout(FT.tag,ms);});
@@ -437,20 +444,31 @@ xpost('summary',{query:q,items:items,model:model||'',lang:/[\u0400-\u04FF]/.test
 st.busy=false;if(!j.summary)throw new Error('empty');st.versions.push({model:j.model||model||'',text:j.summary,n:items.length});st.cur=st.versions.length-1;if(sumSt===st)drawSum();
 }).catch(function(e){st.busy=false;st.err=/needs-server|501|needs Workers AI/.test(String(e&&e.message))?'AI summary needs the Cloudflare Worker with Workers AI switched on.':'The AI model did not answer ('+String((e&&e.message)||e).slice(0,160)+'). Try another model.';if(sumSt===st)drawSum();});
 }
-var kfBad={},kfBusy={};
-function kfFilter(list){
-var k=q+'|'+tab,bad=kfBad[k];
-try{var _g=ageG();if(!(_g==='u13'||_g==='13-15'||_g==='16-17'||store.get('ai_kids')==='1'))return list;}catch(e){return list;}
-if(!bad){if(!kfBusy[k]&&list.length&&typeof aiAsk==='function'){kfBusy[k]=1;var first=list.slice(0,60);var txt=first.map(function(r,i){return(i+1)+'. '+String(r.title||'').slice(0,120)+' — '+String(r.text||'').slice(0,160);}).join('\n');
-aiAsk('kidfilter',{text:txt}).then(function(j){var m={};(j.unsafe||[]).forEach(function(n){var r=first[n-1];if(r&&r.url)m[r.url]=1;});kfBad[k]=m;kfBusy[k]=0;if(k===q+'|'+tab&&curList)renderList(curList);}).catch(function(){kfBad[k]={};kfBusy[k]=0;});}
-return list;}
-return list.filter(function(r){return !bad[r.url];});}
+var KFC={},KFN=0,kfRedraw=null,kfWarned=0;
+window.KF_PEND=0;
+function kfOn(){try{return kidsOn();}catch(e){return true;}}
+/* one line for the AI: title, text, the exact link of the page and, for pictures, the exact link of the picture */
+function kfLine(r,i){var l=(i+1)+'. '+String(r.title||'').replace(/\s+/g,' ').slice(0,90);var d=String(r.text||r.desc||'').replace(/\s+/g,' ').slice(0,90);if(d)l+=' — '+d;l+=' | link: '+String(r.url||'').slice(0,110);if(r.thumb&&r.thumb!==r.url)l+=' | picture: '+String(r.thumb).slice(0,110);return l;}
+function kfCheck(list){
+if(!kfOn()||typeof aiAsk!=='function')return;
+var todo=[];list.forEach(function(r){if(r&&r.url&&KFC[r.url]===undefined){KFC[r.url]='p';todo.push(r);}});
+if(!todo.length)return;
+var batches=[];for(var a=0;a<todo.length;a+=12)batches.push(todo.slice(a,a+12));
+var next=0;function worker(){if(next>=batches.length)return Promise.resolve();var b=batches[next++];KFN++;window.KF_PEND=KFN;
+return aiAsk('kidfilter',{text:b.map(kfLine).join('\n')}).then(function(j){var bad={};(j.unsafe||[]).forEach(function(n){bad[n]=1;});b.forEach(function(r,k){KFC[r.url]=bad[k+1]?1:0;});}).catch(function(){b.forEach(function(r){KFC[r.url]='e';});if(!kfWarned){kfWarned=1;try{toast('The AI check of the content filter is not available now; only the word filter is used.','#ffaa00',5000);}catch(e){}}}).then(function(){KFN--;window.KF_PEND=KFN;if(kfRedraw)kfRedraw();return worker();});}
+worker();worker();worker();}
+/* shown = checked and safe, or the AI check could not run (then only the word filter applies) */
+function kfAnyChecked(){for(var k in KFC){if(KFC[k]===0||KFC[k]===1)return true;}return false;}
+function kfShow(r){if(!kfOn())return true;var v=KFC[r&&r.url];return v===0||v==='e'||(r&&!r.url);}
+function kfCap(){try{return Math.max(30,((data&&data.all&&data.all.shown)||10)+20);}catch(e){return 30;}}
+function kfFilter(list){if(!kfOn())return list;kfCheck(list.slice(0,kfCap()));return list.filter(kfShow);}
 var snapT=0;
 function snapSave(){clearTimeout(snapT);var qq=q,tt=tab;snapT=setTimeout(function(){try{if(!qq||qq.length<2||tt!=='all'||!curList||curList.length<3)return;var d=new Date().toISOString().slice(0,10),key=qq.toLowerCase().slice(0,60);var S=jget('ai_v9_snaps',{});if(!S||typeof S!=='object'||Array.isArray(S))S={};var o=S[key]||(S[key]={});o[d]=curList.slice(0,12).map(function(r){return[String(r.title||'').slice(0,120),String(r.text||'').slice(0,200),String(r.source||'').slice(0,30)];});var ds=Object.keys(o).sort();while(ds.length>8)delete o[ds.shift()];var ks=Object.keys(S);if(ks.length>25){ks.sort(function(a,b){var x=Object.keys(S[a]).sort().pop()||'',y=Object.keys(S[b]).sort().pop()||'';return x<y?-1:1;});delete S[ks[0]];}jset('ai_v9_snaps',S);}catch(e){}},1500);}
 function renderList(list){
-list=kfFilter(list);
+var rawList=list,kq=q+'|'+tab;kfRedraw=function(){if(kq===q+'|'+tab)renderList(rawList);};list=kfFilter(list);
 flowShow(list);curList=list;drawSum();snapSave();
 res.textContent='';
+if(window.KF_PEND>0)res.appendChild(el('div','v9-note','🛡️ Content filter: checking the results with AI…'));else if(kfOn()&&kfAnyChecked())res.appendChild(el('div','v9-note','🛡️ 🤖 The content filter checked these results with an AI model (from titles, text and links; it does not open the pictures). It can be wrong.'+(qL?' The language of your search ('+qL+') was also found with AI.':'')));
 var shownN=0;
 if(tab==='all'){var kp=knowledge(list);if(kp)res.appendChild(kp);}
 list.slice(0,(data.all?data.all.shown:shown)).forEach(function(r){var e=resultEl(r);if(e){res.appendChild(e);shownN++;}});
@@ -477,7 +495,7 @@ var iok=function(x){if(!kidOK({title:x.title,license:x.license}))return false;
 var ws=((String(q||'')+' '+String(qE||'')).toLocaleLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[]).map(function(w){return w.slice(0,Math.max(3,Math.min(w.length,5)));});if(!ws.length)return true;
 var h=(String(x.title||'')+' '+String(x.text||'')+' '+String(x.desc||'')).toLocaleLowerCase();return ws.some(function(w){return h.indexOf(w)>=0;});};
 function drawI(){if(me!==seq)return;res.textContent='';if(!S.items.length){status(S.started===2?'No images found.':'Searching…');return;}
-if(Math.min(S.shown,S.items.length)>=10){var warn=el('div','v9-note','⚠️ Showing 10 or more images can include previews whose original files have been deleted or are no longer reachable. The search script may still try to load those thumbnails; if one is missing, open its source page.');warn.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid #d69e00;border-radius:10px';res.appendChild(warn);}var g=el('div','std-grid');S.items.slice(0,S.shown).forEach(function(x){var c=el('a','std-ic');c.href=safe(x.url);c.target='_blank';c.rel='noopener noreferrer';c.setAttribute('translate','no');var im=new Image();im.loading='lazy';im.decoding='async';im.alt=x.title;im.referrerPolicy='strict-origin-when-cross-origin';im.onerror=function(){if(x.thumbFallback&&im.src!==x.thumbFallback){im.src=x.thumbFallback;return;}im.remove();var ph=el('span','','🖼️ Preview unavailable');ph.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px 8px 30px;background:var(--bg2);color:var(--text);font-size:12px';c.appendChild(ph);};im.src=x.thumb;c.appendChild(im);var li=licInfo(x.license);c.title=li[0]+': '+li[1];c.appendChild(el('span','std-ct',x.title+(x.src?' · '+x.src:'')));var lbd=el('span','std-lic',li[0]);lbd.style.cssText='position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;background:rgba(0,0,0,.72);color:#fff';c.appendChild(lbd);g.appendChild(c);});res.appendChild(g);setMeta(Math.min(S.shown,S.items.length),performance.now()-t0);
+if(Math.min(S.shown,S.items.length)>=10){var warn=el('div','v9-note','⚠️ Showing 10 or more images can include previews whose original files have been deleted or are no longer reachable. The search script may still try to load those thumbnails; if one is missing, open its source page.');warn.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid #d69e00;border-radius:10px';res.appendChild(warn);}var g=el('div','std-grid');var vis=kfOn()?(kfCheck(S.items.slice(0,S.shown+40)),S.items.filter(kfShow)):S.items;kfRedraw=function(){if(me===seq)drawI();};if(window.KF_PEND>0)res.appendChild(el('div','v9-note','🛡️ Content filter: checking the pictures with AI…'));else if(kfOn()&&kfAnyChecked())res.appendChild(el('div','v9-note','🛡️ 🤖 The content filter checked these pictures with an AI model (from titles, text and links; it does not open the pictures). It can be wrong.'));vis.slice(0,S.shown).forEach(function(x){var c=el('a','std-ic');c.href=safe(x.url);c.target='_blank';c.rel='noopener noreferrer';c.setAttribute('translate','no');var im=new Image();im.loading='lazy';im.decoding='async';im.alt=x.title;im.referrerPolicy='strict-origin-when-cross-origin';im.onerror=function(){if(x.thumbFallback&&im.src!==x.thumbFallback){im.src=x.thumbFallback;return;}im.remove();var ph=el('span','','🖼️ Preview unavailable');ph.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px 8px 30px;background:var(--bg2);color:var(--text);font-size:12px';c.appendChild(ph);};im.src=x.thumb;c.appendChild(im);var li=licInfo(x.license);c.title=li[0]+': '+li[1];c.appendChild(el('span','std-ct',x.title+(x.src?' · '+x.src:'')));var lbd=el('span','std-lic',li[0]);lbd.style.cssText='position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;background:rgba(0,0,0,.72);color:#fff';c.appendChild(lbd);g.appendChild(c);});res.appendChild(g);setMeta(Math.min(S.shown,S.items.length),performance.now()-t0);
 res.appendChild(el('div','v9-note','Licence badges: “Public domain” = free for anything. “CC BY” = free if you credit the author. “SA” = share changes under the same licence. “NC” = not for commercial use. “ND” = no changes. Hover or long-press an image for details. This is a guide, not legal advice.'));
 optBar('Showing '+Math.min(S.shown,S.items.length)+' images from Wikimedia Commons, Wikipedia, Openverse, NASA, Internet Archive, iNaturalist, the Art Institute of Chicago and the Cleveland Museum of Art. Load more:');imgAuto(S);}
 pickFn=function(k){S.shown+=k;fill(S,imgPage,S.shown,iok).then(function(){drawI();});};
@@ -590,7 +608,7 @@ var blob=new Blob(chunks,{type:mr.mimeType||mt||'audio/webm'});
 if(blob.size<1200){fail('I did not hear anything. Tap 🎤 and try again.');return;}
 var fr=new FileReader();fr.onload=function(){
 var b64=String(fr.result).split(',')[1]||'';
-xpost('transcribe',{audio:b64,lang:lang},45000).then(function(j){submit(j.text);}).catch(function(e){fail(e&&e.message&&e.message!=='needs-server'?e.message:'Speech recognition is not available right now.');});
+xpost('transcribe',{audio:b64,lang:lang},45000).then(function(j){say('🤖 Your speech was turned into text by an AI model (Cloudflare Workers AI). It can be wrong.');submit(j.text);}).catch(function(e){fail(e&&e.message&&e.message!=='needs-server'?e.message:'Speech recognition is not available right now.');});
 };fr.readAsDataURL(blob);
 };
 stopFn=function(){try{if(mr.state!=='inactive')mr.stop();}catch(e){}};

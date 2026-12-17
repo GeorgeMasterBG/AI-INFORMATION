@@ -273,10 +273,11 @@ var tipState={topic:store.get('ai_tip_topic')||'security',every:parseInt(store.g
 var FT={mem:null,
 off:function(){if(!FT.mem){FT.mem={};try{var a=jget('ai_v9_ftoff',[]);(Array.isArray(a)?a:[]).forEach(function(k){if(/^[a-z0-9]{2,20}$/.test(String(k)))FT.mem[k]=1;});}catch(e){}}return FT.mem;},
 on:function(id){return !FT.off()[id];},
-set:function(id,v){var o=FT.off();if(v)delete o[id];else o[id]=1;try{jset('ai_v9_ftoff',Object.keys(o));}catch(e){}FT.css();},
+set:function(id,v){var o=FT.off();if(v)delete o[id];else o[id]=1;try{jset('ai_v9_ftoff',Object.keys(o));}catch(e){}FT.css();try{if(window.AI_FT_SYNC)AI_FT_SYNC();}catch(e){}},
 css:function(){var st=document.getElementById('ftStyle');if(!st){st=document.createElement('style');st.id='ftStyle';document.head.appendChild(st);}st.textContent=Object.keys(FT.off()).map(function(k){return'[data-ft~="'+k+'"]{display:none!important}';}).join('\n');},
 rules:[['feed','#feedBar'],['news','#breakingNewsBar'],['trending','#trendingBar'],['weekly','#weeklyCard'],['tip','#tipCard'],['fakeimg','#fakeCheckerBar'],['weather','#wxChip'],
 ['chat','#v9Bar button',/AI Chat/],['quote','#v9Bar button',/Quote context/],['compare','#v9Bar button',/Compare/],['weather','#v9Bar button',/Weather/],['dict','#v9Bar button',/Dictionary/],['translator','#v9Bar button',/Translator/],['calc','#v9Bar button',/Calculator/],['reminders','#v9Bar button',/Reminders/],['install','#v9Bar button',/Install/],
+['stdmode','#v9Bar button',/Standard Mode/],['lowdata','#lowBtn'],['beta','#v9Bar button',/Beta/],['favs','#favFnBar'],['favs','#favOpenBtn'],
 ['urlscan','.scam-card',/URL Scanner/],['textan','.scam-card',/Text Analyzer/],['weekly','.scam-card',/Weekly/],['tip','.scam-card',/AI Tip/],['tools','.scam-card',/Tools/],['quiz','.scam-card',/Quiz/]],
 tag:function(){FT.rules.forEach(function(r){[].forEach.call(document.querySelectorAll(r[1]),function(e){if(r[2]&&!r[2].test(e.getAttribute('data-ft-txt')||e.textContent))return;if(r[2]&&!e.getAttribute('data-ft-txt'))e.setAttribute('data-ft-txt',e.textContent);var c=(e.getAttribute('data-ft')||'').split(' ').filter(Boolean);if(c.indexOf(r[0])<0){c.push(r[0]);e.setAttribute('data-ft',c.join(' '));}});});}};
 window.FT=FT;
@@ -301,7 +302,11 @@ var CMP_ATTR=['said','says','told','according to','announced','confirmed','state
 
 /* ===================== v9: weather ===================== */
 var WMO={0:['☀️','Clear sky'],1:['🌤️','Mostly clear'],2:['⛅️','Partly cloudy'],3:['☁️','Overcast'],45:['🌫️','Fog'],48:['🌫️','Rime fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Dense drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Rain showers'],81:['🌧️','Rain showers'],82:['⛈️','Violent showers'],85:['🌨️','Snow showers'],86:['❄️','Heavy snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm, hail'],99:['⛈️','Thunderstorm, heavy hail']};
-var wxLoc=jget('ai_wx_loc',{name:'Sofia',lat:42.6977,lon:23.3219}),wxData=null;
+var WX_UNKNOWN={name:'Unknown location',lat:null,lon:null};
+function wxKeep(){try{return store.get('ai_wx_keep')==='1';}catch(e){return false;}}
+/* the place is remembered only if the visitor ticked the box in the Weather panel; otherwise it is unknown and nothing is sent for the weather */
+if(!wxKeep()){try{store.remove?store.remove('ai_wx_loc'):localStorage.removeItem('ai_wx_loc');}catch(e){}}
+var wxLoc=wxKeep()?jget('ai_wx_loc',WX_UNKNOWN):WX_UNKNOWN,wxData=null;
 var wxPanelBody=null,wxNote='';
 (function(){try{var ua=navigator.userAgent||'',mob=/Android|iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),w=[],m;
 var desk=/Windows NT|Macintosh|Mac OS X|CrOS/i.test(ua)&&!mob;

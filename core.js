@@ -115,9 +115,32 @@ ACT.push({t:new Date().toISOString(),k:kind,d:data});if(ACT.length>600)ACT=ACT.s
 jset('ai_v9_act',ACT);
 }
 /* ---- panels + Esc ---- */
+/* Asks before a feature is turned off. "Don't ask again" is remembered (and can be switched back on in Features). */
+function ftAsk(name,onYes,onNo){
+var noask=false;try{noask=store.get('ai_ft_noask')==='1';}catch(e){}
+if(noask){onYes();return;}
+var ov=document.createElement('div');ov.setAttribute('role','alertdialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Turn this feature off?');
+ov.style.cssText='position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
+var bx=document.createElement('div');bx.style.cssText='max-width:380px;width:100%;background:var(--bg2);color:var(--text);border:2px solid var(--accent);border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.5)';
+var h=document.createElement('b');h.style.cssText='display:block;font-size:17px;margin-bottom:8px';h.textContent='Turn off '+name+'?';
+var p=document.createElement('p');p.style.cssText='margin:0 0 12px;font-size:14px;line-height:1.5';p.textContent='It will be hidden and stop running. Nothing is deleted. You can turn it on again at any time in 🎛️ Features.';
+var done=false;function close(f){if(done)return;done=true;try{ov.remove();}catch(e){}document.removeEventListener('keydown',kd,true);if(f)f();}
+function kd(e){if(e.key==='Escape'){e.stopPropagation();close(onNo);}}
+var row=document.createElement('div');row.style.cssText='display:flex;flex-direction:column;gap:8px';
+function btn(t,pri,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.className='v9-btn'+(pri?' pri':'');b.style.cssText='padding:12px;font-size:15px;width:100%';b.onclick=fn;return b;}
+var yes=btn('🚫 Turn off',true,function(){close(onYes);});
+var yesNo=btn('🚫 Turn off, and do not ask again',false,function(){try{store.set('ai_ft_noask','1');}catch(e){}close(onYes);});
+var no=btn('Cancel',false,function(){close(onNo);});
+row.appendChild(yes);row.appendChild(yesNo);row.appendChild(no);bx.appendChild(h);bx.appendChild(p);bx.appendChild(row);ov.appendChild(bx);
+ov.addEventListener('click',function(e){if(e.target===ov)close(onNo);});document.addEventListener('keydown',kd,true);
+document.body.appendChild(ov);try{no.focus();}catch(e){}
+}
+/* panel id -> feature key of the Features menu: these panels get a quick "Turn off" button in their header */
+var PANEL_FT={v9Weather:'weather',v9Tip:'tip',v9Chat:'chat',v9Weekly:'weekly',v9Quote:'quote',v9Cmp:'compare',v9Cmp2:'compare',v9Dict:'dict',v9Calc:'calc',v9Remind:'reminders',v9Quiz:'quiz',v9Tools:'tools',v9Tr:'translator',v9Std:'stdmode',v9Favs:'favs',v9Beta:'beta'};
 function mkPanel(id,title){
 var p=el('div','v9-panel');p.id=id;p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-label',title);
 var h=el('div','v9-ph');h.appendChild(el('h2','',title));
+var ftk=PANEL_FT[id];if(ftk){var off=el('button','v9-off','🚫 Turn off');off.type='button';off.setAttribute('aria-label','Turn this feature off');off.onclick=function(){var nm=title.replace(/^[^A-Za-z]+/,'');ftAsk(nm,function(){try{FT.set(ftk,false);}catch(e){}closePanel(id);toast(nm+' is turned off. Turn it on again in 🎛️ Features.','var(--accent)',5000);});};h.appendChild(off);}
 var x=el('button','v9-x','✕');x.type='button';x.setAttribute('aria-label','Close');x.onclick=function(){closePanel(id);};h.appendChild(x);
 var b=el('div','v9-pb');b.id=id+'Body';p.appendChild(h);p.appendChild(b);document.body.appendChild(p);return b;
 }
@@ -150,7 +173,10 @@ var L=['AI INFORMATION – saved stories','Created: '+new Date().toISOString(),'
 s.forEach(function(x,i){L.push((i+1)+'. '+x.title);L.push('   Link: '+x.url);L.push('   Time: '+x.time);L.push('   Saved: '+x.saved);L.push('');});
 saveFile('ai-information-saved-stories.txt',L.join('\n'),'text/plain');
 }
-function tipToCard(t){var c=$('tipCard');if(!c)return;c.textContent='';c.appendChild(el('b','','💡 '+'AI tip'));c.appendChild(el('div','',t.text));if(t.source){c.appendChild(el('small','',t.source));}c.style.display='block';}
+var TIP_NAMES={security:'Security',privacy:'Privacy',saving:'Saving Money',ease:'Easier Life'};
+/* "AI Security Digital Tip": the topic alone says too little; the AI word only when an AI model really wrote it */
+function tipTitle(topic,mode){var n=TIP_NAMES[topic]||'';return (mode==='ai'?'AI ':'')+(n?n+' ':'')+'Digital Tip';}
+function tipToCard(t){var c=$('tipCard');if(!c)return;c.textContent='';c.appendChild(el('b','','💡 '+tipTitle(t.topic,t.mode)));c.appendChild(el('div','',t.text));if(t.source){c.appendChild(el('small','',t.source));}c.style.display='block';}
 
 
 /* aiBlock(label, task, getReq, opts): getReq() returns {text,extra,question,image} or a string (a message to show instead);
