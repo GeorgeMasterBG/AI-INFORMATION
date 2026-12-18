@@ -9,9 +9,9 @@ AI Platform that helps people check information and stay safe from scams — no 
 - **AI Platform:** https://ai-information.pages.dev/
 - **AI Platform Beta:** https://beta-ai-information.pages.dev/
 
-## What is this?🧐
+## What Is This?🧐
 
-AI-INFORMATION is an open-source AI platform. You can check information, compare, ask AI, and test if something is a scam — all in one place, without ads and without tracking your data.
+AI-INFORMATION is an open-source AI platform. You can check information, compare, ask AI, and test if something is a scam — all in one place, without Ads Trackers.
 
 I built the idea, I directed the project, and AI helped me write the code. I understand how every part works and I maintain it.
 
@@ -22,15 +22,16 @@ I built the idea, I directed the project, and AI helped me write the code. I und
 - Cloudflare Workers AI
 - PWA — works as an app on phone, tablet, laptop, computer and more (No APK or download file. Direct access is available through browser features.)
 
-## How to use🔌💻✅️
+## How To Use🔌💻✅️
 
 1. Open https://ai-information.pages.dev/
 2. Choose a tool — AI, Scam Lab, Search, Quiz, and more
-3. Use it — no account, no install
+3. Use it — no account, no install, no hassle
 
 ## Privacy & Security🛡📕
 
-- No ads
+- No Ads
+- No Ads Trackers
 - Open source — you can check the code
 - Be careful with your data while browsing
 
