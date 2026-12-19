@@ -274,7 +274,7 @@ return aiAsk('weekly',{text:prompt.slice(0,6000)}).then(function(j){if(j&&j.answ
 }).catch(function(){bad();});
 }
 function openWeekly(){
-var b=$('v9WeeklyBody');b.textContent='';store.set('ai_weekly_seen',weekKey());var wc=$('weeklyCard');if(wc)wc.style.display='none';
+var b=$('v9WeeklyBody');b.textContent='';store.set('ai_weekly_seen',weekKey());var wc=$('weeklyCard');if(wc&&wc.style.display!=='none'){wc.dataset.o='1';wc.textContent='🛡️ Weekly security report — tap to open it again';}
 var key=weekKey(),saved=jget('ai_v9_weekly',null);
 var top=el('div','v9-row'),box=el('div'),cur=null;
 var rb=mkBtn('↻ Refresh','',function(){load(true);}),eb=mkBtn('⬇️ Export (.txt)','',function(){if(cur){saveFile('weekly-security-'+key+'.txt',weeklyText(cur),'text/plain');logAct('weekly','export');}});

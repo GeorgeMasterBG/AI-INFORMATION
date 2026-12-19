@@ -13,12 +13,15 @@ if(!day)return{light:false,why:'it is night'+(place?' in '+place:'')};
 if(m==='weather'&&wxData&&wxData.current){var c=wxData.current;if(c.weather_code>=45)return{light:false,why:'the weather is gloomy ('+wmo(c.weather_code).t.toLowerCase()+')'+(place?' in '+place:'')};if(c.cloud_cover>=90)return{light:false,why:'the sky is heavily clouded'+(place?' in '+place:'')};return{light:true,why:'it is a bright day'+(place?' in '+place:'')};}
 return{light:true,why:'it is day'+(place?' in '+place:'')};}
 function wxLoad(){
-if(!wxLoc||wxLoc.lat==null){wxData=null;var ch0=$('wxChip');if(ch0){ch0.textContent='📍 Unknown location';ch0.title='Unknown location. Open the weather to choose a place.';}if(wxPanelBody&&$('v9Weather').classList.contains('open'))wxRender();return Promise.resolve();}
+var chip=$('wxChip');
+if(!wxLoc||wxLoc.lat==null){wxData=null;if(chip){chip.textContent='📍 Unknown location';chip.title='Unknown location. Open the weather to choose a place.';}if(wxPanelBody&&$('v9Weather')&&$('v9Weather').classList.contains('open'))wxRender();return Promise.resolve();}
 var u='https://api.open-meteo.com/v1/forecast?latitude='+wxLoc.lat+'&longitude='+wxLoc.lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_sum,uv_index_max&timezone=auto&forecast_days=7';
 return fetch(u).then(function(r){if(!r.ok)throw new Error('http');return r.json();}).then(function(j){
-wxData=j;var c=j.current,w=wmo(c.weather_code);var chip=$('wxChip');chip.textContent='';chip.appendChild(document.createTextNode(w.i+' '+Math.round(c.temperature_2m)+'°C'));chip.title=wxLoc.name+' · '+w.t;try{AI_AUTOTHEME_APPLY();}catch(e){}
-if(wxPanelBody&&$('v9Weather').classList.contains('open'))wxRender();
-}).catch(function(){$('wxChip').textContent='🌡️ --°';});
+wxData=j;var c=j&&j.current,w=c?wmo(c.weather_code):{i:'🌡️',t:'Unknown'};
+if(chip&&c){chip.textContent='';chip.appendChild(document.createTextNode(w.i+' '+Math.round(c.temperature_2m)+'°C'));chip.title=wxLoc.name+' · '+w.t;}
+try{AI_AUTOTHEME_APPLY();}catch(e){}
+if(wxPanelBody&&$('v9Weather')&&$('v9Weather').classList.contains('open'))wxRender();
+}).catch(function(){if(chip)chip.textContent='🌡️ --°';});
 }
 function wxRender(){
 var b=wxPanelBody;b.textContent='';var j=wxData;

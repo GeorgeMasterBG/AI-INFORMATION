@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="app-build" content="v261">
+<meta charset="UTF-8"><meta name="app-build" content="v265">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="description" content="AI INFORMATION: news and AI tools in one place. Check facts, fake images and scams. Free, open, and your data stays on your device.">
@@ -26,7 +26,7 @@ body{background:#0f0f0f;color:#e6e6e6;font:16px/1.65 system-ui,-apple-system,"Se
 #about-for-bots a{color:#4db3ff}
 @media (prefers-color-scheme:light){body{background:#f5f5f5;color:#1a1a1a}#about-for-bots h1,#about-for-bots h2{color:#006644}#about-for-bots h2{border-bottom-color:#ddd}#about-for-bots p{color:#222}#about-for-bots a{color:#0055aa}}
 </style>
-<link rel="stylesheet" href="/style.css?v=261"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="stylesheet" href="/style.css?v=265"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI Information</title>
 
 </head>
@@ -92,25 +92,25 @@ body{background:#0f0f0f;color:#e6e6e6;font:16px/1.65 system-ui,-apple-system,"Se
 <div id="fakeCheckerBar" style="margin:12px 15px;background:var(--bg2);border:1.5px solid #aa44ff;border-radius:12px;padding:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><b style="color:#aa44ff;font-size:14px;">🖼️ FAKE IMAGE CHECKER</b><button type="button" onclick="clearFake()" style="padding:6px 12px;background:var(--bg2);border:1px solid #aa44ff;border-radius:16px;color:#aa88ff;font-size:12px;cursor:pointer;">✕ Clear</button></div><div id="fakeDropZone" onclick="document.getElementById('fakeFileInput').click()" style="border:2px dashed #aa44ff;border-radius:10px;padding:20px;text-align:center;cursor:pointer;background:rgba(170,68,255,0.05);"><div style="font-size:32px;">📸</div><div style="font-size:14px;margin:8px 0;color:var(--text);">Drop an image or video here, or tap to choose</div><input type="file" id="fakeFileInput" accept="image/*,video/*" style="display:none;" onchange="handleFakeFile(this.files[0])"></div><div id="fakePreviewArea" style="display:none;margin-top:12px;"><div style="display:flex;gap:12px;flex-wrap:wrap;"><div id="fakeMediaPreview" style="flex:1;min-width:200px;"></div><div id="fakeAnalysis" style="flex:1;min-width:200px;font-size:12px;"></div></div><div id="fakeReverseSearch" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;"></div></div></div>
 </main>
 <button id="backToTopBtn" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<script src="/ai.js?v=261"></script>
-<script src="/sources.js?v=261"></script>
-<script src="/core.js?v=261"></script>
-<script src="/search.js?v=261"></script>
-<script src="/fastlab.js?v=261"></script>
-<script src="/scamlab.js?v=261"></script>
-<script src="/welcome.js?v=261"></script>
-<script src="/compare.js?v=261"></script>
-<script src="/tools.js?v=261"></script>
-<script src="/quiz.js?v=261"></script>
-<script src="/dict.js?v=261"></script>
-<script src="/language.js?v=261"></script>
-<script src="/settings.js?v=261"></script>
-<script src="/legal.js?v=261"></script>
-<script src="/weather.js?v=261"></script>
-<script src="/feed.js?v=261"></script>
-<script src="/quote.js?v=261"></script>
-<script src="/extras.js?v=261"></script>
-<script src="/app.js?v=261"></script>
+<script src="/ai.js?v=265"></script>
+<script src="/sources.js?v=265"></script>
+<script src="/core.js?v=265"></script>
+<script src="/search.js?v=265"></script>
+<script src="/fastlab.js?v=265"></script>
+<script src="/scamlab.js?v=265"></script>
+<script src="/welcome.js?v=265"></script>
+<script src="/compare.js?v=265"></script>
+<script src="/tools.js?v=265"></script>
+<script src="/quiz.js?v=265"></script>
+<script src="/dict.js?v=265"></script>
+<script src="/language.js?v=265"></script>
+<script src="/settings.js?v=265"></script>
+<script src="/legal.js?v=265"></script>
+<script src="/weather.js?v=265"></script>
+<script src="/feed.js?v=265"></script>
+<script src="/quote.js?v=265"></script>
+<script src="/extras.js?v=265"></script>
+<script src="/app.js?v=265"></script>
 <div id="vtFoot" role="contentinfo" aria-label="Site information" style="margin:24px 15px calc(28px + env(safe-area-inset-bottom));padding:12px;border:1px dashed var(--border2);border-radius:12px;background:var(--bg2);font-size:12px;line-height:1.6;text-align:center"><div style="margin-bottom:8px;padding:8px;border-radius:8px;border:1px solid var(--border2);font-size:11px;line-height:1.5">⚠️ From time to time the site may be unavailable for 1–2 minutes while a new version is being published. We recommend keeping this tab open: if you want to keep using the old version, or if the site is temporarily unavailable, the open tab will still work. The 📲 Install button may also reappear by mistake after an update.</div>🛡️ Security check of this site: <a href="https://www.virustotal.com/gui/url/a9949ce7a1db550a1f184b3065e9397609e7a42a94c487d79b56b74a8b191129/detection" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);font-weight:700">VirusTotal scan report ↗</a><div style="opacity:.75;margin-top:4px">ℹ️ This is not a bot check. It is only a link to a public security report of this site.</div></div>
 </body>
 </html>
