@@ -14,8 +14,7 @@ return p.catch(function(){
 var d=new Date(Date.now()-86400000),lang='en';
 return fetch('https://api.wikimedia.org/feed/v1/wikipedia/'+lang+'/featured/'+d.getUTCFullYear()+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+String(d.getUTCDate()).padStart(2,'0')).then(function(r){return r.json();}).then(function(j){
 var out=[];(j.mostread&&j.mostread.articles||[]).forEach(function(a){if(/^(Main_Page|Special:|Wikipedia:|Заглавна_страница|Служебна:)/.test(a.title))return;out.push({type:'post',title:a.normalizedtitle||a.title,text:(a.extract||a.description||'').slice(0,300),image:(a.thumbnail&&a.thumbnail.source)||'',link:a.content_urls&&a.content_urls.desktop&&a.content_urls.desktop.page||''});});
-var tp=['nature','space','science','technology','history','music','art','travel','animals','ocean'][Math.floor(Date.now()/300000)%10];
-return fetch('https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=40').then(function(r){return r.json();}).then(function(h){return(h.hits||[]).filter(function(x){return x.title;}).map(function(x){return{type:'post',title:x.title,text:'Hacker News - '+(x.points||0)+' points',image:'',link:x.url||('https://news.ycombinator.com/item?id='+x.objectID),t:x.created_at_i};});}).catch(function(){return[];}).then(function(hn){out=hn.concat(out);return commonsClient(tp);}).then(function(v){return out.concat(v.slice(0,5).map(function(x){return{type:'video',title:x.title,text:x.license,image:x.thumb,src:x.src,link:x.page,mime:x.mime,source:x.source,license:x.license,duration:x.duration};}));}).catch(function(){return out;});
+return fetch('https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=40').then(function(r){return r.json();}).then(function(h){return(h.hits||[]).filter(function(x){return x.title;}).map(function(x){return{type:'post',title:x.title,text:'Hacker News',image:'',link:x.url||('https://news.ycombinator.com/item?id='+x.objectID),t:x.created_at_i};});}).catch(function(){return[];}).then(function(hn){return hn.concat(out);});
 });
 }).then(function(items){if(items.length)jset(key,{t:Date.now(),items:items.slice(0,80)});return items;}).catch(function(e){if(cached)return cached.items;throw e;});
 }
@@ -30,7 +29,7 @@ box._built=true;box._fk=fk;box._kd=kd;var n=0;box._shown=limit;
 items.forEach(function(it){
 if(n>=limit)return;n++;if(n<=skip)return;
 var p=el('div','fd-post');
-if(it.image&&!LOW()){var im=new Image();im.loading='lazy';im.decoding='async';try{im.fetchPriority='low';}catch(e){}im.alt='';im.referrerPolicy='no-referrer';im.src=it.image;p.appendChild(im);}
+if(it.image){var im=new Image();im.loading='lazy';im.decoding='async';try{im.fetchPriority='low';}catch(e){}im.alt='';im.referrerPolicy='no-referrer';im.src=it.image;p.appendChild(im);}
 var t=el('div');var h4=el('h4','');if(it.isNew)h4.appendChild(el('span','new-tag','NEW'));h4.appendChild(document.createTextNode(it.title));t.appendChild(h4);t.appendChild(el('p','',(it.text||'')+(it.t?' · '+ago(it.t):'')));
 var r=el('div','v9-row');
 if(it.link){var a=el('a','','Open ↗');a.href=safeUrl(it.link);a.target='_blank';a.rel='noopener noreferrer';r.appendChild(a);}
@@ -55,7 +54,7 @@ aio.disconnect();bs[0].click();},{rootMargin:'1500px'});aio.observe(ctl);box._ai
 }else if(items.length>limit){moreBtn=mkBtn('Load more','',function(){renderFeed(box,items,limit+24,moreFn);});box.appendChild(moreBtn);}
 else if(moreFn&&!box._manual){moreBtn=mkBtn('Load more','',function(){moreBtn.disabled=true;moreBtn.textContent='Loading…';moreFn();});box.appendChild(moreBtn);}
 if(moreBtn&&window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();moreBtn.click();}},{rootMargin:'1200px'});io.observe(moreBtn);}
-items.slice(limit,limit+10).forEach(function(it){if(it.image&&!LOW()){var i=new Image();i.src=it.image;}});
+items.slice(limit,limit+10).forEach(function(it){if(it.image){var i=new Image();i.src=it.image;}});
 }
 function regionName(){try{return new Intl.DisplayNames(['en'],{type:'region'}).of(country());}catch(e){return'';}}
 
@@ -76,7 +75,7 @@ return fetchJ('https://'+lang+'.wikipedia.org/w/api.php?action=query&list=search
 return((j.query&&j.query.search)||[]).map(function(x){return{title:String(x.title||'').slice(0,140),text:plainText(x.snippet).slice(0,260),source:'Wikipedia '+lang.toUpperCase(),url:'https://'+lang+'.wikipedia.org/wiki/'+encodeURIComponent(String(x.title||'').replace(/ /g,'_'))};}).filter(function(x){return x.title;});}).catch(function(){return[];});}
 function hnPool(q,pg){
 return fetchJ('https://hn.algolia.com/api/v1/search?query='+encodeURIComponent(q)+'&tags=story&hitsPerPage=50&page='+pg).then(function(j){
-return(j.hits||[]).filter(function(h){return h&&h.title&&/^https:\/\//.test(String(h.url||''));}).map(function(h){return{title:String(h.title).slice(0,140),text:(h.points||0)+' points on Hacker News',source:'Hacker News',url:String(h.url)};});}).catch(function(){return[];});}
+return(j.hits||[]).filter(function(h){return h&&h.title&&/^https:\/\//.test(String(h.url||''));}).map(function(h){return{title:String(h.title).slice(0,140),text:'From Hacker News',source:'Hacker News',url:String(h.url)};});}).catch(function(){return[];});}
 function aiFinderBlock(){
 var box=el('div','v9-card');box.id='aiFinder';box.style.cssText='margin:0 0 10px;padding:10px;line-height:1.5';
 box.appendChild(el('b','','🤖 AI Finder'));

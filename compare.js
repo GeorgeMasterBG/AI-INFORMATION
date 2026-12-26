@@ -2,9 +2,6 @@
    weekly report helpers, Compare Two Sources.
    Only function declarations: they are called later by app.js (loaded last). */
 
-/* ---- LOW DATA MODE ---- */
-function LOW(){return store.get('ai_lowdata')==='1';}
-function setLow(on){store.set('ai_lowdata',on?'1':'0');document.body.classList.toggle('lowdata',!!on);var b=$('lowBtn');if(b){b.classList.toggle('on',!!on);b.textContent=on?'📶 Low data: ON':'📶 Low data';}}
 /* ---- WEEKLY SECURITY REPORT ---- */
 function weekKey(d){d=d||new Date();var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);var y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-W'+Math.ceil(((t-y)/864e5+1)/7);}
 function weeklyDue(d){d=d||new Date();var g=d.getDay();return(g===6||g===0)&&store.get('ai_weekly_seen')!==weekKey(d);}

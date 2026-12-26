@@ -29,7 +29,7 @@ var row=el('div','v9-row'),inp=el('input','v9-in');inp.placeholder='Search a cit
 var list=el('div');
 function search(){var q=inp.value.trim();if(q.length<2)return;list.textContent='…';
 fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language='+'en'+'&name='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(d){
-list.textContent='';(d.results||[]).forEach(function(c){var bt=mkBtn(c.name+(c.admin1?', '+c.admin1:'')+', '+(c.country||''),'',function(){wxLoc={name:c.name,lat:c.latitude,lon:c.longitude};if(wxKeep())jset('ai_wx_loc',wxLoc);logAct('weather','city '+c.name);wxLoad();});bt.style.margin='3px';list.appendChild(bt);});
+list.textContent='';(d.results||[]).forEach(function(c){var bt=mkBtn(c.name+(c.admin1?', '+c.admin1:'')+', '+(c.country||''),'',function(){wxLoc={name:c.name,lat:c.latitude,lon:c.longitude,auto:0};jset('ai_wx_loc',wxLoc);logAct('weather','city '+c.name);wxLoad();});bt.style.margin='3px';list.appendChild(bt);});
 if(!(d.results||[]).length)list.textContent='No city found';}).catch(function(){list.textContent='Search unavailable here';});}
 inp.onkeydown=function(e){if(e.key==='Enter')search();};row.appendChild(inp);row.appendChild(mkBtn('Search','pri',search));
 var msg=el('div','v9-note');msg.id='wxMsg';msg.textContent=wxNote;if(/preview window/.test(wxNote)){var ob=el('button','v9-btn','↗ Open the site in your browser');ob.type='button';ob.style.cssText='display:block;margin-top:8px';ob.onclick=function(){window.open(location.href,'_blank','noopener');};msg.appendChild(ob);}
@@ -37,7 +37,7 @@ var locBtn=mkBtn('📍 My location','',function(){explainLocation(locGo);});
 function locGo(){
 var done=false,wd=null;
 function say(t,keep){if(keep)wxNote=t;msg.textContent=t;}
-function use(name,lat,lon,why){wxLoc={name:name,lat:lat,lon:lon};if(wxKeep())jset('ai_wx_loc',wxLoc);say(why||'',true);locBtn.disabled=false;wxLoad();}
+function use(name,lat,lon,why){wxLoc={name:name,lat:lat,lon:lon,auto:1};if(wxKeep())jset('ai_wx_loc',wxLoc);say(why||'',true);locBtn.disabled=false;wxLoad();}
 function approx(why){
 if(API.geo&&API.geo.lat!=null){logAct('weather','approximate location');use((API.geo.city||'Approximate location')+' (approximate)',API.geo.lat,API.geo.lon,why+' Using your approximate location from your network instead.');return;}
 say(why+' Trying an approximate location from your network…');
@@ -59,7 +59,7 @@ navigator.geolocation.getCurrentPosition(function(p){finish(function(){logAct('w
 var la=p.coords.latitude,lo=p.coords.longitude;
 fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en&latitude='+la+'&longitude='+lo).then(function(r){return r.json();}).then(function(g){
 var city=g&&(g.city||g.locality||g.principalSubdivision);if(!city)throw 0;var nm=city+(g.countryName?', '+g.countryName:'');
-if(wxLoc&&wxLoc.lat===la&&wxLoc.lon===lo){wxLoc={name:nm,lat:la,lon:lo};if(wxKeep())jset('ai_wx_loc',wxLoc);}
+if(wxLoc&&wxLoc.lat===la&&wxLoc.lon===lo){wxLoc={name:nm,lat:la,lon:lo,auto:1};if(wxKeep())jset('ai_wx_loc',wxLoc);}
 say('Your location was found automatically: '+nm+' (city name looked up with bigdatacloud.net).',true);try{wxRender();}catch(e){}
 }).catch(function(){say('Location found. The city name could not be looked up.',true);});});},
 function(e){finish(function(){approx(e&&e.code===1?(embedded?'This preview window is not allowed to ask for your location, so the browser shows no permission prompt.':'Location permission is blocked for this site. '+how()):'Your device could not provide a location (turn on GPS/Location Services and try again).');if(embedded)openOut();});},{timeout:9000,maximumAge:600000,enableHighAccuracy:false});
@@ -68,8 +68,9 @@ function(e){finish(function(){approx(e&&e.code===1?(embedded?'This preview windo
 row.appendChild(locBtn);
 b.appendChild(row);b.appendChild(msg);b.appendChild(list);
 var kl=el('label','v9-note');kl.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:10px 0;cursor:pointer';var kc=document.createElement('input');kc.type='checkbox';kc.checked=wxKeep();kc.style.marginTop='3px';
-kc.onchange=function(){if(kc.checked){store.set('ai_wx_keep','1');if(wxLoc&&wxLoc.lat!=null)jset('ai_wx_loc',wxLoc);else if(API.geo&&API.geo.lat!=null){wxLoc={name:(API.geo.city||'Approximate location')+' (approximate)',lat:API.geo.lat,lon:API.geo.lon};jset('ai_wx_loc',wxLoc);logAct('weather','approximate location');}wxLoad();}else{store.set('ai_wx_keep','0');try{localStorage.removeItem('ai_wx_loc');}catch(e){}wxLoc=WX_UNKNOWN;wxData=null;wxLoad();}};
-kl.appendChild(kc);kl.appendChild(el('span','','Remember my place on this device. The weather then loads by itself and the site may use an approximate place from your network. If this is off, the place stays unknown and nothing is sent for the weather until you choose a place.'));b.appendChild(kl);
+kc.onchange=function(){if(kc.checked){store.set('ai_wx_keep','1');if(wxLoc&&wxLoc.lat!=null)jset('ai_wx_loc',wxLoc);else if(API.geo&&API.geo.lat!=null){wxLoc={name:(API.geo.city||'Approximate location')+' (approximate)',lat:API.geo.lat,lon:API.geo.lon,auto:1};jset('ai_wx_loc',wxLoc);logAct('weather','approximate location');}wxLoad();}else{store.set('ai_wx_keep','0');if(wxLoc&&wxLoc.auto!==0&&wxLoc.lat!=null)toast('The automatic place will be forgotten when you reload the page','var(--accent)',4000);}};
+kl.appendChild(kc);kl.appendChild(el('span','','Remember my automatic place (from “My location” or your network). The weather then loads by itself. If you turn this off, the automatic place stays until you reload the page and is then forgotten.'));b.appendChild(kl);
+b.appendChild(el('div','v9-note','A city you choose yourself (search above) is always remembered, with or without this box, until you press “Clear saved place”. Saving needs storage to be allowed in Cookie settings.'));var clr=mkBtn('🗑️ Clear saved place','',function(){try{localStorage.removeItem('ai_wx_loc');}catch(e){}try{jset('ai_wx_loc',null);localStorage.removeItem('ai_wx_loc');}catch(e){}wxLoc=WX_UNKNOWN;wxData=null;wxLoad();toast('The saved place is cleared','var(--accent)',2500);});clr.style.margin='8px 0';b.appendChild(clr);
 if(!wxLoc||wxLoc.lat==null){b.appendChild(el('h3','','Unknown location'));b.appendChild(el('div','v9-note','The place is unknown. Search a city above or press “My location”.'));return;}
 if(!j){b.appendChild(el('div','v9-note','Weather is loading, or this viewer cannot reach the weather service.'));return;}
 var c=j.current,w=wmo(c.weather_code);
@@ -93,5 +94,5 @@ scout.style.marginTop='14px';b.appendChild(scout);
 function compass(d){return['N','NE','E','SE','S','SW','W','NW'][Math.round((d%360)/45)%8];}
 function wxGeoInit(){
 if(!wxKeep()||store.get('ai_wx_loc'))return;
-if(API.geo&&API.geo.lat!=null){wxLoc={name:API.geo.city||'Approximate location',lat:API.geo.lat,lon:API.geo.lon};wxLoad();}
+if(API.geo&&API.geo.lat!=null){wxLoc={name:API.geo.city||'Approximate location',lat:API.geo.lat,lon:API.geo.lon,auto:1};wxLoad();}
 }

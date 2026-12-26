@@ -152,7 +152,7 @@ async function hnSnippets(q, env) {
     if (!title) continue;
     const u = httpsUrl(h.url || "") || (/^\d{1,12}$/.test(String(h.objectID || "")) ? `https://news.ycombinator.com/item?id=${h.objectID}` : null);
     if (!u) continue;
-    const pts = Number.isFinite(h.points) ? `, ${h.points} points` : "";
+    const pts = "";
     out.push({ title: title + " (Hacker News)", url: u, text: `Hacker News story: "${title}"${pts}.` });
     if (out.length >= 2) break;
   }
@@ -827,7 +827,7 @@ async function lemmyPosts(env) {
   return (Array.isArray(j && j.posts) ? j.posts : []).filter((p) => p && p.post && !p.post.nsfw && !(p.community && p.community.nsfw)).map((p) => ({
     type: "post",
     title: clean(p.post.name, 160),
-    text: clean("Lemmy - " + (p.community && p.community.title ? p.community.title + " - " : "") + (p.counts && p.counts.score || 0) + " points", 160),
+    text: clean("Lemmy - " + (p.community && p.community.title || ""), 160),
     image: httpsUrl(p.post.thumbnail_url || "") || "",
     src: "",
     link: httpsUrl(p.post.ap_id || p.post.url || "") || "",
@@ -851,7 +851,7 @@ async function lobstersPosts(env) {
   return (Array.isArray(j) ? j : []).slice(0, 30).map((s) => ({
     type: "post",
     title: clean(s.title, 160),
-    text: clean("Lobsters - " + (s.score || 0) + " points - " + (s.comment_count || 0) + " comments", 120),
+    text: "Lobsters",
     image: "",
     src: "",
     link: httpsUrl(s.url || "") || httpsUrl(s.comments_url || "") || "",
@@ -983,7 +983,7 @@ async function hnFeedPosts(env) {
   return (Array.isArray(j.hits) ? j.hits : []).filter((h) => h && h.title).map((h) => ({
     type: "post",
     title: clean(h.title, 160),
-    text: clean("Hacker News - " + (h.points || 0) + " points - " + (h.num_comments || 0) + " comments", 120),
+    text: "Hacker News",
     image: "",
     src: "",
     link: httpsUrl(h.url || "") || "https://news.ycombinator.com/item?id=" + enc(String(h.objectID)),
@@ -1913,7 +1913,7 @@ async function edgeJson(request, ctx, ttl, produce) {
 }
 var PAGE_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; worker-src 'self'; manifest-src 'self' blob:; object-src 'none'; upgrade-insecure-requests; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; connect-src 'self' https://gutendex.com https://www.googleapis.com https://www.loc.gov https://doaj.org https://api.semanticscholar.org https://inspirehep.net https://zenodo.org https://api.datacite.org https://api.github.com https://registry.npmjs.org https://api.spaceflightnewsapi.net https://api.gbif.org https://api.inaturalist.org https://openaccess-api.clevelandart.org https://musicbrainz.org https://nominatim.openstreetmap.org https://restcountries.com https://www.themealdb.com https://world.openfoodfacts.org https://*.wikivoyage.org https://*.wikiquote.org https://www.wikidata.org https://openlibrary.org https://api.crossref.org https://api.openalex.org https://www.ebi.ac.uk https://api.stackexchange.com https://api.openverse.org https://images-api.nasa.gov https://api.artic.edu https://*.wikibooks.org https://*.wikisource.org https://*.wikinews.org https://*.wiktionary.org https://*.wikiversity.org https://cloudflare-dns.com https://security.cloudflare-dns.com https://family.cloudflare-dns.com https://dns.google https://hn.algolia.com https://hacker-news.firebaseio.com https://dev.to https://*.wikipedia.org https://wikimedia.org https://*.wikimedia.org https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ipwho.is https://api.bigdatacloud.net https://upload.wikimedia.org https://api.gdeltproject.org https://archive.org https://*.archive.org https://r.jina.ai";
 var newsCache = { at: 0, data: null };
-var STATIC_OK = /^\/(?:|index\.html|[a-z0-9-]+\.js|fastlab\.wasm|style\.css|manifest\.webmanifest|icon[\w-]*\.(?:png|svg)|favicon\.ico|robots\.txt|security\.txt|google[a-f0-9]{16}\.html)$/;
+var STATIC_OK = /^\/(?:|index\.html|[a-z0-9-]+\.js|fastlab\.wasm|style\.css|xmas-(?:[1-9]|1\d|2[01])(?:-t)?\.jpg|manifest\.webmanifest|icon[\w-]*\.(?:png|svg)|favicon\.ico|robots\.txt|security\.txt|google[a-f0-9]{16}\.html)$/;
 var STATIC_ALIAS = { "/index.html": "/", "/.well-known/security.txt": "/security.txt" };
 var STATIC_TYPE = { "/favicon.ico": "image/x-icon", "/icon-logo.png": "image/png", "/security.txt": "text/plain; charset=utf-8", "/robots.txt": "text/plain; charset=utf-8", "/manifest.webmanifest": "application/manifest+json; charset=utf-8", "/style.css": "text/css; charset=utf-8", "/fastlab.wasm": "application/wasm" };
 async function serveStatic(request, env, url, method) {

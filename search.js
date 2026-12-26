@@ -195,7 +195,7 @@ var a=el('a','breaking-item');a.href=safeUrl(h.u);a.target='_blank';a.rel='noope
 var b=el('b','','');
 if(markNew&&radarSeen&&!radarSeen[h.u])b.appendChild(el('span','new-tag','NEW'));
 b.appendChild(document.createTextNode(h.t));a.appendChild(b);
-if(h.a||h.p!=null){var m=el('div','',(h.a?ago(h.a):'')+((h.a&&h.p>0)?' · ':'')+(h.p>0?'▲ '+h.p:''));m.style.cssText='font-size:10px;opacity:.85;margin-top:3px;';a.appendChild(m);}
+if(h.a){var m=el('div','',ago(h.a));m.style.cssText='font-size:10px;opacity:.85;margin-top:3px;';a.appendChild(m);}
 sc.appendChild(a);
 });
 sc.scrollTop=keep;
