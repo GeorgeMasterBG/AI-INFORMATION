@@ -14,10 +14,10 @@ function fmtBytes(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function addPassive(t,fn){document.addEventListener(t,fn,{passive:true});}
 function consSave(){try{CONS.t=new Date().toISOString();localStorage.setItem('ai_consent',JSON.stringify(CONS));}catch(e){}}
-function storeAllowed(k){return k==='ai_consent'||/^ai_xmas_(until|hid)$/.test(k)||!!(CONS&&(CONS.prefs||(CONS.cache&&/^ai_(v9_fyp|v9_feed2)/.test(k))));}
+function storeAllowed(k){return k==='ai_consent'||/^ai_(xmas_(until|hid)|ny_(seen|after))$/.test(k)||!!(CONS&&(CONS.prefs||(CONS.cache&&/^ai_(v9_fyp|v9_feed2)/.test(k))));}
 function cacheOK(){return !!(CONS&&CONS.cache);}
 function flushMem(){Object.keys(MEM).forEach((k) =>{if(storeAllowed(k)){try{localStorage.setItem(k,MEM[k]);}catch(e){}delete MEM[k];}});}
-function wipeStored(onlyPrefs){try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('ai_')===0&&k!=='ai_consent'&&k!=='ai_age'&&!/^ai_xmas_(until|hid)$/.test(k)&&(!onlyPrefs||!/^ai_(vc|v9_vidx|v9_fyp|v9_feed2)/.test(k)))ks.push(k);}ks.forEach((k) =>{localStorage.removeItem(k);});}catch(e){}}
+function wipeStored(onlyPrefs){try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('ai_')===0&&k!=='ai_consent'&&k!=='ai_age'&&!/^ai_(xmas_(until|hid)|ny_(seen|after))$/.test(k)&&(!onlyPrefs||!/^ai_(vc|v9_vidx|v9_fyp|v9_feed2)/.test(k)))ks.push(k);}ks.forEach((k) =>{localStorage.removeItem(k);});}catch(e){}}
 function netUp(){return window.__netUp!==false;}
 function esc(v){return String(v).replace(/[&<>"']/g,(c) =>{return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function safeUrl(u){return /^https?:\/\//i.test(String(u))?String(u):'#';}

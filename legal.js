@@ -4,7 +4,7 @@
 
 /* ===================== v42: legal pages, cookie/storage choices, location explanation, feed cache size ===================== */
 function initLegal(){
-const UPDATED='30 December 2026';
+const UPDATED='31 December 2026';
 /* ---- fill these in: they are shown in the Imprint and the Privacy Policy ---- */
 const CONTACT='ai.information.support@gmail.com';
 const OP={
@@ -73,7 +73,7 @@ sec(b,'4. What is saved on your device (cookies and similar)',[
 ['Necessary (always on): one small record of your choice below (ai_consent) so that we do not ask you every time. It holds your choices, the time you made them, whether you have seen the welcome message and whether you closed the translation warning.',
  'Preferences (only if you allow): language, light/dark theme, the city you picked for the weather, quiz progress, recent searches, your own activity list and similar settings. Nothing in it is sent to us.',
  'Offline cache (only if you allow): the service worker and a cache with the site files, the latest feed/search answers. They never leave your device. You can clear them in Storage and consent.'],
-'If you refuse, the site still works. Your settings are then kept only until you close the tab. One exception, needed for a function you ask for yourself: if you turn on the Christmas version for a chosen time, that time (and, outside the season, the fact that the button is hidden) is saved on this device without asking, is never sent anywhere, and you can delete it with “Quick clear”. You can change your choice any time with “Cookie settings” in the footer, and you can delete all stored data with “Quick clear”. Legal basis for the optional storage: your consent (Art. 5(3) ePrivacy Directive and Art. 6(1)(a) GDPR).'
+'If you refuse, the site still works. Your settings are then kept only until you close the tab. Two small exceptions. A New Year 2027 mark that its one-time question has already been shown is saved on this device so that it does not come again, and is never sent anywhere. The other is needed for a function you ask for yourself: if you turn on the Christmas version for a chosen time, that time (and, outside the season, the fact that the button is hidden) is saved on this device without asking, is never sent anywhere, and you can delete it with “Quick clear”. You can change your choice any time with “Cookie settings” in the footer, and you can delete all stored data with “Quick clear”. Legal basis for the optional storage: your consent (Art. 5(3) ePrivacy Directive and Art. 6(1)(a) GDPR).'
 ]);
 sec(b,'5. Features that contact other services',[
 'Some features only work by asking other services. When that happens, that service can see your IP address and what is sent to it. We do not control them. What is sent, per feature:',
