@@ -1,13 +1,13 @@
 /* AI INFORMATION - xmas.js
    Christmas version: a header button, falling snow, banner, tree, hat on the logo, snow and snowman, free pictures. Loaded after app.js. */
 (function(){
-var hb=document.querySelector('.hdr-tools'),head=document.querySelector('.header'),h1=document.querySelector('.header h1');
+const hb=document.querySelector('.hdr-tools'),head=document.querySelector('.header'),h1=document.querySelector('.header h1');
 if(!hb||!head||!h1)return;
-var on=false,parts=[],cv=null,raf=0;
-var TREE='<svg viewBox="0 0 64 84" aria-hidden="true"><rect x="27" y="68" width="10" height="14" rx="2" fill="#7a4a22"/><path d="M32 10 10 38h10L5 57h12L2 72h60L47 57h12L44 38h10z" fill="#1d7a3f"/><path d="M14 66q18 8 36-2M19 50q14 7 27-2M22 34q10 5 20-1" stroke="#ffd766" stroke-width="2" fill="none"/><g fill="#e5383b"><circle cx="24" cy="42" r="3"/><circle cx="40" cy="57" r="3"/><circle cx="20" cy="63" r="3"/></g><g fill="#5cc8ff"><circle cx="38" cy="34" r="2.6"/><circle cx="27" cy="56" r="2.6"/><circle cx="48" cy="67" r="2.6"/></g><path d="M32 1l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z" fill="#ffd21f"/></svg>';
-var HAT='<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M5 22C9 8 20 0 29 5c5 3 6 9 6 14-3-6-6-8-9-7 3 4 4 7 4 10z" fill="#d62839"/><rect x="2" y="20" width="31" height="8" rx="4" fill="#fff"/><circle cx="35" cy="20" r="4.5" fill="#fff"/></svg>';
-var MAN='<svg viewBox="0 0 80 96" aria-hidden="true"><g fill="#fff" stroke="#bcd3ea"><circle cx="40" cy="70" r="24"/><circle cx="40" cy="36" r="16"/></g><rect x="28" y="4" width="24" height="17" rx="2" fill="#222"/><rect x="22" y="19" width="36" height="5" rx="2" fill="#222"/><g fill="#222"><circle cx="34" cy="32" r="2.4"/><circle cx="46" cy="32" r="2.4"/><circle cx="40" cy="62" r="2.4"/><circle cx="40" cy="72" r="2.4"/></g><path d="M40 37l15 3-15 3z" fill="#f08a24"/><path d="M25 49q15 8 30 0v7q-15 8-30 0z" fill="#d62839"/><path d="M18 62 3 50M62 62l15-12" stroke="#7a4a22" stroke-width="3" stroke-linecap="round"/></svg>';
-var css=document.createElement('style');css.textContent=
+let on=false,parts=[],cv=null,raf=0;
+const TREE='<svg viewBox="0 0 64 84" aria-hidden="true"><rect x="27" y="68" width="10" height="14" rx="2" fill="#7a4a22"/><path d="M32 10 10 38h10L5 57h12L2 72h60L47 57h12L44 38h10z" fill="#1d7a3f"/><path d="M14 66q18 8 36-2M19 50q14 7 27-2M22 34q10 5 20-1" stroke="#ffd766" stroke-width="2" fill="none"/><g fill="#e5383b"><circle cx="24" cy="42" r="3"/><circle cx="40" cy="57" r="3"/><circle cx="20" cy="63" r="3"/></g><g fill="#5cc8ff"><circle cx="38" cy="34" r="2.6"/><circle cx="27" cy="56" r="2.6"/><circle cx="48" cy="67" r="2.6"/></g><path d="M32 1l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z" fill="#ffd21f"/></svg>';
+const HAT='<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M5 22C9 8 20 0 29 5c5 3 6 9 6 14-3-6-6-8-9-7 3 4 4 7 4 10z" fill="#d62839"/><rect x="2" y="20" width="31" height="8" rx="4" fill="#fff"/><circle cx="35" cy="20" r="4.5" fill="#fff"/></svg>';
+const MAN='<svg viewBox="0 0 80 96" aria-hidden="true"><g fill="#fff" stroke="#bcd3ea"><circle cx="40" cy="70" r="24"/><circle cx="40" cy="36" r="16"/></g><rect x="28" y="4" width="24" height="17" rx="2" fill="#222"/><rect x="22" y="19" width="36" height="5" rx="2" fill="#222"/><g fill="#222"><circle cx="34" cy="32" r="2.4"/><circle cx="46" cy="32" r="2.4"/><circle cx="40" cy="62" r="2.4"/><circle cx="40" cy="72" r="2.4"/></g><path d="M40 37l15 3-15 3z" fill="#f08a24"/><path d="M25 49q15 8 30 0v7q-15 8-30 0z" fill="#d62839"/><path d="M18 62 3 50M62 62l15-12" stroke="#7a4a22" stroke-width="3" stroke-linecap="round"/></svg>';
+const css=document.createElement('style');css.textContent=
 '#xmTop,#xmBottom,#xmHat,#xmCap{display:none}html.xmas #xmTop{display:flex}html.xmas #xmBottom{display:block}html.xmas #xmHat,html.xmas #xmCap{display:block}'+
 '#xmTop{align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 12px 14px;text-align:center;background:linear-gradient(180deg,#8f1224,#5c0b18);color:#fff;border-bottom:4px dotted #ffd766}'+
 '#xmTop svg{width:32px;height:42px;flex:0 0 auto}#xmTop b{white-space:nowrap;font:italic 800 clamp(20px,6vw,26px)/1.2 Georgia,serif;color:#fff;text-shadow:0 2px 6px rgb(0 0 0/.5)}#xmTop .xm-d{display:block;font-size:14px;letter-spacing:6px}'+
@@ -22,77 +22,77 @@ css.textContent+='#xmView{position:fixed;inset:0;z-index:2147483600;background:#
 css.textContent+='html.xmas .header::before{display:none!important}html.xmas .header::after{animation:none!important}';
 css.textContent+='html.xmas #greetCard{margin-top:4px!important;margin-bottom:10px!important}html.xmas #themeBtn,html.xmas #colorBtn,html.xmas #aiBgLayer{display:none!important}html.xmas #tutorialBtn{background:radial-gradient(circle at 35% 30%,#a5202f,#5c0b18)!important;color:#fff!important;border:2px solid #d9b65a!important}';
 document.head.appendChild(css);
-var top=el('div','');top.id='xmTop';var tt=el('div','');tt.innerHTML=TREE;var mid=el('div','');mid.appendChild(el('span','xm-d','❄️🔔❄️'));mid.appendChild(el('b','','Merry Christmas'));mid.appendChild(el('span','xm-d','🎁⭐🎁'));
-var gift=el('button','','🎁 Free Christmas pictures');gift.type='button';var t2=el('div','');t2.innerHTML=TREE;top.appendChild(t2);top.appendChild(mid);top.appendChild(tt);var gw=el('div','');gw.style.cssText='flex:1 1 100%';gw.appendChild(gift);top.appendChild(gw);head.parentNode.insertBefore(top,head);
-var hat=el('i','');hat.id='xmHat';hat.innerHTML=HAT;hat.firstChild.style.cssText='width:100%;height:100%';var cap=el('i','');cap.id='xmCap';cap.innerHTML='<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 5Q6 0 16 2T34 2q8-3 18 0t20 0q10-3 20 1t22-1q9-2 18 1t21-1q10-2 18 1t17 0q8-1 12 2q-4 3-9 0q-3 6-7 1t-14-1q-3 5-7 1t-15-1-16 0q-2 7-6 1t-16-1-17 0q-3 5-7 0t-18 0-15 0q-2 7-6 1t-17-1-15 1q-3 5-7 0T0 5z"/></svg>';h1.appendChild(cap);h1.appendChild(hat);
-var bot=el('div','');bot.id='xmBottom';bot.setAttribute('aria-hidden','true');bot.innerHTML='<svg class="xm-hill" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 40Q60 8 140 30T280 28T400 24V70H0z" fill="#dbeafa"/><path d="M0 54Q90 30 190 48T400 42V70H0z" fill="#fff"/></svg><div class="xm-man">'+MAN+'</div><div class="xm-tr">'+TREE+'</div>';
+const top=el('div','');top.id='xmTop';const tt=el('div','');tt.innerHTML=TREE;const mid=el('div','');mid.appendChild(el('span','xm-d','❄️🔔❄️'));mid.appendChild(el('b','','Merry Christmas'));mid.appendChild(el('span','xm-d','🎁⭐🎁'));
+const gift=el('button','','🎁 Free Christmas pictures');gift.type='button';const t2=el('div','');t2.innerHTML=TREE;top.appendChild(t2);top.appendChild(mid);top.appendChild(tt);const gw=el('div','');gw.style.cssText='flex:1 1 100%';gw.appendChild(gift);top.appendChild(gw);head.parentNode.insertBefore(top,head);
+const hat=el('i','');hat.id='xmHat';hat.innerHTML=HAT;hat.firstChild.style.cssText='width:100%;height:100%';const cap=el('i','');cap.id='xmCap';cap.innerHTML='<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 5Q6 0 16 2T34 2q8-3 18 0t20 0q10-3 20 1t22-1q9-2 18 1t21-1q10-2 18 1t17 0q8-1 12 2q-4 3-9 0q-3 6-7 1t-14-1q-3 5-7 1t-15-1-16 0q-2 7-6 1t-16-1-17 0q-3 5-7 0t-18 0-15 0q-2 7-6 1t-17-1-15 1q-3 5-7 0T0 5z"/></svg>';h1.appendChild(cap);h1.appendChild(hat);
+const bot=el('div','');bot.id='xmBottom';bot.setAttribute('aria-hidden','true');bot.innerHTML='<svg class="xm-hill" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 40Q60 8 140 30T280 28T400 24V70H0z" fill="#dbeafa"/><path d="M0 54Q90 30 190 48T400 42V70H0z" fill="#fff"/></svg><div class="xm-man">'+MAN+'</div><div class="xm-tr">'+TREE+'</div>';
 document.body.appendChild(bot);
 /* the footer is added later: keep the snow below it */
-function sink(){var f=document.getElementById('vtFoot');if(f&&(bot.compareDocumentPosition(f)&4))f.parentNode.insertBefore(bot,f.nextSibling);return !!f;}
-if(!sink()){var mo=new MutationObserver(function(){if(sink())mo.disconnect();});mo.observe(document.body,{childList:true});}
-var built=false;
-gift.onclick=function(){if(!built){built=true;var b=mkPanel('v9Xmas','🎁 Free Christmas pictures');b.appendChild(el('div','v9-note','AI-generated pictures, shared by the site owner. Free to download. Tap a picture to see it full screen and zoom.'));var g=el('div','xm-grid');for(var i=1;i<=21;i++){var f=el('figure',''),im=document.createElement('img');im.src='/xmas-'+i+'-t.jpg';im.loading='lazy';im.alt='AI-generated Christmas picture '+i;var a=el('a','','⬇ Download');a.href='/xmas-'+i+'.jpg';a.download='christmas-'+i+'.jpg';im.tabIndex=0;im.setAttribute('role','button');(function(n){im.onclick=function(){view(n);};im.onkeydown=function(e){if(e.key==='Enter')view(n);};})(i);f.appendChild(im);f.appendChild(a);g.appendChild(f);}b.appendChild(g);}openPanel('v9Xmas');};
+function sink(){const f=document.getElementById('vtFoot');if(f&&(bot.compareDocumentPosition(f)&4))f.parentNode.insertBefore(bot,f.nextSibling);return !!f;}
+if(!sink()){var mo=new MutationObserver(() =>{if(sink())mo.disconnect();});mo.observe(document.body,{childList:true});}
+let built=false;
+gift.onclick=function(){if(!built){built=true;const b=mkPanel('v9Xmas','🎁 Free Christmas pictures');b.appendChild(el('div','v9-note','AI-generated pictures, shared by the site owner. Free to download. Tap a picture to see it full screen and zoom.'));const g=el('div','xm-grid');for(let i=1;i<=21;i++){var f=el('figure',''),im=document.createElement('img');im.src='/xmas-'+i+'-t.jpg';im.loading='lazy';im.alt='AI-generated Christmas picture '+i;const a=el('a','','⬇ Download');a.href='/xmas-'+i+'.jpg';a.download='christmas-'+i+'.jpg';im.tabIndex=0;im.setAttribute('role','button');(function(n){im.onclick=function(){view(n);};im.onkeydown=function(e){if(e.key==='Enter')view(n);};})(i);f.appendChild(im);f.appendChild(a);g.appendChild(f);}b.appendChild(g);}openPanel('v9Xmas');};
 function view(n){
-var v=el('div','');v.id='xmView';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Picture full screen');
-var img=document.createElement('img');img.draggable=false;v.appendChild(img);
-var bar=el('div','xm-bar');v.appendChild(bar);
-var z=1,x=0,y=0,pts={},dist=0,sx=0,moved=0,lastTap=0;
-function draw(){var mx=Math.max(0,(img.offsetWidth*z-v.clientWidth)/2),my=Math.max(0,(img.offsetHeight*z-v.clientHeight)/2);x=Math.min(mx,Math.max(-mx,x));y=Math.min(my,Math.max(-my,y));img.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';}
-function zoom(nz,cx,cy){nz=Math.min(8,Math.max(1,nz));var px=(cx===undefined?v.clientWidth/2:cx)-v.clientWidth/2,py=(cy===undefined?v.clientHeight/2:cy)-v.clientHeight/2;x=px-(px-x)*nz/z;y=py-(py-y)*nz/z;z=nz;if(z===1){x=0;y=0;}draw();}
+const v=el('div','');v.id='xmView';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Picture full screen');
+const img=document.createElement('img');img.draggable=false;v.appendChild(img);
+const bar=el('div','xm-bar');v.appendChild(bar);
+let z=1,x=0,y=0,pts={},dist=0,sx=0,moved=0,lastTap=0;
+function draw(){const mx=Math.max(0,(img.offsetWidth*z-v.clientWidth)/2),my=Math.max(0,(img.offsetHeight*z-v.clientHeight)/2);x=Math.min(mx,Math.max(-mx,x));y=Math.min(my,Math.max(-my,y));img.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';}
+function zoom(nz,cx,cy){nz=Math.min(8,Math.max(1,nz));const px=(cx===undefined?v.clientWidth/2:cx)-v.clientWidth/2,py=(cy===undefined?v.clientHeight/2:cy)-v.clientHeight/2;x=px-(px-x)*nz/z;y=py-(py-y)*nz/z;z=nz;if(z===1){x=0;y=0;}draw();}
 function show(k){n=(k+20)%21+1;img.src='/xmas-'+n+'.jpg';img.alt='AI-generated Christmas picture '+n;dl.href=img.src;dl.download='christmas-'+n+'.jpg';z=1;x=0;y=0;draw();}
-function btn(t,label,fn){var q=el('button','',t);q.type='button';q.setAttribute('aria-label',label);q.onclick=fn;bar.appendChild(q);return q;}
+function btn(t,label,fn){const q=el('button','',t);q.type='button';q.setAttribute('aria-label',label);q.onclick=fn;bar.appendChild(q);return q;}
 function close(){document.removeEventListener('keydown',key,true);v.remove();}
 function key(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close();}else if(e.key==='ArrowLeft')show(n-1);else if(e.key==='ArrowRight')show(n+1);else if(e.key==='+')zoom(z*1.4);else if(e.key==='-')zoom(z/1.4);}
-btn('‹','Previous picture',function(){show(n-1);});btn('−','Zoom out',function(){zoom(z/1.6);});btn('+','Zoom in',function(){zoom(z*1.6);});btn('›','Next picture',function(){show(n+1);});
-var dl=el('a','','⬇');dl.setAttribute('aria-label','Download');bar.appendChild(dl);var cl=btn('✕','Close',close);
-function two(){var k=Object.keys(pts);return k.length<2?null:[pts[k[0]],pts[k[1]]];}
-v.addEventListener('pointerdown',function(e){if(bar.contains(e.target))return;pts[e.pointerId]={x:e.clientX,y:e.clientY};try{v.setPointerCapture(e.pointerId);}catch(err){}var t=two();if(t){dist=Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y);moved=99;}else{sx=e.clientX;moved=0;}});
-v.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p)return;var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;var t=two();if(t){var d=Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y);if(dist)zoom(z*d/dist,(t[0].x+t[1].x)/2,(t[0].y+t[1].y)/2);dist=d;return;}moved+=Math.abs(dx)+Math.abs(dy);if(z>1){x+=dx;y+=dy;draw();}});
-function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];dist=0;if(Object.keys(pts).length||e.type!=='pointerup')return;if(moved<10){var now=Date.now();if(now-lastTap<320){zoom(z>1?1:3,e.clientX,e.clientY);lastTap=0;}else lastTap=now;}else if(z===1&&moved<99999&&Math.abs(e.clientX-sx)>60)show(e.clientX<sx?n+1:n-1);}
+btn('‹','Previous picture',() =>{show(n-1);});btn('−','Zoom out',() =>{zoom(z/1.6);});btn('+','Zoom in',() =>{zoom(z*1.6);});btn('›','Next picture',() =>{show(n+1);});
+var dl=el('a','','⬇');dl.setAttribute('aria-label','Download');bar.appendChild(dl);const cl=btn('✕','Close',close);
+function two(){const k=Object.keys(pts);return k.length<2?null:[pts[k[0]],pts[k[1]]];}
+v.addEventListener('pointerdown',(e) =>{if(bar.contains(e.target))return;pts[e.pointerId]={x:e.clientX,y:e.clientY};try{v.setPointerCapture(e.pointerId);}catch(err){}const t=two();if(t){dist=Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y);moved=99;}else{sx=e.clientX;moved=0;}});
+v.addEventListener('pointermove',(e) =>{const p=pts[e.pointerId];if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;const t=two();if(t){const d=Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y);if(dist)zoom(z*d/dist,(t[0].x+t[1].x)/2,(t[0].y+t[1].y)/2);dist=d;return;}moved+=Math.abs(dx)+Math.abs(dy);if(z>1){x+=dx;y+=dy;draw();}});
+function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];dist=0;if(Object.keys(pts).length||e.type!=='pointerup')return;if(moved<10){const now=Date.now();if(now-lastTap<320){zoom(z>1?1:3,e.clientX,e.clientY);lastTap=0;}else lastTap=now;}else if(z===1&&moved<99999&&Math.abs(e.clientX-sx)>60)show(e.clientX<sx?n+1:n-1);}
 v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
-v.addEventListener('wheel',function(e){e.preventDefault();zoom(z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY);},{passive:false});
+v.addEventListener('wheel',(e) =>{e.preventDefault();zoom(z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY);},{passive:false});
 document.addEventListener('keydown',key,true);document.documentElement.appendChild(v);show(n);cl.focus();}
 function still(){return !!(window.AI_RMQ&&AI_RMQ());}
 function snowStop(){cancelAnimationFrame(raf);raf=0;if(cv){cv.remove();cv=null;}}
-function snowStart(){snowStop();if(still())return;cv=document.createElement('canvas');cv.id='xmSnow';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);var c=cv.getContext('2d'),w=0,h=0;parts=[];
-function size(){w=cv.width=window.innerWidth;h=cv.height=window.innerHeight;}size();for(var i=0;i<70;i++)parts.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.6,v:.35+Math.random()*.9,p:Math.random()*6});
-var last=0;(function f(t){raf=requestAnimationFrame(f);var k=last?Math.min(3,(t-last)/16.7):1;last=t;if(cv.width!==window.innerWidth||cv.height!==window.innerHeight)size();c.clearRect(0,0,w,h);var light=document.body.classList.contains('light-theme');c.fillStyle=light?'rgba(105,160,220,.75)':'rgba(255,255,255,.85)';c.beginPath();parts.forEach(function(s){s.y+=s.v*(k||0);s.p+=.012*(k||0);s.x+=Math.sin(s.p)*.4;if(s.y>h+4){s.y=-4;s.x=Math.random()*w;}c.moveTo(s.x+s.r,s.y);c.arc(s.x,s.y,s.r,0,6.3);});c.fill();})(0);}
-function fit(){if(!on)return;var l=h1.querySelectorAll('.ttl-l'),n=l.length?l[l.length-1]:h1.firstChild;if(!n)return;var r=document.createRange();r.selectNodeContents(n);var h=h1.getBoundingClientRect(),z=h.width/(h1.offsetWidth||1)||1,w=(r.getBoundingClientRect().right-h.left)/z;cap.style.width=Math.max(0,w-18)+'px';}
+function snowStart(){snowStop();if(still())return;cv=document.createElement('canvas');cv.id='xmSnow';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);let c=cv.getContext('2d'),w=0,h=0;parts=[];
+function size(){w=cv.width=window.innerWidth;h=cv.height=window.innerHeight;}size();for(let i=0;i<70;i++)parts.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.6,v:.35+Math.random()*.9,p:Math.random()*6});
+let last=0;(function f(t){raf=requestAnimationFrame(f);const k=last?Math.min(3,(t-last)/16.7):1;last=t;if(cv.width!==window.innerWidth||cv.height!==window.innerHeight)size();c.clearRect(0,0,w,h);const light=document.body.classList.contains('light-theme');c.fillStyle=light?'rgba(105,160,220,.75)':'rgba(255,255,255,.85)';c.beginPath();parts.forEach((s) =>{s.y+=s.v*(k||0);s.p+=.012*(k||0);s.x+=Math.sin(s.p)*.4;if(s.y>h+4){s.y=-4;s.x=Math.random()*w;}c.moveTo(s.x+s.r,s.y);c.arc(s.x,s.y,s.r,0,6.3);});c.fill();})(0);}
+function fit(){if(!on)return;const l=h1.querySelectorAll('.ttl-l'),n=l.length?l[l.length-1]:h1.firstChild;if(!n)return;const r=document.createRange();r.selectNodeContents(n);const h=h1.getBoundingClientRect(),z=h.width/(h1.offsetWidth||1)||1,w=(r.getBoundingClientRect().right-h.left)/z;cap.style.width=Math.max(0,w-18)+'px';}
 window.addEventListener('resize',fit);
-var btn=el('button','hdr-chip','🎄');btn.id='xmasBtn';btn.type='button';
+const btn=el('button','hdr-chip','🎄');btn.id='xmasBtn';btn.type='button';
 function apply(v){on=v;document.documentElement.classList.toggle('xmas',v);btn.setAttribute('aria-pressed',v?'true':'false');btn.setAttribute('aria-label',v?'Turn the Christmas version off':'Turn the Christmas version on');btn.title=btn.getAttribute('aria-label');btn.style.borderColor=v?'#e5383b':'';if(v){snowStart();fit();setTimeout(fit,600);}else snowStop();}
 /* available from 25 November (one month before Christmas) to 26 December */
-function inSeason(){var d=new Date(),m=d.getMonth(),day=d.getDate();return(m===10&&day>=25)||(m===11&&day<=26);}
-function nextYear(){var d=new Date();return d.getFullYear()+(d.getMonth()===11&&d.getDate()>26?1:0);}
-var featBtn=null;
-function explain(){var id='v9XmasOff',old=$(id);if(old)old.remove();var b=mkPanel(id,'🎄 Christmas version');b.parentNode.id=id;var y=nextYear();
+function inSeason(){const d=new Date(),m=d.getMonth(),day=d.getDate();return(m===10&&day>=25)||(m===11&&day<=26);}
+function nextYear(){const d=new Date();return d.getFullYear()+(d.getMonth()===11&&d.getDate()>26?1:0);}
+let featBtn=null;
+function explain(){const id='v9XmasOff',old=$(id);if(old)old.remove();const b=mkPanel(id,'🎄 Christmas version');b.parentNode.id=id;const y=nextYear();
 b.appendChild(el('p','lg-p','The Christmas version works only from 25 November to 26 December. '+(new Date().getMonth()===11?'Christmas is over now.':'It is not Christmas time now.')+' It cannot be turned on until 25 November '+y+'.'));
 b.appendChild(el('p','lg-p','The 🎄 button is now kept in 🎛️ Features, and it comes back to the top by itself on 25 November.'));
-b.appendChild(mkBtn('OK','pri',function(){closePanel(id);}));openPanel(id);}
-function place(){var hid=!inSeason()&&store.get('ai_xmas_hid')===String(nextYear());btn.style.display=hid?'none':'';
-var body=$('v9FeatBody');if(!body)return;if(!featBtn){featBtn=mkBtn('🎄 Christmas version','',explain);featBtn.id='xmasFeat';featBtn.style.cssText='display:block;width:100%;margin:12px 0;background:#1b64c4!important;color:#fff!important;border-color:#1b64c4!important';body.insertBefore(featBtn,body.firstChild);}featBtn.style.display=hid?'block':'none';}
-var until=0;
+b.appendChild(mkBtn('OK','pri',() =>{closePanel(id);}));openPanel(id);}
+function place(){const hid=!inSeason()&&store.get('ai_xmas_hid')===String(nextYear());btn.style.display=hid?'none':'';
+const body=$('v9FeatBody');if(!body)return;if(!featBtn){featBtn=mkBtn('🎄 Christmas version','',explain);featBtn.id='xmasFeat';featBtn.style.cssText='display:block;width:100%;margin:12px 0;background:#1b64c4!important;color:#fff!important;border-color:#1b64c4!important';body.insertBefore(featBtn,body.firstChild);}featBtn.style.display=hid?'block':'none';}
+let until=0;
 function endOfXmas(){return new Date(new Date().getFullYear(),11,27).getTime();}
-var tmr=0;function arm(){clearTimeout(tmr);var d=until-Date.now();if(d>0)tmr=setTimeout(tick,Math.min(d,2147483000)+20);}
+let tmr=0;function arm(){clearTimeout(tmr);const d=until-Date.now();if(d>0)tmr=setTimeout(tick,Math.min(d,2147483000)+20);}
 function run(t,keep){until=t;setTimeout(arm,0);store.set('ai_xmas_until',keep?String(t):'0');apply(true);}
 function off(msg){until=0;store.set('ai_xmas_until','0');apply(false);toast(msg||'Christmas version is off');}
-function choose(){var id='v9XmasTime',old=$(id);if(old)old.remove();var b=mkPanel(id,'🎄 Merry Christmas');b.parentNode.id=id;
+function choose(){const id='v9XmasTime',old=$(id);if(old)old.remove();const b=mkPanel(id,'🎄 Merry Christmas');b.parentNode.id=id;
 b.appendChild(el('p','lg-p','For how long should the Christmas version run? It can never run past 26 December.'));
-function opt(t,fn){var q=mkBtn(t,'',function(){closePanel(id);fn();});q.style.cssText='display:block;width:100%;margin:8px 0';b.appendChild(q);return q;}
+function opt(t,fn){const q=mkBtn(t,'',() =>{closePanel(id);fn();});q.style.cssText='display:block;width:100%;margin:8px 0';b.appendChild(q);return q;}
 b.appendChild(el('p','v9-note','A chosen time is saved on this device until it ends, so it stays after a reload. “Until the next reload” is not saved.'));
-opt('🔄 Until the next reload',function(){run(endOfXmas(),false);toast('🎄 On until you reload the page');});
-opt('🎅 Until the end of Christmas',function(){run(endOfXmas(),true);toast('🎄 On until the end of 26 December','var(--accent)',4000);});
-b.appendChild(el('b','','⏱️ Choose your own time'));var row=el('div','v9-row');var num=document.createElement('input');num.type='number';num.min='1';num.value='';num.placeholder='e.g. 30';num.enterKeyHint='go';num.inputMode='numeric';num.className='v9-in';num.setAttribute('aria-label','How long');num.style.cssText='width:90px';
-var un=document.createElement('select');un.className='v9-sel';un.setAttribute('aria-label','Unit of time');[['60000','minutes'],['3600000','hours'],['86400000','days']].forEach(function(o){var x=el('option','',o[1]);x.value=o[0];un.appendChild(x);});un.value='3600000';
-var go=mkBtn('Start','pri',function(){var n=parseFloat(num.value);if(!(n>0)){toast('Type a number above 0');return;}var t=Date.now()+n*parseInt(un.value,10),end=endOfXmas(),cap=t>end;closePanel(id);run(Math.min(t,end),true);toast(cap?'🎄 On until the end of 26 December (the limit)':'🎄 On until '+new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'}),'var(--accent)',4000);});
+opt('🔄 Until the next reload',() =>{run(endOfXmas(),false);toast('🎄 On until you reload the page');});
+opt('🎅 Until the end of Christmas',() =>{run(endOfXmas(),true);toast('🎄 On until the end of 26 December','var(--accent)',4000);});
+b.appendChild(el('b','','⏱️ Choose your own time'));const row=el('div','v9-row');const num=document.createElement('input');num.type='number';num.min='1';num.value='';num.placeholder='e.g. 30';num.enterKeyHint='go';num.inputMode='numeric';num.className='v9-in';num.setAttribute('aria-label','How long');num.style.cssText='width:90px';
+const un=document.createElement('select');un.className='v9-sel';un.setAttribute('aria-label','Unit of time');[['60000','minutes'],['3600000','hours'],['86400000','days']].forEach((o) =>{const x=el('option','',o[1]);x.value=o[0];un.appendChild(x);});un.value='3600000';
+const go=mkBtn('Start','pri',() =>{const n=parseFloat(num.value);if(!(n>0)){toast('Type a number above 0');return;}const t=Date.now()+n*parseInt(un.value,10),end=endOfXmas(),cap=t>end;closePanel(id);run(Math.min(t,end),true);toast(cap?'🎄 On until the end of 26 December (the limit)':'🎄 On until '+new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'}),'var(--accent)',4000);});
 num.onfocus=function(){num.select();};num.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go.click();}};
 row.appendChild(num);row.appendChild(un);row.appendChild(go);b.appendChild(row);
-if(on)opt('✖ Turn it off now',function(){off();});
+if(on)opt('✖ Turn it off now',() =>{off();});
 openPanel(id);}
 function tick(){if(on&&(!inSeason()||Date.now()>=until))off('🎄 The chosen Christmas time is over');place();}
-setInterval(tick,15000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+setInterval(tick,15000);document.addEventListener('visibilitychange',() =>{if(!document.hidden)tick();});
 btn.onclick=function(){if(!inSeason()){explain();store.set('ai_xmas_hid',String(nextYear()));place();return;}if(on)off();else choose();};
 hb.appendChild(btn);until=parseInt(store.get('ai_xmas_until')||'0',10)||0;apply(inSeason()&&Date.now()<until);arm();
-var tl=top.querySelector('b');tl.tabIndex=0;tl.setAttribute('role','button');tl.title='Choose how long the Christmas version runs';tl.style.cursor='pointer';tl.onclick=choose;tl.onkeydown=function(e){if(e.key==='Enter')choose();};place();setTimeout(place,1500);
-var aiB=[].filter.call(document.querySelectorAll('#v9Bar button'),function(q){return/AI Chat/.test(q.textContent);})[0];if(aiB)aiB.classList.add('xm-hat');
+const tl=top.querySelector('b');tl.tabIndex=0;tl.setAttribute('role','button');tl.title='Choose how long the Christmas version runs';tl.style.cursor='pointer';tl.onclick=choose;tl.onkeydown=function(e){if(e.key==='Enter')choose();};place();setTimeout(place,1500);
+const aiB=[].filter.call(document.querySelectorAll('#v9Bar button'),(q) =>{return/AI Chat/.test(q.textContent);})[0];if(aiB)aiB.classList.add('xm-hat');
 })();

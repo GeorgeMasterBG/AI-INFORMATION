@@ -3,7 +3,7 @@
    Only function declarations: they are called later by app.js (loaded last). */
 
 function initQuiz(){
-var BANK=[
+const BANK=[
 ["A text says your bank account is blocked and asks you to tap a link to unlock it. What is the best move?", ["Ignore the link and open your bank's official app, or type its address yourself", "Tap the link and sign in quickly before it closes", "Reply with your card number to prove it is you", "Forward the text to friends to ask what they think"], "Banks do not ask you to sign in through links in messages. Scammers copy their look to steal logins.", "Always reach your bank through its app or the address you type yourself. If you are unsure, call the number printed on your card."],
 ["Which password is the hardest to crack?", ["A long random passphrase of several unrelated words", "Summer2024!", "P@ssw0rd", "12345678"], "Length matters most. Common words with swapped letters are in every cracking list.", "Use a password manager to create a long unique password for every account."],
 ["What does the padlock (HTTPS) in the address bar tell you?", ["The connection is encrypted, but it does not prove the site is honest", "The site is safe and run by a real company", "The site has no viruses", "The site was checked by the government"], "Scam sites can use HTTPS too. The padlock only protects the data on its way.", "Judge a site by its exact address and what it asks you for, not by the padlock."],
@@ -62,16 +62,16 @@ var BANK=[
 ["What does private (incognito) mode do?", ["Does not keep history on that device, but sites and networks can still see you", "Makes you anonymous online", "Blocks all trackers", "Hides you from your employer's network"], "It only stops your local history. For privacy online you need more."],
 ["What does a VPN protect you from?", ["Others on the same network seeing your traffic, and it hides your IP from sites", "Phishing and malware", "All scams", "Every kind of tracking"], "A VPN does not make a scam site safe. It only changes who can see your connection."]
 ];
-var body=mkPanel('v9Quiz','🎮 Security quiz');
-var N=10,st=null;
-function best(){var b=parseInt(store.get('ai_quiz_best')||'0',10);return isFinite(b)?b:0;}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function qkey(i){var t=BANK[i][0],h=5381;for(var k=0;k<t.length;k++)h=((h<<5)+h+t.charCodeAt(k))|0;return(h>>>0).toString(36);}
-function loadSeen(){try{var a=JSON.parse(store.get('ai_quiz_seen')||'[]');return Array.isArray(a)?a.filter(function(x){return typeof x==='string';}).slice(-400):[];}catch(e){return [];}}
+const body=mkPanel('v9Quiz','🎮 Security quiz');
+let N=10,st=null;
+function best(){const b=parseInt(store.get('ai_quiz_best')||'0',10);return isFinite(b)?b:0;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function qkey(i){let t=BANK[i][0],h=5381;for(let k=0;k<t.length;k++)h=((h<<5)+h+t.charCodeAt(k))|0;return(h>>>0).toString(36);}
+function loadSeen(){try{const a=JSON.parse(store.get('ai_quiz_seen')||'[]');return Array.isArray(a)?a.filter((x) =>{return typeof x==='string';}).slice(-400):[];}catch(e){return [];}}
 function pick(){
-var seen=loadSeen(),all=BANK.map(function(_,i){return i;}),fresh=all.filter(function(i){return seen.indexOf(qkey(i))===-1;}),chosen;
+let seen=loadSeen(),all=BANK.map((_,i) =>{return i;}),fresh=all.filter((i) =>{return seen.indexOf(qkey(i))===-1;}),chosen;
 if(fresh.length>=N){chosen=shuffle(fresh).slice(0,N);seen=seen.concat(chosen.map(qkey));}
-else{var rest=shuffle(all.filter(function(i){return fresh.indexOf(i)===-1;})).slice(0,N-fresh.length);chosen=shuffle(fresh.concat(rest));seen=chosen.map(qkey);}
+else{const rest=shuffle(all.filter((i) =>{return fresh.indexOf(i)===-1;})).slice(0,N-fresh.length);chosen=shuffle(fresh.concat(rest));seen=chosen.map(qkey);}
 store.set('ai_quiz_seen',JSON.stringify(seen));
 return shuffle(chosen);
 }
@@ -79,84 +79,84 @@ function start(){st={ids:pick(),i:0,score:0,streak:0,top:0,missed:[]};ask();}
 function box(){body.textContent='';}
 function ask(){
 box();
-var q=BANK[st.ids[st.i]];
-var hd=el('div','');hd.style.cssText='display:flex;justify-content:space-between;gap:8px;font-size:13px;opacity:.9;margin-bottom:10px';
+const q=BANK[st.ids[st.i]];
+const hd=el('div','');hd.style.cssText='display:flex;justify-content:space-between;gap:8px;font-size:13px;opacity:.9;margin-bottom:10px';
 hd.appendChild(el('span','','Question '+(st.i+1)+' of '+N));
 hd.appendChild(el('span','','Score '+st.score+(st.streak>1?' · 🔥 '+st.streak:'')));
 body.appendChild(hd);
-var bar=el('div','');bar.style.cssText='height:6px;border-radius:3px;background:var(--bg3);overflow:hidden;margin-bottom:14px';
-var fill=el('div','');fill.style.cssText='height:100%;background:var(--accent);width:'+Math.round(st.i/N*100)+'%';bar.appendChild(fill);body.appendChild(bar);
-var qe=el('div','',q[0]);qe.style.cssText='font-size:17px;font-weight:bold;line-height:1.5;margin-bottom:14px';qe.setAttribute('role','heading');qe.setAttribute('aria-level','3');body.appendChild(qe);
-var opts=shuffle(q[1].map(function(t,i){return{t:t,ok:i===0};}));
-var list=el('div','');list.setAttribute('role','group');list.setAttribute('aria-label','Answers');
-var fb=el('div','');fb.setAttribute('aria-live','polite');fb.style.marginTop='14px';
-var done=false,btns=[];
-opts.forEach(function(o,idx){
-var b=el('button','',String.fromCharCode(65+idx)+'. '+o.t);b.type='button';
+const bar=el('div','');bar.style.cssText='height:6px;border-radius:3px;background:var(--bg3);overflow:hidden;margin-bottom:14px';
+const fill=el('div','');fill.style.cssText='height:100%;background:var(--accent);width:'+Math.round(st.i/N*100)+'%';bar.appendChild(fill);body.appendChild(bar);
+const qe=el('div','',q[0]);qe.style.cssText='font-size:17px;font-weight:bold;line-height:1.5;margin-bottom:14px';qe.setAttribute('role','heading');qe.setAttribute('aria-level','3');body.appendChild(qe);
+const opts=shuffle(q[1].map((t,i) =>{return{t,ok:i===0};}));
+const list=el('div','');list.setAttribute('role','group');list.setAttribute('aria-label','Answers');
+const fb=el('div','');fb.setAttribute('aria-live','polite');fb.style.marginTop='14px';
+let done=false,btns=[];
+opts.forEach((o,idx) =>{
+const b=el('button','',String.fromCharCode(65+idx)+'. '+o.t);b.type='button';
 b.style.cssText='display:block;width:100%;text-align:left;padding:13px 14px;margin:8px 0;background:var(--bg2);color:var(--text);border:1.5px solid var(--border2);border-radius:12px;font-size:15px;line-height:1.45;cursor:pointer';
 b.style.animation='v28pop .4s cubic-bezier(.2,.8,.2,1) '+(idx*0.07)+'s both';
 b.onclick=function(){
 if(done)return;done=true;
-btns.forEach(function(x){x.b.disabled=true;x.b.style.cursor='default';});
+btns.forEach((x) =>{x.b.disabled=true;x.b.style.cursor='default';});
 if(o.ok){
 st.score++;st.streak++;st.top=Math.max(st.top,st.streak);
 b.style.borderColor='var(--accent)';b.style.background='var(--bg3)';b.textContent='✅ '+b.textContent;b.classList.add('v28-ok');
-var ok=el('div','rep-badge lvl-low','✅ Correct!');fb.appendChild(ok);
+const ok=el('div','rep-badge lvl-low','✅ Correct!');fb.appendChild(ok);
 fb.appendChild(el('div','v9-note',q[2]));
 }else{
 st.streak=0;st.missed.push(st.ids[st.i]);
 b.style.borderColor='#ff4444';b.style.background='rgba(255,68,68,.12)';b.textContent='❌ '+b.textContent;b.classList.add('v28-bad');
-btns.forEach(function(x){if(x.ok){x.b.style.borderColor='var(--accent)';x.b.style.background='var(--bg3)';x.b.textContent='✅ '+x.b.textContent;}});
-var no=el('div','rep-badge lvl-high','❌ Not quite.');fb.appendChild(no);
+btns.forEach((x) =>{if(x.ok){x.b.style.borderColor='var(--accent)';x.b.style.background='var(--bg3)';x.b.textContent='✅ '+x.b.textContent;}});
+const no=el('div','rep-badge lvl-high','❌ Not quite.');fb.appendChild(no);
 fb.appendChild(el('div','v9-note',q[3]?q[2]:'💡 Tip: '+q[2]));
-if(q[3]){var tip=el('div','');tip.style.cssText='margin-top:10px;padding:12px;border-left:3px solid var(--gold);background:var(--bg3);border-radius:8px;line-height:1.55;font-size:14px';
-var th=el('b','','💡 Tip: ');tip.appendChild(th);tip.appendChild(document.createTextNode(q[3]));fb.appendChild(tip);}
+if(q[3]){const tip=el('div','');tip.style.cssText='margin-top:10px;padding:12px;border-left:3px solid var(--gold);background:var(--bg3);border-radius:8px;line-height:1.55;font-size:14px';
+const th=el('b','','💡 Tip: ');tip.appendChild(th);tip.appendChild(document.createTextNode(q[3]));fb.appendChild(tip);}
 }
-var nx=mkBtn(st.i+1<N?'Next question →':'See my result →','on',function(){st.i++;if(st.i<N)ask();else finish();});nx.style.marginTop='14px';fb.appendChild(nx);
-var rightT=(opts.filter(function(x){return x.ok;})[0]||{}).t||'';
-fb.appendChild(aiBlock('🤖 Explain with AI','quiz_explain',function(){return{text:'Question: '+q[0]+'\nCorrect answer: '+rightT+'\nThe visitor chose: '+o.t};},{hint:'Optional: an AI model explains this answer in its own words.'}));
+const nx=mkBtn(st.i+1<N?'Next question →':'See my result →','on',() =>{st.i++;if(st.i<N)ask();else finish();});nx.style.marginTop='14px';fb.appendChild(nx);
+const rightT=(opts.filter((x) =>{return x.ok;})[0]||{}).t||'';
+fb.appendChild(aiBlock('🤖 Explain with AI','quiz_explain',() =>{return{text:'Question: '+q[0]+'\nCorrect answer: '+rightT+'\nThe visitor chose: '+o.t};},{hint:'Optional: an AI model explains this answer in its own words.'}));
 try{nx.focus();}catch(e){}
 };
-btns.push({b:b,ok:o.ok});list.appendChild(b);
+btns.push({b,ok:o.ok});list.appendChild(b);
 });
-st.cur=btns.map(function(x){return x.b;});
+st.cur=btns.map((x) =>{return x.b;});
 body.appendChild(list);body.appendChild(fb);
 }
 function finish(){
 st.cur=null;
 box();
-var pb=best(),isBest=st.score>pb;if(isBest)store.set('ai_quiz_best',String(st.score));
-var msg=st.score>=9?'🏆 Security expert':st.score>=7?'🛡️ Well prepared':st.score>=5?'👍 Good start':'🌱 Keep learning';
-var h=el('div','',msg);h.style.cssText='font-size:22px;font-weight:bold;margin-bottom:6px';body.appendChild(h);
-var sc=el('div','rep-badge '+(st.score>=7?'lvl-low':st.score>=5?'lvl-medium':'lvl-high'),'You scored '+st.score+' out of '+N+(isBest&&st.score>0?' · new best!':' · best: '+Math.max(pb,st.score)));body.appendChild(sc);
+const pb=best(),isBest=st.score>pb;if(isBest)store.set('ai_quiz_best',String(st.score));
+const msg=st.score>=9?'🏆 Security expert':st.score>=7?'🛡️ Well prepared':st.score>=5?'👍 Good start':'🌱 Keep learning';
+const h=el('div','',msg);h.style.cssText='font-size:22px;font-weight:bold;margin-bottom:6px';body.appendChild(h);
+const sc=el('div','rep-badge '+(st.score>=7?'lvl-low':st.score>=5?'lvl-medium':'lvl-high'),'You scored '+st.score+' out of '+N+(isBest&&st.score>0?' · new best!':' · best: '+Math.max(pb,st.score)));body.appendChild(sc);
 body.appendChild(el('div','v9-note','Longest streak this round: '+st.top+' in a row.'));
 if(st.missed.length){
-var mh=el('h3','','Review: what to remember');mh.style.margin='16px 0 6px';body.appendChild(mh);
-st.missed.forEach(function(id){
-var q=BANK[id],c=el('div','');c.style.cssText='padding:10px 12px;margin:8px 0;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;font-size:13px;line-height:1.55';
-var a=el('div','',q[0]);a.style.fontWeight='bold';c.appendChild(a);
-var r=el('div','','✅ '+q[1][0]);r.style.marginTop='4px';c.appendChild(r);
-var t=el('div','','💡 '+(q[3]||q[2]));t.style.cssText='margin-top:4px;opacity:.9';c.appendChild(t);body.appendChild(c);
+const mh=el('h3','','Review: what to remember');mh.style.margin='16px 0 6px';body.appendChild(mh);
+st.missed.forEach((id) =>{
+const q=BANK[id],c=el('div','');c.style.cssText='padding:10px 12px;margin:8px 0;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;font-size:13px;line-height:1.55';
+const a=el('div','',q[0]);a.style.fontWeight='bold';c.appendChild(a);
+const r=el('div','','✅ '+q[1][0]);r.style.marginTop='4px';c.appendChild(r);
+const t=el('div','','💡 '+(q[3]||q[2]));t.style.cssText='margin-top:4px;opacity:.9';c.appendChild(t);body.appendChild(c);
 });
 }else body.appendChild(el('div','v9-note','No mistakes this round. Nicely done!'));
-var row=el('div','v9-row');row.style.marginTop='14px';
+const row=el('div','v9-row');row.style.marginTop='14px';
 row.appendChild(mkBtn('↻ Play again','on',start));
-row.appendChild(mkBtn('⧉ Copy my result','',function(){var t='I scored '+st.score+'/'+N+' on the AI INFORMATION security quiz.';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Copied');},function(){toast('Could not copy','#ff4444');});else toast('Could not copy','#ff4444');}));
+row.appendChild(mkBtn('⧉ Copy my result','',() =>{const t='I scored '+st.score+'/'+N+' on the AI INFORMATION security quiz.';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(() =>{toast('Copied');},() =>{toast('Could not copy','#ff4444');});else toast('Could not copy','#ff4444');}));
 body.appendChild(row);
 }
 function intro(){
 box();
-var h=el('div','','Test what you know');h.style.cssText='font-size:20px;font-weight:bold;margin-bottom:8px';body.appendChild(h);
+const h=el('div','','Test what you know');h.style.cssText='font-size:20px;font-weight:bold;margin-bottom:8px';body.appendChild(h);
 body.appendChild(el('div','v9-note','Answer '+N+' short questions about staying safe online. If you pick a wrong answer, you will see the right one and a tip you can use. Questions never repeat until you have seen them all. On a keyboard you can press 1 to 4. Nothing is sent anywhere.'));
-var b0=best();if(b0)body.appendChild(el('div','v9-note','Your best score: '+b0+' out of '+N+'.'));
-var s=mkBtn('▶ Start the quiz','on',start);s.style.marginTop='14px';body.appendChild(s);
-var aq=aiBlock('🤖 Play one AI question','quiz_new',function(){return{text:'Write a new question now. Seed: '+Math.random().toString(36).slice(2,8)};},{hint:'AI mode: an AI model writes a brand-new question every time. AI questions can contain mistakes, so they do not count toward your best score.',
-render:function(out,res){out.textContent='';var z=res.quiz;if(!z)return;out.style.whiteSpace='normal';out.appendChild(el('b','',z.question));var fbk=el('div','');fbk.style.marginTop='8px';var done=false;
-z.options.forEach(function(t,i){var b=el('button','',String.fromCharCode(65+i)+'. '+t);b.type='button';b.style.cssText='display:block;width:100%;text-align:left;padding:11px 12px;margin:6px 0;background:var(--bg2);color:var(--text);border:1.5px solid var(--border2);border-radius:12px;font-size:15px;cursor:pointer';
+const b0=best();if(b0)body.appendChild(el('div','v9-note','Your best score: '+b0+' out of '+N+'.'));
+const s=mkBtn('▶ Start the quiz','on',start);s.style.marginTop='14px';body.appendChild(s);
+const aq=aiBlock('🤖 Play one AI question','quiz_new',() =>{return{text:'Write a new question now. Seed: '+Math.random().toString(36).slice(2,8)};},{hint:'AI mode: an AI model writes a brand-new question every time. AI questions can contain mistakes, so they do not count toward your best score.',
+render(out,res){out.textContent='';const z=res.quiz;if(!z)return;out.style.whiteSpace='normal';out.appendChild(el('b','',z.question));const fbk=el('div','');fbk.style.marginTop='8px';let done=false;
+z.options.forEach((t,i) =>{const b=el('button','',String.fromCharCode(65+i)+'. '+t);b.type='button';b.style.cssText='display:block;width:100%;text-align:left;padding:11px 12px;margin:6px 0;background:var(--bg2);color:var(--text);border:1.5px solid var(--border2);border-radius:12px;font-size:15px;cursor:pointer';
 b.onclick=function(){if(done)return;done=true;b.style.borderColor=i===z.answer?'var(--accent)':'#ff4444';fbk.textContent='';fbk.appendChild(el('div','rep-badge '+(i===z.answer?'lvl-low':'lvl-high'),i===z.answer?'✅ Correct!':'❌ Not quite. Right answer: '+String.fromCharCode(65+z.answer)));if(z.explanation)fbk.appendChild(el('div','v9-note',z.explanation));};out.appendChild(b);});out.appendChild(fbk);}});
 aq.style.marginTop='14px';body.appendChild(aq);
 }
-document.addEventListener('keydown',function(e){var pn=$('v9Quiz');if(!pn||!pn.classList.contains('open')||!st||!st.cur||e.ctrlKey||e.metaKey||e.altKey)return;var n=Number(e.key);if(n>=1&&n<=4&&st.cur[n-1])st.cur[n-1].click();});
-labCard('🎮','Quiz',function(){if(!st||st.i>=N)intro();openPanel('v9Quiz');},'rgba(255,90,120,0.16)');
+document.addEventListener('keydown',(e) =>{const pn=$('v9Quiz');if(!pn||!pn.classList.contains('open')||!st||!st.cur||e.ctrlKey||e.metaKey||e.altKey)return;const n=Number(e.key);if(n>=1&&n<=4&&st.cur[n-1])st.cur[n-1].click();});
+labCard('🎮','Quiz',() =>{if(!st||st.i>=N)intro();openPanel('v9Quiz');},'rgba(255,90,120,0.16)');
 intro();
 }

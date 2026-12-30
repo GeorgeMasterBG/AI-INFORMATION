@@ -3,9 +3,9 @@
    Only function declarations: they are called later by app.js (loaded last). */
 
 /* ---- welcome (shown once) + greeting ---- */
-function hasCookie(n){return document.cookie.split(';').some(function(c){return c.trim().indexOf(n+'=')===0;});}
+function hasCookie(n){return document.cookie.split(';').some((c) =>{return c.trim().indexOf(n+'=')===0;});}
 function greetText(){
-var h=new Date().getHours();
+const h=new Date().getHours();
 if(h>=5&&h<11)return 'Good morning! Have a great day!';
 if(h>=11&&h<14)return 'Good day! Welcome!';
 if(h>=14&&h<18)return 'Good afternoon! Welcome!';
@@ -13,18 +13,18 @@ if(h>=18&&h<23)return 'Good evening! Enjoy your evening!';
 return 'Good night! Welcome, you are up late.';
 }
 function showGreeting(){
-var g=$('greetCard');if(!g)return;g.textContent='👋 '+greetText();g.style.display='block';
-setTimeout(function(){g.style.display='none';},9000);
+const g=$('greetCard');if(!g)return;g.textContent='👋 '+greetText();g.style.display='block';
+setTimeout(() =>{g.style.display='none';},9000);
 }
 function welcomeSeen(){return welcomeSession||!!(CONS&&CONS.w);}
 function tutorialDone(){welcomeSession=true;if(CONS){CONS.w=1;consSave();}}
-function v9WelcomeNext(){tutorialDone();var w=$('v9Welcome');if(w)w.style.display='none';showGreeting();}
-function openTutorial(){var w=$('v9Welcome');if(w){w.style.display='flex';tutorialRender('choose');}}
-function tutorialTry(mode,index){var actions=[
+function v9WelcomeNext(){tutorialDone();const w=$('v9Welcome');if(w)w.style.display='none';showGreeting();}
+function openTutorial(){const w=$('v9Welcome');if(w){w.style.display='flex';tutorialRender('choose');}}
+function tutorialTry(mode,index){const actions=[
 function(){openPanel('v9Std');},
 function(){openScam('url');$('scamLabBar').scrollIntoView({behavior:'smooth',block:'start'});},
 function(){openScam('text');$('scamLabBar').scrollIntoView({behavior:'smooth',block:'start'});},
-function(){var x=$('fakeFileInput');if(x)x.click();},
+function(){const x=$('fakeFileInput');if(x)x.click();},
 function(){$('breakingNewsBar').scrollIntoView({behavior:'smooth',block:'start'});},
 function(){openChat();},
 function(){openTip();},
@@ -49,35 +49,35 @@ function(){},
 function(){try{openFavs();}catch(e){openPanel('v9Favs');}},
 function(){openPanel('v9Feat');},
 function(){openPanel('v9Beta');},
-function(){var bs=document.querySelectorAll('#v9Bar button'),k;for(k=0;k<bs.length;k++)if(/Install/.test(bs[k].textContent)){bs[k].click();return;}toast('Install is not offered by your browser now.','#ffaa00',3500);}
-];tutorialDone();var w=$('v9Welcome');if(w)w.style.display='none';try{actions[index]();}catch(e){toast('Open this feature from its section on the page.','#ffaa00',3500);}}
-function tutorialRender(page){var w=$('v9Welcome');if(!w)return;w.textContent='';var b=el('div','box');w.appendChild(b);
-function btn(label,cls,fn){var x=mkBtn(label,cls,fn);x.style.cssText='width:100%;margin-top:9px;padding:12px;font-size:15px';b.appendChild(x);}
-var gh=el('div','gHead');gh.appendChild(el('h2','',page==='choose'?'Welcome to AI INFORMATION':page==='read'?'A guide to the site':'Try the features'));
-var gx=el('button','gX','✕');gx.type='button';gx.setAttribute('aria-label','Close the guide');gx.onclick=guideClose;gh.appendChild(gx);b.appendChild(gh);
+function(){let bs=document.querySelectorAll('#v9Bar button'),k;for(k=0;k<bs.length;k++)if(/Install/.test(bs[k].textContent)){bs[k].click();return;}toast('Install is not offered by your browser now.','#ffaa00',3500);}
+];tutorialDone();const w=$('v9Welcome');if(w)w.style.display='none';try{actions[index]();}catch(e){toast('Open this feature from its section on the page.','#ffaa00',3500);}}
+function tutorialRender(page){const w=$('v9Welcome');if(!w)return;w.textContent='';const b=el('div','box');w.appendChild(b);
+function btn(label,cls,fn){const x=mkBtn(label,cls,fn);x.style.cssText='width:100%;margin-top:9px;padding:12px;font-size:15px';b.appendChild(x);}
+const gh=el('div','gHead');gh.appendChild(el('h2','',page==='choose'?'Welcome to AI INFORMATION':page==='read'?'A guide to the site':'Try the features'));
+const gx=el('button','gX','✕');gx.type='button';gx.setAttribute('aria-label','Close the guide');gx.onclick=guideClose;gh.appendChild(gx);b.appendChild(gh);
 if(page==='choose'){
 b.appendChild(el('p','','Explore a search and safety toolkit with sources, news, media, language and everyday tools. Choose how you want to learn. You can skip now and reopen this guide any time with the ? button.'));
-btn('📖 Read the guide','pri',function(){tutorialRender('read');});btn('🖱️ Interactive tour','',function(){tutorialRender('try');});btn('Skip for now','',v9WelcomeNext);
+btn('📖 Read the guide','pri',() =>{tutorialRender('read');});btn('🖱️ Interactive tour','',() =>{tutorialRender('try');});btn('Skip for now','',v9WelcomeNext);
 }else if(page==='read'){
 b.appendChild(el('p','','A quick map of the site. Results come from public sources and AI models; compare them and check important claims at the original pages.'));
-var groups=[
+const groups=[
 ['Search and research','Classic search checks a broad directory of sources. Standard Mode (🔎 button) searches public sources, images and news with filters, AI language detection, relevance for pictures and an AI summary you can expand. You can compare two results, use “For you”, save favorites (⭐) and open Quote context to see the words around a quote. Example: search “renewable energy”, then compare two sources.'],
 ['Scam Lab and safety','URL Scanner and Text Analyzer check a link or a message. Fake Image Checker looks at picture signals (editing, hidden copy-move areas, photo data). Tools holds the password generator and quick password check, photo location, QR reader, translate from a photo and more. No automated check can guarantee that something is safe.'],
 ['News and discovery','Breaking news (LIVE RADAR), Trending, Articles with the AI Finder and the AI summary of the day, the Weekly security report (it prepares itself in the background) and AI Tip. Example: open a headline, then save or share it.'],
 ['AI Chat and learning','AI Chat answers with open AI models run on the site’s own server and public sources; you can add a picture or a file. It never creates pictures or videos. The Security Quiz gives short lessons. Example: ask a factual question and open the cited source.'],
 ['Language and everyday tools','Translator, Dictionary, Language, Calculator, Reminders and Weather. Example: translate a short phrase or set a reminder.'],
-['Your settings and privacy','The 🎛️ Features button switches whole parts of the site on or off (it asks before turning one off, and most panels also have a 🚫 Turn off button). Accessibility (text size, contrast, motion), the 🎨 Colour button and theme (also automatic), the 🛡️ Content filter, Low data, Quick clear, storage choices and Cookie settings are in the site. Favorites, My functions, Share, Export and a Session file keep your work. Install adds the site as an app.'+(window.AI_BETA?'':' Beta shows where new features are tried first.')]
-];groups.forEach(function(g){b.appendChild(el('h3','',g[0]));b.appendChild(el('p','',g[1]));});
+['Your settings and privacy','The 🎛️ Features button switches whole parts of the site on or off (it asks before turning one off, and most panels also have a 🚫 Turn off button). Accessibility (text size, contrast, motion), the 🎨 Colour button and theme (also automatic), the 🛡️ Content filter, Quick clear, storage choices and Cookie settings are in the site. Favorites, My functions, Share, Export and a Session file keep your work. Install adds the site as an app.'+(window.AI_BETA?'':' Beta shows where new features are tried first.')]
+];groups.forEach((g) =>{b.appendChild(el('h3','',g[0]));b.appendChild(el('p','',g[1]));});
 b.appendChild(el('p','v9-note','“No warning found” does not mean a link is guaranteed safe. AI answers and summaries can be wrong or incomplete; check the original sources. Nothing is sent for a feature you do not use.'));
-btn('Start using the site','pri',v9WelcomeNext);btn('Back','',function(){tutorialRender('choose');});btn('Skip tutorial','',v9WelcomeNext);
+btn('Start using the site','pri',v9WelcomeNext);btn('Back','',() =>{tutorialRender('choose');});btn('Skip tutorial','',v9WelcomeNext);
 }else{
 b.appendChild(el('p','','Each card gives a sample use. Press Try to open that feature; the guide will close. Reopen it later with the ? button.'));
-var lessons=[
+const lessons=[
 ['🔎 Search and compare','Search “climate change” across many sources; in Standard Mode select two results to compare, or try Random comparison.',0],
 ['🛡️ Check a link','Paste a suspicious URL and review the local and available safety checks.',1],
 ['📝 Check a message','Paste a suspicious SMS or email and inspect the warning signs.',2],
 ['🖼️ Check a picture','Choose a picture to inspect editing signals, copy-move areas and photo data.',3],
-['📡 Read current news','Browse LIVE RADAR and the feed for recent stories.',4],
+['📡 Read current news','Browse LIVE RADAR and Articles for recent stories.',4],
 ['🤖 Ask the helper','Ask a factual question; check the public sources it returns.',5],
 ['💡 Learn a tip','Open an AI Security, Privacy, Saving Money or Easier Life Digital Tip.',6],
 ['🛡️ Weekly report','Read the weekly security digest and its linked sources.',7],
@@ -101,70 +101,70 @@ var lessons=[
 ['🧪 Beta','See what the Beta version is and open it.',27],
 ['📲 Install','Add the site to your device as an app (when your browser offers it).',28],
 ['🔎 Find quote context','Paste any word, phrase or sentence. Search public sources, then inspect readable results for matching wording and surrounding text. Short phrases may be less specific; open the original source for more context.',23]
-];lessons.forEach(function(item){if(window.AI_BETA&&item[2]===27)return;var c=el('div','v9-card');c.style.margin='8px 0';c.appendChild(el('b','',item[0]));c.appendChild(el('p','',item[1]));var x=mkBtn('Try this','',function(){tutorialTry('try',item[2]);});x.style.cssText='padding:8px 14px';c.appendChild(x);b.appendChild(c);});
-btn('Finish tutorial','pri',v9WelcomeNext);btn('Skip tutorial','',v9WelcomeNext);btn('Back','',function(){tutorialRender('choose');});
+];lessons.forEach((item) =>{if(window.AI_BETA&&item[2]===27)return;const c=el('div','v9-card');c.style.margin='8px 0';c.appendChild(el('b','',item[0]));c.appendChild(el('p','',item[1]));const x=mkBtn('Try this','',() =>{tutorialTry('try',item[2]);});x.style.cssText='padding:8px 14px';c.appendChild(x);b.appendChild(c);});
+btn('Finish tutorial','pri',v9WelcomeNext);btn('Skip tutorial','',v9WelcomeNext);btn('Back','',() =>{tutorialRender('choose');});
 }
 w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Guide');b.scrollTop=0;try{guideScroll(w,b);}catch(e){}}
 /* close with the X: first visit = same as Skip (greeting); later visits just close */
-function guideClose(){var first=!welcomeSeen();if(first){v9WelcomeNext();return;}tutorialDone();var w=$('v9Welcome');if(w)w.style.display='none';}
+function guideClose(){const first=!welcomeSeen();if(first){v9WelcomeNext();return;}tutorialDone();const w=$('v9Welcome');if(w)w.style.display='none';}
 /* the page is locked while the guide is open, so the side handle moves the guide and not the page behind it */
-function guideLock(){var w=$('v9Welcome');if(!w)return;var open=w.style.display==='flex';
+function guideLock(){const w=$('v9Welcome');if(!w)return;const open=w.style.display==='flex';
 if(open)document.documentElement.style.overflow='hidden';else if(!(typeof V9!=='undefined'&&V9.stack&&V9.stack.length))document.documentElement.style.overflow='';}
 /* touch: scroll handle for the guide (same idea as in the panels). Standard = thin always-visible track you hold and drag; Quick = handle while scrolling. */
 function guideScroll(w,box){
-var touch=false;try{touch=!!(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches);}catch(e){}
+let touch=false;try{touch=!!(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches);}catch(e){}
 if(!touch)return;
 if(w._gth&&w._gth.parentNode)w._gth.parentNode.removeChild(w._gth);clearInterval(w._git);
-var th=document.createElement('div');th.className='phT';th.setAttribute('aria-hidden','true');var i=document.createElement('i'),bb=document.createElement('b');th.appendChild(i);th.appendChild(bb);w.appendChild(th);w._gth=th;box.classList.add('has-ph');
-var tm=0,drag=false,last=0;
+const th=document.createElement('div');th.className='phT';th.setAttribute('aria-hidden','true');const i=document.createElement('i'),bb=document.createElement('b');th.appendChild(i);th.appendChild(bb);w.appendChild(th);w._gth=th;box.classList.add('has-ph');
+let tm=0,drag=false,last=0;
 function std(){try{return sbMode()==='standard';}catch(e){return false;}}
-function upd(){var sh=box.scrollHeight,ch=box.clientHeight,need=sh>=ch*1.2;th.style.top=box.offsetTop+'px';th.style.height=ch+'px';th.style.right='auto';th.style.left=(box.offsetLeft+box.offsetWidth-26)+'px';
-var mx=Math.max(1,sh-ch),y=Math.min(1,Math.max(0,box.scrollTop/mx));bb.style.transform='translateY('+Math.round(y*(ch-56))+'px)';
+function upd(){const sh=box.scrollHeight,ch=box.clientHeight,need=sh>=ch*1.2;th.style.top=box.offsetTop+'px';th.style.height=ch+'px';th.style.right='auto';th.style.left=(box.offsetLeft+box.offsetWidth-26)+'px';
+const mx=Math.max(1,sh-ch),y=Math.min(1,Math.max(0,box.scrollTop/mx));bb.style.transform='translateY('+Math.round(y*(ch-56))+'px)';
 th.classList.toggle('std',std());th.classList.toggle('on',need&&(std()||drag||Date.now()-last<3500));}
-function go(e){var r=th.getBoundingClientRect(),pp=(e.clientY-r.top-28)/Math.max(1,r.height-56);pp=pp<0?0:pp>1?1:pp;box.scrollTop=pp*(box.scrollHeight-box.clientHeight);upd();}
-box.addEventListener('scroll',function(){last=Date.now();upd();clearTimeout(tm);tm=setTimeout(upd,3600);},{passive:true});
-th.addEventListener('pointerdown',function(e){drag=true;th.classList.add('drag');try{th.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();go(e);});
-th.addEventListener('pointermove',function(e){if(drag)go(e);});
+function go(e){let r=th.getBoundingClientRect(),pp=(e.clientY-r.top-28)/Math.max(1,r.height-56);pp=pp<0?0:pp>1?1:pp;box.scrollTop=pp*(box.scrollHeight-box.clientHeight);upd();}
+box.addEventListener('scroll',() =>{last=Date.now();upd();clearTimeout(tm);tm=setTimeout(upd,3600);},{passive:true});
+th.addEventListener('pointerdown',(e) =>{drag=true;th.classList.add('drag');try{th.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();go(e);});
+th.addEventListener('pointermove',(e) =>{if(drag)go(e);});
 function end(){if(!drag)return;drag=false;th.classList.remove('drag');last=Date.now();clearTimeout(tm);tm=setTimeout(upd,3600);upd();}
 th.addEventListener('pointerup',end);th.addEventListener('pointercancel',end);
-w._git=setInterval(function(){if(w.style.display==='flex')upd();},700);upd();}
-function buildWelcome(){var w=el('div');w.id='v9Welcome';var header=document.querySelector('.header');if(header&&!$('tutorialBtn')){var help=mkBtn('? Guide','',openTutorial);help.id='tutorialBtn';help.setAttribute('aria-label','Open tutorial');(document.querySelector('.hdr-tools')||header).appendChild(help);}document.body.appendChild(w);tutorialRender('choose');try{new MutationObserver(guideLock).observe(w,{attributes:true,attributeFilter:['style']});}catch(e){}return w;}
+w._git=setInterval(() =>{if(w.style.display==='flex')upd();},700);upd();}
+function buildWelcome(){const w=el('div');w.id='v9Welcome';const header=document.querySelector('.header');if(header&&!$('tutorialBtn')){const help=mkBtn('? Guide','',openTutorial);help.id='tutorialBtn';help.setAttribute('aria-label','Open tutorial');(document.querySelector('.hdr-tools')||header).appendChild(help);}document.body.appendChild(w);tutorialRender('choose');try{new MutationObserver(guideLock).observe(w,{attributes:true,attributeFilter:['style']});}catch(e){}return w;}
 /* ---- SHARE ---- */
 function shareText(){
-var lines=['AI Information'+(currentQuery?' – '+currentQuery:''),''];
-if(typeof currentSources!=='undefined'&&currentSources.length){currentSources.slice(0,200).forEach(function(x){lines.push('• '+x.source+': '+x.url);});lines.push('');}
+const lines=['AI Information'+(currentQuery?' – '+currentQuery:''),''];
+if(typeof currentSources!=='undefined'&&currentSources.length){currentSources.slice(0,200).forEach((x) =>{lines.push('• '+x.source+': '+x.url);});lines.push('');}
 lines.push(location.href);return lines.join('\n');
 }
 function doShare(){
 hideKeyboard();
-var body=$('v9ShareBody');body.textContent='';
-var mode=store.get('ai_share_mode')||'text';
+const body=$('v9ShareBody');body.textContent='';
+let mode=store.get('ai_share_mode')||'text';
 body.appendChild(el('div','v9-note','Choose what to send:'));
-var row=el('div','v9-row'),tb=el('button','v9-tab'+(mode==='text'?' on':''),'📝 As text'),fb=el('button','v9-tab'+(mode==='file'?' on':''),'📎 As a file');
+const row=el('div','v9-row'),tb=el('button','v9-tab'+(mode==='text'?' on':''),'📝 As text'),fb=el('button','v9-tab'+(mode==='file'?' on':''),'📎 As a file');
 tb.type=fb.type='button';
 function setMode(m){mode=m;store.set('ai_share_mode',m);tb.classList.toggle('on',m==='text');fb.classList.toggle('on',m==='file');}
 tb.onclick=function(){setMode('text');};fb.onclick=function(){setMode('file');};row.appendChild(tb);row.appendChild(fb);body.appendChild(row);
-var ta=el('textarea','v9-in');ta.rows=7;ta.style.width='100%';ta.value=shareText();body.appendChild(ta);
-var r2=el('div','v9-row');
-r2.appendChild(mkBtn('📲 Share to apps…','pri',function(){
-var t=ta.value,nav=navigator;
+const ta=el('textarea','v9-in');ta.rows=7;ta.style.width='100%';ta.value=shareText();body.appendChild(ta);
+const r2=el('div','v9-row');
+r2.appendChild(mkBtn('📲 Share to apps…','pri',() =>{
+const t=ta.value,nav=navigator;
 if(mode==='file'&&nav.canShare){
-var f=new File([t],'ai-information.txt',{type:'text/plain'});
-if(nav.canShare({files:[f]})){nav.share({files:[f],title:'AI Information'}).then(function(){logAct('share','file');}).catch(function(){});return;}
+const f=new File([t],'ai-information.txt',{type:'text/plain'});
+if(nav.canShare({files:[f]})){nav.share({files:[f],title:'AI Information'}).then(() =>{logAct('share','file');}).catch(() =>{});return;}
 }
-if(nav.share){nav.share({title:'AI Information',text:t,url:location.href}).then(function(){logAct('share','text');}).catch(function(){});return;}
+if(nav.share){nav.share({title:'AI Information',text:t,url:location.href}).then(() =>{logAct('share','text');}).catch(() =>{});return;}
 toast('Your browser has no share menu. Use the buttons below.','#ffaa00',4000);
 }));
-r2.appendChild(mkBtn('🔗 Copy link','',function(){
-if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){toast('Link copied');logAct('share','copy link');},function(){toast('Copy failed','#ff4444');});
+r2.appendChild(mkBtn('🔗 Copy link','',() =>{
+if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(() =>{toast('Link copied');logAct('share','copy link');},() =>{toast('Copy failed','#ff4444');});
 }));
-r2.appendChild(mkBtn('📋 Copy text','',function(){if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(function(){toast('Copied');});}));
-r2.appendChild(mkBtn('⬇️ Download .txt','',function(){saveFile('ai-information-share.txt',ta.value,'text/plain');logAct('share','download');}));
+r2.appendChild(mkBtn('📋 Copy text','',() =>{if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(() =>{toast('Copied');});}));
+r2.appendChild(mkBtn('⬇️ Download .txt','',() =>{saveFile('ai-information-share.txt',ta.value,'text/plain');logAct('share','download');}));
 body.appendChild(r2);
 body.appendChild(el('div','v9-note','Or open a messenger directly (mobile):'));
-var r3=el('div','v9-row'),enc=encodeURIComponent;
-[['Viber',function(){return 'viber://forward?text='+enc(ta.value);}],['Messenger',function(){return 'fb-messenger://share/?link='+enc(location.href);}],['WhatsApp',function(){return 'https://wa.me/?text='+enc(ta.value);}],['Telegram',function(){return 'https://t.me/share/url?url='+enc(location.href)+'&text='+enc(ta.value.slice(0,500));}],['Email',function(){return 'mailto:?subject='+enc('AI Information')+'&body='+enc(ta.value);}]].forEach(function(a){
-r3.appendChild(mkBtn(a[0],'',function(){window.location.href=a[1]();logAct('share',a[0]);}));});
+const r3=el('div','v9-row'),enc=encodeURIComponent;
+[['Viber',function(){return 'viber://forward?text='+enc(ta.value);}],['Messenger',function(){return 'fb-messenger://share/?link='+enc(location.href);}],['WhatsApp',function(){return 'https://wa.me/?text='+enc(ta.value);}],['Telegram',function(){return 'https://t.me/share/url?url='+enc(location.href)+'&text='+enc(ta.value.slice(0,500));}],['Email',function(){return 'mailto:?subject='+enc('AI Information')+'&body='+enc(ta.value);}]].forEach((a) =>{
+r3.appendChild(mkBtn(a[0],'',() =>{window.location.href=a[1]();logAct('share',a[0]);}));});
 body.appendChild(r3);
 openPanel('v9Share');
 }

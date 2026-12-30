@@ -4,10 +4,10 @@
 
 /* ===================== v42: legal pages, cookie/storage choices, location explanation, feed cache size ===================== */
 function initLegal(){
-var UPDATED='18 October 2026';
+const UPDATED='30 December 2026';
 /* ---- fill these in: they are shown in the Imprint and the Privacy Policy ---- */
-var CONTACT='ai.information.support@gmail.com';
-var OP={
+const CONTACT='ai.information.support@gmail.com';
+const OP={
 name:'Георги Василев (George)',
 address:'[street, postcode, city, country]',
 email:'ai.information.support@gmail.com',
@@ -15,7 +15,7 @@ phone:'[phone number – optional]',
 register:'[company register / VAT number – only if you are a business]',
 country:'Bulgaria'
 };
-var NOTES=[
+const NOTES=[
 'Translations: all translations on this site are made by open translation services and AI models (see the list in the Language panel), not by us. They are machine translations and can be wrong.',
 'No age check: the site does not ask for your age and cannot check it. It is a free, volunteer-made project and has no money or tools for ID checks. It is meant for people aged 14 and over; younger children should use it only with a parent or guardian. A content filter is on by default and you can change it with the Filter button.',
 'No payments: the site has no way to pay and does not ask for money or card details. Everything is free and made voluntarily.',
@@ -29,20 +29,20 @@ var NOTES=[
 ];
 function sec(body,title,parts){
 body.appendChild(el('h3','lg-h',title));
-parts.forEach(function(p){
+parts.forEach((p) =>{
 if(typeof p==='string'){body.appendChild(el('p','lg-p',p));return;}
-var ul=el('ul','lg-ul');p.forEach(function(x){var li=el('li','',x);ul.appendChild(li);});body.appendChild(ul);
+const ul=el('ul','lg-ul');p.forEach((x) =>{const li=el('li','',x);ul.appendChild(li);});body.appendChild(ul);
 });
 }
 function doc(id,title,fn){
-var b=mkPanel(id,title);b.parentNode.id=id;b.classList.add('lg-doc');
+const b=mkPanel(id,title);b.parentNode.id=id;b.classList.add('lg-doc');
 b.appendChild(el('div','v9-note','Last updated: '+UPDATED+'. This text is written in plain English and is a general description of what this site really does. It is not legal advice.'));
 fn(b);
-var ct=el('p','lg-p','✉️ Contact: ');var ca=el('a','',CONTACT);ca.href='mailto:'+CONTACT;ct.appendChild(ca);b.appendChild(ct);
-var close=mkBtn('Close','',function(){closePanel(id);});close.style.cssText='margin:16px 0 4px';b.appendChild(close);
+const ct=el('p','lg-p','✉️ Contact: ');const ca=el('a','',CONTACT);ca.href='mailto:'+CONTACT;ct.appendChild(ca);b.appendChild(ct);
+const close=mkBtn('Close','',() =>{closePanel(id);});close.style.cssText='margin:16px 0 4px';b.appendChild(close);
 }
 /* ---------------- Privacy Policy ---------------- */
-doc('v9Privacy','🔒 Privacy Policy',function(b){
+doc('v9Privacy','🔒 Privacy Policy',(b) =>{
 sec(b,'1. Short version',[
 ['No ads, no analytics, no tracking cookies, no profiling, no selling of data, no accounts.',
  'The site works without giving us your name or e-mail address.',
@@ -58,14 +58,14 @@ sec(b,'2a. How this site works, in plain words',[
  'No system is perfectly safe, so we do not promise that the risk is zero. What we do: HTTPS, a strict content-security policy, no third-party scripts, and no ads or trackers. If you notice anything unexpected, write to the e-mail address in the footer.']
 ]);
 sec(b,'2b. Optional AI helpers and what they send',[
-'These helpers are optional. Each one sends data only when you press its button (or when you switch on its automatic option). Exceptions that start by themselves: the AI check of the content filter (on by default, see below), the language check of Standard Search (your search words go to the AI to find their language and an English version, so that sources in the right language are asked; the answer is kept only in the open page) and the weekly security report, which prepares itself in the background on weekends from public headlines and sends none of your data except the normal request to our server. Here is what each feature sends: Translator and Dictionary send the text or word you typed; Calculator sends your question; Weather Scout sends the place name you typed or chose (and lets the AI search the internet for it); Compare, Quote, Quiz and the Scam Lab tools send the text, links, e-mail headers or image you give them; AI Chat sends your message, the memory notes you wrote in its settings (they are sent with each message so the AI can use them; keep them short and never write secrets there) and, if you attach one, a picture or file; the AI Finder sends your wish (an AI first turns it into English search words) and the titles of the articles your browser found; the content filter sends, for each search result and picture it checks, the title, a short snippet and the exact link of the page (for pictures also the link of the picture file), in small batches; AI Summary sends the shown titles and snippets; “For you” in Standard Search sends your last searches (kept on your device); the AI summary of the day in Articles sends the headlines shown in the feed (public news, not your data); the two-day comparison sends the saved titles and short descriptions of one topic you searched; the AI picture background sends your picture description to an AI image model (Workers AI) and keeps the finished picture on your device.',
+'These helpers are optional. Each one sends data only when you press its button (or when you switch on its automatic option). Exceptions that start by themselves: the AI check of the content filter (on by default, see below), the language check of Standard Search (your search words go to the AI to find their language and an English version, so that sources in the right language are asked; the answer is kept only in the open page) and the weekly security report, which prepares itself in the background on weekends from public headlines and sends none of your data except the normal request to our server. Here is what each feature sends: Translator and Dictionary send the text or word you typed; Calculator sends your question; Weather Scout sends the place name you typed or chose (and lets the AI search the internet for it); Compare, Quote, Quiz and the Scam Lab tools send the text, links, e-mail headers or image you give them; AI Chat sends your message, the memory notes you wrote in its settings (they are sent with each message so the AI can use them; keep them short and never write secrets there) and, if you attach one, a picture or file; the AI Finder sends your wish (an AI first turns it into English search words) and the titles of the articles your browser found; the content filter sends, for each search result and picture it checks, the title, a short snippet and the exact link of the page (for pictures also the link of the picture file), in small batches; AI Summary sends the shown titles and snippets; “For you” in Standard Search sends your last searches (kept on your device); the AI summary of the day in Articles sends the headlines shown in Articles (public news, not your data); the two-day comparison sends the saved titles and short descriptions of one topic you searched; the AI picture background sends your picture description to an AI image model (Workers AI) and keeps the finished picture on your device.',
 'The data goes to our Cloudflare script and from there to Cloudflare Workers AI, which runs the model. Our script does not store it. Pictures and files are read only by the AI model: the site never opens, runs or follows them, and an attached file cannot start anything else on the site. Cloudflare may process it under its own terms. Do not send secrets, passwords or other people\'s private data.',
 'You can switch automatic AI summaries off in the summary box. The content filter is on by default and also asks an AI model to check results; you can switch it off with the Filter button, and then nothing is sent for it. The AI reads only the text and links sent to it, it does not open the pictures. If the AI check is not available, only the word list is used.',
 'AI answers can be wrong, out of date or made up. They are not advice and not a verdict. Check the sources.'
 ]);
 sec(b,'3. What happens when you open the site',[
 'The site is delivered by Cloudflare (Cloudflare Pages / Workers). When your device asks for the page or for data from the site, Cloudflare necessarily processes technical data: your IP address, the time, the address requested, and browser information (user agent). This is needed to deliver the site, keep it secure and stop abuse. The legal basis is our legitimate interest in a secure, working site (Art. 6(1)(f) GDPR). Cloudflare is a separate service provider and keeps its own technical logs under its own privacy policy (cloudflare.com/privacypolicy).',
-'From your IP address Cloudflare tells the site your approximate country, and sometimes your approximate city and coordinates. The site uses this only to pick the right country for the feed and an approximate place for the weather chip. It is not stored by the site and not combined with anything else.'
+'From your IP address Cloudflare tells the site your approximate country, and sometimes your approximate city and coordinates. The site uses this only to pick the right country for Articles and an approximate place for the weather chip. It is not stored by the site and not combined with anything else.'
 ]);
 sec(b,'4. What is saved on your device (cookies and similar)',[
 '⚠️ Even if you reject everything here, your browser and the services that deliver this site may still keep their own cache files or set their own cookies. These are not set by the site itself: your browser’s normal HTTP cache keeps copies of site files, and the hosting provider (Cloudflare) can set technical cookies or logs for security and delivery. We do not control them. You can delete them in your browser settings. The article cache does not collect personal data: it only stores images so they can be shown faster. If you see a website setting third-party cookies, that comes from that website’s own policy, not from this site.',
@@ -88,7 +88,7 @@ sec(b,'5. Features that contact other services',[
  'Scam Lab without our server: if our server cannot be reached, your browser may check the domain name directly with public DNS-over-HTTPS services (Cloudflare, and Google as a backup). Only the domain name you entered is sent, and those services see your IP address.',
  'Notifications: only if you press the button and allow them in your browser. The reminder is created and shown on your device by the browser; the site does not use a push server and nothing about it is sent to us.',
  'Voice input: if you use the microphone, your browser’s speech service (for example Google in Chrome) or Cloudflare Workers AI turns speech into text. Audio is used only while you press the button.',
- 'Links you open (for example the VirusTotal report, Beta site, Google Translate) lead to other websites with their own privacy policies.'],
+ 'WebMCP (experimental, beta site only): in a browser that supports it, an AI agent you use can read the source list and headlines, search on the page and open functions of the site. The official site does not offer these tools.',  'Links you open (for example the VirusTotal report, Beta site, Google Translate) lead to other websites with their own privacy policies.'],
 'The legal basis is that you asked for the feature (Art. 6(1)(b) and (f) GDPR). If you do not use a feature, nothing is sent for it.'
 ]);
 sec(b,'6. How long',[
@@ -118,7 +118,7 @@ sec(b,'12. Security and changes',[
 ]);
 });
 /* ---------------- Terms ---------------- */
-doc('v9Terms','📜 Terms of Use',function(b){
+doc('v9Terms','📜 Terms of Use',(b) =>{
 sec(b,'1. About the service',[
 'AI INFORMATION is a free information tool: it helps you look at where information comes from, scan links, translate text, read public posts. By using it you accept these terms. If you do not agree, please do not use the site.'
 ]);
@@ -160,7 +160,7 @@ sec(b,'10. Law and changes',[
 ]);
 });
 /* ---------------- Imprint ---------------- */
-doc('v9Imprint','🏢 Imprint (legal notice)',function(b){
+doc('v9Imprint','🏢 Imprint (legal notice)',(b) =>{
 sec(b,'Service provider',[
 ['Operator: '+OP.name+' (a private person, not a company)'],
 ['Country: '+OP.country],
@@ -185,14 +185,14 @@ sec(b,'Accessibility',[
 ]);
 });
 /* ---------------- Cookie information ---------------- */
-doc('v9Cookies','🍪 Cookies and storage',function(b){
+doc('v9Cookies','🍪 Cookies and storage',(b) =>{
 sec(b,'What this site stores on your device',[
 'No cookies are set by the site itself. The site uses browser storage, which EU law treats the same as cookies. Here is the complete list:',
 '⚠️ Even if you reject everything here, your browser and the services that deliver this site may still keep their own cache files or set their own cookies. These are not set by the site itself: your browser’s normal HTTP cache keeps copies of site files, and the hosting provider (Cloudflare) can set technical cookies or logs for security and delivery. We do not control them. You can delete them in your browser settings. The article cache does not collect personal data: it only stores images so they can be shown faster. If you see a website setting third-party cookies, that comes from that website’s own policy, not from this site.',
 [
  'ai_consent (necessary): your choice, the time of your choice, whether you have seen the welcome message and whether you closed the translation warning. Kept until you change it.',
  'Preferences (if allowed): settings such as language, accent colour, reminders you write, theme, chosen city, quiz progress, recent searches, activity list, your AI chat with the time of each question, the memory notes for the AI, and the last few files or pictures you gave the AI. localStorage, kept until you delete it.',
- 'Rude words (part of the Content filter): a built-in list of insults and swear words is checked in your own browser against titles and texts of feed items; nothing is sent anywhere. It is on and off together with the Content filter.',
+ 'Rude words (part of the Content filter): a built-in list of insults and swear words is checked in your own browser against titles and texts of articles; nothing is sent anywhere. It is on and off together with the Content filter.',
  'AI Finder (Articles): the AI model on Cloudflare plans the search and picks the best articles from what your browser finds in Wikipedia and Hacker News (your browser asks them directly, so they see your IP address). The AI never receives pictures or videos and never makes any.',
  'Export file (only when you press EXPORT NEW INFORMATION): the site makes a file on your own device with the data above, so you can read it or load it back with LOAD. It is not sent anywhere. Anyone who gets the file can read it, so keep it private. LOAD reads a file only on your device.',
  'System information: the site reads your browser’s own information (system, and sometimes the phone brand) to adapt its look. It is not stored and not sent anywhere. Emojis are drawn by your own system.',
@@ -200,12 +200,12 @@ sec(b,'What this site stores on your device',[
  'Offline cache (if allowed): service worker and a cache of site files and recent answers. Kept until you clear it.',
  'No advertising, analytics or social-media storage is used.']
 ]);
-var go=mkBtn('Change my choices','pri',function(){closePanel('v9Cookies');showConsent(true);});go.style.margin='10px 0';b.appendChild(go);
+const go=mkBtn('Change my choices','pri',() =>{closePanel('v9Cookies');showConsent(true);});go.style.margin='10px 0';b.appendChild(go);
 });
 
 
 /* ---------------- Accessibility statement ---------------- */
-doc('v9Access','♿️ Accessibility statement',function(b){
+doc('v9Access','♿️ Accessibility statement',(b) =>{
 sec(b,'Our goal',['We want everyone to be able to use this site, including people who use screen readers, keyboards only, magnifiers, voice control or who need strong contrast or less motion. We aim to meet WCAG 2.2 level AA, which includes the web part of the European standard EN 301 549 (WCAG 2.1 AA) required by the European Accessibility Act, and WCAG 2.1 AA as used in the US (ADA Title II rule for public bodies, Section 508).']);
 sec(b,'What we did',[['Skip link, page landmarks and a logical heading order.','Colours checked for contrast in the dark and light theme (we ran an automatic checker on the home page and all panels in both themes with no failures).','Everything works with the keyboard; the focus is clearly visible; touch targets are large enough.','Text size, contrast and motion settings in the Accessibility panel. The site also follows your device’s “reduce motion”, “high contrast” and “reduce transparency” settings.','Labels for form fields and buttons; messages that appear are announced to screen readers.']]);
 sec(b,'Known limits',[['Third-party content (pictures, news and web pages we link to) is made by others and may not be accessible.','Machine translation can be wrong.','Automatic checks do not find everything. We tested with an automatic checker, not with every screen reader and phone.']]);
@@ -213,7 +213,7 @@ sec(b,'Tell us about a problem',['If you cannot use something, write to the e-ma
 sec(b,'Status',['This statement was prepared by the site operator itself (self-assessment) and was last updated on '+UPDATED+'.']);
 });
 /* ---------------- Credits ---------------- */
-doc('v9Credits','© Credits and licences',function(b){
+doc('v9Credits','© Credits and licences',(b) =>{
 sec(b,'Who owns what',['Everything shown from outside sources belongs to its authors. We show short excerpts, titles and links, with the source next to each item. Pictures are shown only when their licence is free (Creative Commons or public domain).']);
 sec(b,'Sources and licences',[
 ['Wikipedia, Wiktionary, Wikimedia Commons – text CC BY-SA 4.0; each Commons file has its own licence (shown with the item).',
@@ -229,63 +229,63 @@ sec(b,'Sources and licences',[
 sec(b,'Report a problem',['If something here infringes your rights, e-mail the address in the Imprint with the link and we will remove it.']);
 });
 /* ---------------- footer links ---------------- */
-var foot=$('vtFoot');
-var how=el('div','lg-how');how.style.cssText='margin:10px 0 0;padding:10px 12px;border:1px solid var(--border2);border-radius:10px;font-size:11.5px;line-height:1.55;text-align:left';
-var hh=el('b','','🔎 How this site works');how.appendChild(hh);
-['The site is a program that runs in your own browser, on your own device, only to run the searches and tools you ask for. It does not steal what you type, does not phish and does not do anything you did not ask for.','The Cloudflare “server” delivers the site files (every website needs a host) and, for some features, fetches public information from the internet for your search words and gives it back to you. It has no accounts, no visitor database and does not keep your searches. It is not a sign that data is being taken.','Details and the list of outside services: Privacy Policy, section 2a and section 5.'].forEach(function(t){var q=el('p','',t);q.style.margin='6px 0 0';how.appendChild(q);});
-var hn=el('b','','ℹ️ Honest notes');hn.style.cssText='display:block;margin-top:10px';how.appendChild(hn);NOTES.forEach(function(t){var q=el('p','',t);q.style.margin='6px 0 0';how.appendChild(q);});
-var row=el('div','lg-links');row.id='legalLinks';row.setAttribute('role','navigation');row.setAttribute('aria-label','Legal');
-[['Privacy Policy','v9Privacy'],['Terms of Use','v9Terms'],['Imprint','v9Imprint'],['Cookies','v9Cookies'],['Credits','v9Credits'],['Accessibility','v9Access']].forEach(function(x){var a=el('button','lg-a',x[0]);a.type='button';a.onclick=function(){openPanel(x[1]);};row.appendChild(a);});
-var gh=el('a','lg-a','🐙 GitHub: all the files this site runs on');gh.href='https://github.com/GeorgeMasterBG/AI-INFORMATION';gh.target='_blank';gh.rel='noopener noreferrer';row.appendChild(gh);
-var ml=el('a','lg-a','✉️ '+CONTACT);ml.href='mailto:'+CONTACT;row.appendChild(ml);
-var cs=el('button','lg-a','Cookie settings');cs.type='button';cs.onclick=function(){showConsent(true);};row.appendChild(cs);
-function placeLg(){var f=$('vtFoot')||document.body;f.appendChild(how);f.appendChild(row);}
+const foot=$('vtFoot');
+const how=el('div','lg-how');how.style.cssText='margin:10px 0 0;padding:10px 12px;border:1px solid var(--border2);border-radius:10px;font-size:11.5px;line-height:1.55;text-align:left';
+const hh=el('b','','🔎 How this site works');how.appendChild(hh);
+['The site is a program that runs in your own browser, on your own device, only to run the searches and tools you ask for. It does not steal what you type, does not phish and does not do anything you did not ask for.','The Cloudflare “server” delivers the site files (every website needs a host) and, for some features, fetches public information from the internet for your search words and gives it back to you. It has no accounts, no visitor database and does not keep your searches. It is not a sign that data is being taken.','Details and the list of outside services: Privacy Policy, section 2a and section 5.'].forEach((t) =>{const q=el('p','',t);q.style.margin='6px 0 0';how.appendChild(q);});
+const hn=el('b','','ℹ️ Honest notes');hn.style.cssText='display:block;margin-top:10px';how.appendChild(hn);NOTES.forEach((t) =>{const q=el('p','',t);q.style.margin='6px 0 0';how.appendChild(q);});
+const row=el('div','lg-links');row.id='legalLinks';row.setAttribute('role','navigation');row.setAttribute('aria-label','Legal');
+[['Privacy Policy','v9Privacy'],['Terms of Use','v9Terms'],['Imprint','v9Imprint'],['Cookies','v9Cookies'],['Credits','v9Credits'],['Accessibility','v9Access']].forEach((x) =>{const a=el('button','lg-a',x[0]);a.type='button';a.onclick=function(){openPanel(x[1]);};row.appendChild(a);});
+const gh=el('a','lg-a','🐙 GitHub: all the files this site runs on');gh.href='https://github.com/GeorgeMasterBG/AI-INFORMATION';gh.target='_blank';gh.rel='noopener noreferrer';row.appendChild(gh);
+const ml=el('a','lg-a','✉️ '+CONTACT);ml.href='mailto:'+CONTACT;row.appendChild(ml);
+const cs=el('button','lg-a','Cookie settings');cs.type='button';cs.onclick=function(){showConsent(true);};row.appendChild(cs);
+function placeLg(){const f=$('vtFoot')||document.body;f.appendChild(how);f.appendChild(row);}
 if(foot||document.readyState!=='loading')placeLg();else document.addEventListener('DOMContentLoaded',placeLg);
 /* ---------------- consent banner ---------------- */
 var ban=null;
 function applyConsent(c,silent){
-var hadPrefs=!!(CONS&&CONS.prefs),hadCache=!!(CONS&&CONS.cache);
-var w=CONS&&CONS.w;var tw=(CONS&&CONS.tw)||0;try{if(sessionStorage.getItem('ai_trwarn_ok'))tw=1;}catch(e){}
-CONS={v:1,prefs:!!c.prefs,cache:!!c.cache,w:w||0,tw:tw,ver:1};consSave();
+const hadPrefs=!!(CONS&&CONS.prefs),hadCache=!!(CONS&&CONS.cache);
+const w=CONS&&CONS.w;let tw=(CONS&&CONS.tw)||0;try{if(sessionStorage.getItem('ai_trwarn_ok'))tw=1;}catch(e){}
+CONS={v:1,prefs:!!c.prefs,cache:!!c.cache,w:w||0,tw,ver:1};consSave();
 if(CONS.prefs)flushMem();else wipeStored(!!CONS.cache);
-if(CONS.cache){flushMem();try{if(navigator.serviceWorker&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}try{vcApplySize(store.get('ai_vcsize')||1024);}catch(e){}}
+if(CONS.cache){flushMem();try{if(navigator.serviceWorker&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(() =>{});}catch(e){}try{vcApplySize(store.get('ai_vcsize')||1024);}catch(e){}}
 else{purgeCaches();}
 if(!silent)toast('Your choice was saved','var(--accent)');
 }
 function closeBan(){if(ban){ban.remove();ban=null;}document.documentElement.classList.remove('cb-open');}
 function showConsent(reopen,after){
 closeBan();
-var prefs=CONS?!!CONS.prefs:false,cache=CONS?!!CONS.cache:false,detail=!!reopen;
+let prefs=CONS?!!CONS.prefs:false,cache=CONS?!!CONS.cache:false,detail=!!reopen;
 ban=el('div','cb');ban.id='cBanner';ban.setAttribute('role','dialog');ban.setAttribute('aria-modal','false');ban.setAttribute('aria-label','Privacy choices');
-var box=el('div','cb-box');ban.appendChild(box);
+const box=el('div','cb-box');ban.appendChild(box);
 function draw(){
 box.textContent='';
 box.appendChild(el('h2','cb-t','🍪 Your privacy choices'));
 box.appendChild(el('p','cb-p','This site has no ads and no tracking. It would like to save some things on your device. The site works fine if you say no. You can change this at any time with “Cookie settings” at the bottom of the page.'));
-if(navigator.globalPrivacyControl===true){var gp=el('p','cb-p','✓ Your browser sends a Global Privacy Control signal. We respect it: optional storage stays off unless you choose it yourself below.');gp.style.cssText='font-size:12px';box.appendChild(gp);}
-var wn=el('p','cb-p','⚠️ '+'Even if you reject everything here, your browser and the services that deliver this site may still keep their own cache files or set their own cookies. These are not set by the site itself: your browser’s normal HTTP cache keeps copies of site files, and the hosting provider (Cloudflare) can set technical cookies or logs for security and delivery. We do not control them. You can delete them in your browser settings. The article cache does not collect personal data: it only stores images so they can be shown faster. If you see a website setting third-party cookies, that comes from that website’s own policy, not from this site.');wn.style.cssText='font-size:12px;opacity:.9';box.appendChild(wn);
+if(navigator.globalPrivacyControl===true){const gp=el('p','cb-p','✓ Your browser sends a Global Privacy Control signal. We respect it: optional storage stays off unless you choose it yourself below.');gp.style.cssText='font-size:12px';box.appendChild(gp);}
+const wn=el('p','cb-p','⚠️ '+'Even if you reject everything here, your browser and the services that deliver this site may still keep their own cache files or set their own cookies. These are not set by the site itself: your browser’s normal HTTP cache keeps copies of site files, and the hosting provider (Cloudflare) can set technical cookies or logs for security and delivery. We do not control them. You can delete them in your browser settings. The article cache does not collect personal data: it only stores images so they can be shown faster. If you see a website setting third-party cookies, that comes from that website’s own policy, not from this site.');wn.style.cssText='font-size:12px;opacity:.9';box.appendChild(wn);
 if(detail){
-var opt=function(title,desc,on,set,locked){
-var lab=el('label','cb-o');var cb=el('input');cb.type='checkbox';cb.checked=on;if(locked){cb.disabled=true;cb.checked=true;}
+const opt=function(title,desc,on,set,locked){
+const lab=el('label','cb-o');const cb=el('input');cb.type='checkbox';cb.checked=on;if(locked){cb.disabled=true;cb.checked=true;}
 cb.onchange=function(){set(cb.checked);};lab.appendChild(cb);
-var d=el('span','cb-od');d.appendChild(el('b','',title));d.appendChild(el('span','',desc));lab.appendChild(d);box.appendChild(lab);};
-opt('Necessary','Remembers this choice. Always on.',true,function(){},true);
-opt('Preferences','Language, theme, chosen city, quiz progress and recent searches. Stays on your device.',prefs,function(v){prefs=v;});
-opt('Offline cache','Site files and recent answers saved on your device so they open fast and offline.',cache,function(v){cache=v;});
+const d=el('span','cb-od');d.appendChild(el('b','',title));d.appendChild(el('span','',desc));lab.appendChild(d);box.appendChild(lab);};
+opt('Necessary','Remembers this choice. Always on.',true,() =>{},true);
+opt('Preferences','Language, theme, chosen city, quiz progress and recent searches. Stays on your device.',prefs,(v) =>{prefs=v;});
+opt('Offline cache','Site files and recent answers saved on your device so they open fast and offline.',cache,(v) =>{cache=v;});
 }
-var r=el('div','cb-r');
-function bt(txt,fn,cls){var x=el('button','cb-b'+(cls||''),txt);x.type='button';x.onclick=fn;r.appendChild(x);return x;}
+const r=el('div','cb-r');
+function bt(txt,fn,cls){const x=el('button','cb-b'+(cls||''),txt);x.type='button';x.onclick=fn;r.appendChild(x);return x;}
 function done(c){applyConsent(c);closeBan();if(after)after();}
-bt('Accept all',function(){done({prefs:1,cache:1});});
-bt('Reject optional',function(){done({prefs:0,cache:0});});
-if(detail)bt('Save my choices',function(){done({prefs:prefs,cache:cache});},' cb-sel');else bt('Choose…',function(){detail=true;draw();});
+bt('Accept all',() =>{done({prefs:1,cache:1});});
+bt('Reject optional',() =>{done({prefs:0,cache:0});});
+if(detail)bt('Save my choices',() =>{done({prefs,cache});},' cb-sel');else bt('Choose…',() =>{detail=true;draw();});
 box.appendChild(r);
-var l=el('div','cb-l');var a=el('button','lg-a','Privacy Policy');a.type='button';a.onclick=function(){openPanel('v9Privacy');};l.appendChild(a);var a2=el('button','lg-a','Cookies');a2.type='button';a2.onclick=function(){openPanel('v9Cookies');};l.appendChild(a2);box.appendChild(l);
+const l=el('div','cb-l');const a=el('button','lg-a','Privacy Policy');a.type='button';a.onclick=function(){openPanel('v9Privacy');};l.appendChild(a);const a2=el('button','lg-a','Cookies');a2.type='button';a2.onclick=function(){openPanel('v9Cookies');};l.appendChild(a2);box.appendChild(l);
 }
 draw();document.body.appendChild(ban);document.documentElement.classList.add('cb-open');
-var f=ban.querySelector('.cb-b');if(f&&reopen)try{f.focus();}catch(e){}
+const f=ban.querySelector('.cb-b');if(f&&reopen)try{f.focus();}catch(e){}
 }
-window.AI_CONSENT={show:showConsent,get:function(){return CONS;}};
+window.AI_CONSENT={show:showConsent,get(){return CONS;}};
 if(CONS&&!CONS.cache)purgeCaches();
-if(!CONS){try{wipeStored(false);purgeCaches();if(hasCookie('ai_welcome'))document.cookie='ai_welcome=; Max-Age=0; Path=/';}catch(e){}showConsent(false,function(){if(window.AI_ASKAGE)window.AI_ASKAGE();if(window.AI_AFTER_CONSENT)window.AI_AFTER_CONSENT();});}
+if(!CONS){try{wipeStored(false);purgeCaches();if(hasCookie('ai_welcome'))document.cookie='ai_welcome=; Max-Age=0; Path=/';}catch(e){}showConsent(false,() =>{if(window.AI_ASKAGE)window.AI_ASKAGE();if(window.AI_AFTER_CONSENT)window.AI_AFTER_CONSENT();});}
 }
